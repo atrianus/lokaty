@@ -1,0 +1,33 @@
+{
+  "source_id": "pekao-lokuj-z-nami-7",
+  "source_url": "https://www.pekao.com.pl/klient-indywidualny/oszczedzam-i-inwestuje/lokuj-z-nami-7.html",
+  "offers": [
+    {
+      "product_name": "Lokuj z nami VII - promocja (klienci nowi i z saldami do 5 tys. zł)",
+      "term_value": 3,
+      "term_unit": "months",
+      "rate_annual": "4,2",
+      "amount_min": "5.000 zł",
+      "amount_max": "100.000 zł",
+      "account_required": "yes",
+      "early_termination_interest": "lose_all",
+      "eligibility_summary": "Dla klientów nowych lub z saldami do 5 tys. zł (od 1 sierpnia 2026 r. do 16 listopada 2026 r.); wymagane spełnienie warunków promocji. Okres przystąpienia od 17 listopada 2026 r. do 10 stycznia 2027 r. (umowę można zawrzeć do 20 stycznia 2027 r.).",
+      "new_customer_only": "unknown",
+      "new_funds_only": "unknown",
+      "one_time_only": "yes",
+      "valid_from": "2026-11-17",
+      "valid_until": "2027-01-20",
+      "evidence": {
+        "rate": "4,2% w skali roku na 3 miesiące",
+        "term": "4,2% w skali roku na 3 miesiące",
+        "amounts": "minimalna kwota lokaty to 5.000 zł … maksymalnie na lokatę możesz wpłacić 100.000 zł",
+        "conditions": "Możesz skorzystać z promocji, jeśli spełniasz warunki określone w jej regulaminie i okresie przystąpienia do promocji, czyli od 17 listopada 2026 r. do 10 stycznia 2027 r. … masz konto osobiste w złotych w naszym banku lub zawrzesz umowę o Konto Przekorzystne lub Konto Świat Premium … Możesz otworzyć jedną nieodnawialną lokatę w tej promocji.",
+        "early_termination": "Możesz wycofać środki zamykając lokatę - otrzymasz wtedy wpłacony kapitał bez odsetek."
+      }
+    }
+  ],
+  "rejected": [],
+  "conflicts": [],
+  "extracted_at": "2026-11-28T14:25:08Z",
+  "model": "claude-haiku-5-5"
+}

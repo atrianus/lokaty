@@ -1,0 +1,97 @@
+{
+  "source_id": "velobank-nowe-srodki",
+  "source_url": "https://www.velobank.pl/klienci-indywidualni/oszczednosci/lokata-na-nowe-srodki.html",
+  "offers": [],
+  "rejected": [
+    {
+      "offer": {
+        "product_name": "Lokata na Nowe Środki (edycja 14/2026) – 2 miesiące",
+        "term_value": 2,
+        "term_unit": "months",
+        "rate_annual": "3",
+        "amount_min": "1 000 zł (bankowość internetowa, mobilna, infolinia, strona); 5 000 zł (placówki)",
+        "amount_max": "190 000 zł",
+        "early_termination_interest": "unknown",
+        "eligibility_summary": "Nowe środki (nadwyżka ponad saldo na koniec 9.11.2026 r.); wpłata do 9.12.2026 r.; zgody marketingowe; max 3 lokaty promocyjne w okresie lokowania; opłata w ciągu 7 dni od wniosku",
+        "account_required": "unknown",
+        "new_customer_only": "unknown",
+        "new_funds_only": "yes",
+        "one_time_only": "unknown",
+        "valid_from": "2026-11-13",
+        "valid_until": "2026-12-09",
+        "evidence": {
+          "rate": "3% na 2 miesiące",
+          "term": "Oprocentowanie w skali roku na 2 miesiące\n3%",
+          "amounts": "Kwota maksymalna\n190 000 zł … Minimalna kwota lokaty z oprocentowaniem promocyjnym 5 000 zł (w naszych placówkach), 1 000 zł (w bankowości internetowej, mobilnej, przez infolinię lub naszą stronę internetową)",
+          "conditions": "Aby skorzystać z promocji, wyraź zgody marketingowe. … Na lokacie możesz ulokować wyłącznie nowe środki … Promocja trwa do 9.12.2026 r.",
+          "early_termination": "unknown"
+        }
+      },
+      "reasons": [
+        "kwoty amount_min=1 000 zł (bankowość internetowa, mobilna, infolinia, strona); 5 000 zł (placówki) nie ma na stronie",
+        "cytat „early_termination” nie jest dosłownym fragmentem strony"
+      ]
+    },
+    {
+      "offer": {
+        "product_name": "Lokata na Nowe Środki (edycja 14/2026) – 3 miesiące",
+        "term_value": 3,
+        "term_unit": "months",
+        "rate_annual": "3,2",
+        "amount_min": "1 000 zł (bankowość internetowa, mobilna, infolinia, strona); 5 000 zł (placówki)",
+        "amount_max": "190 000 zł",
+        "early_termination_interest": "unknown",
+        "eligibility_summary": "Nowe środki (nadwyżka ponad saldo na koniec 9.11.2026 r.); wpłata do 9.12.2026 r.; zgody marketingowe; max 3 lokaty promocyjne w okresie lokowania; opłata w ciągu 7 dni od wniosku",
+        "account_required": "unknown",
+        "new_customer_only": "unknown",
+        "new_funds_only": "yes",
+        "one_time_only": "unknown",
+        "valid_from": "2026-11-13",
+        "valid_until": "2026-12-09",
+        "evidence": {
+          "rate": "3,2% na 3 miesiące",
+          "term": "Oprocentowanie w skali roku na 3 miesiące\n3,2%",
+          "amounts": "Kwota maksymalna\n190 000 zł … Minimalna kwota lokaty z oprocentowaniem promocyjnym 5 000 zł (w naszych placówkach), 1 000 zł (w bankowości internetowej, mobilnej, przez infolinię lub naszą stronę internetową)",
+          "conditions": "Aby skorzystać z promocji, wyraź zgody marketingowe. … Na lokacie możesz ulokować wyłącznie nowe środki … Promocja trwa do 9.12.2026 r.",
+          "early_termination": "unknown"
+        }
+      },
+      "reasons": [
+        "kwoty amount_min=1 000 zł (bankowość internetowa, mobilna, infolinia, strona); 5 000 zł (placówki) nie ma na stronie",
+        "cytat „early_termination” nie jest dosłownym fragmentem strony"
+      ]
+    },
+    {
+      "offer": {
+        "product_name": "Lokata na Nowe Środki (edycja 14/2026) – 6 miesięcy",
+        "term_value": 6,
+        "term_unit": "months",
+        "rate_annual": "3,5",
+        "amount_min": "1 000 zł (bankowość internetowa, mobilna, infolinia, strona); 5 000 zł (placówki)",
+        "amount_max": "190 000 zł",
+        "early_termination_interest": "unknown",
+        "eligibility_summary": "Nowe środki (nadwyżka ponad saldo na koniec 9.11.2026 r.); wpłata do 9.12.2026 r.; zgody marketingowe; max 3 lokaty promocyjne w okresie lokowania; opłata w ciągu 7 dni od wniosku",
+        "account_required": "unknown",
+        "new_customer_only": "unknown",
+        "new_funds_only": "yes",
+        "one_time_only": "unknown",
+        "valid_from": "2026-11-13",
+        "valid_until": "2026-12-09",
+        "evidence": {
+          "rate": "3,5% na 6 miesięcy",
+          "term": "Oprocentowanie w skali roku na 6 miesięcy\n3,5%",
+          "amounts": "Kwota maksymalna\n190 000 zł … Minimalna kwota lokaty z oprocentowaniem promocyjnym 5 000 zł (w naszych placówkach), 1 000 zł (w bankowości internetowej, mobilnej, przez infolinię lub naszą stronę internetową)",
+          "conditions": "Aby skorzystać z promocji, wyraź zgody marketingowe. … Na lokacie możesz ulokować wyłącznie nowe środki … Promocja trwa do 9.12.2026 r.",
+          "early_termination": "unknown"
+        }
+      },
+      "reasons": [
+        "kwoty amount_min=1 000 zł (bankowość internetowa, mobilna, infolinia, strona); 5 000 zł (placówki) nie ma na stronie",
+        "cytat „early_termination” nie jest dosłownym fragmentem strony"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "extracted_at": "2026-11-28T14:25:08Z",
+  "model": "claude-haiku-5-5"
+}
