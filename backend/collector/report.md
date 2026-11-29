@@ -1,4 +1,4 @@
-# Raport zmian ofert (2026-11-28 14:25 UTC)
+# Raport zmian ofert (2026-11-29 14:27 UTC)
 
 - **changed** `pekao-standardowa` (pekao): 2b905be93e21
 - **changed** `velobank-nowe-srodki` (velobank): 3c8b3a0a92d8
