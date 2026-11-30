@@ -56,10 +56,12 @@ Polecane oferty
 Kredyty gotówkowe
 Kredyty hipoteczne
 Kredyty samochodowe
+Plany ratalne
 Polecane oferty
 Kredyty gotówkowe
 Kredyty hipoteczne
 Kredyty samochodowe
+Plany ratalne
 Hipoteka
 Bankowość Elektroniczna
 Ubezpieczenia
@@ -126,10 +128,12 @@ Polecane oferty
 Kredyty gotówkowe
 Kredyty hipoteczne
 Kredyty samochodowe
+Plany ratalne
 Polecane oferty
 Kredyty gotówkowe
 Kredyty hipoteczne
 Kredyty samochodowe
+Plany ratalne
 Hipoteka
 Bankowość Elektroniczna
 Ubezpieczenia

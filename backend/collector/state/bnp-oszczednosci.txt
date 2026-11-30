@@ -333,24 +333,15 @@ Certyfikaty strukturyzowane „Optymalna Równowaga”: /biuro-maklerskie/produk
 Dostępny w:
 Sprawdź
 Certyfikaty strukturyzowane „Optymalna Równowaga”: /biuro-maklerskie/produkty-strukturyzowane/certyfikat-optymalna-rownowaga
-Lokata strukturyzowana PLN OSŁABIENIE 3M 1
-ważne informacje
-Zasady otwierania i prowadzenia terminowych lokat strukturyzowanych oferowanych przez BNP Paribas Bank Polska S.A. są określone w Ogólnych Warunkach Umowy Terminowych Lokat Strukturyzowanych oraz w Warunkach Subskrypcji danej okresowej lokaty strukturyzowanej. Przed zawarciem z Klientem detalicznym Umowy Ramowej Terminowych Lokat Strukturyzowanych, bank przeprowadza ocenę adekwatności (tzw. ankieta MiFID). Bank dokonuje oceny czy lokata strukturyzowana jest zgodna z wiedzą, doświadczeniem, sytuacją finansową, tolerancją ryzyka oraz celami inwestycyjnymi Klienta. Na etapie wyboru produktu, mają na względzie odpowiedzi udzielone przez Klienta w ankiecie MiFID, Bank przekazuje informacje, czy produkt jest zgodny z jego oczekiwaniami i potrzebami. W przypadku przedterminowego rozwiązania przez Klienta lokaty strukturyzowanej w okresie inwestycji tj. przed Dniem Rozliczenia Lokaty, Bank nie wypłaca Klientowi odsetek oraz pomniejsza kwotę lokaty o opłatę, której przedział wyznaczony w prospekcie emisyjnym jest w Warunkach Subskrypcji. Jakakolwiek decyzja inwestycyjna powinna zostać podjęta na podstawie informacji zawartych w Warunkach Subskrypcji oraz dokumencie zawierającym kluczowe informacje (KID) dotyczącym lokaty a nie zawartego w niniejszej publikacji skróconego opisu. Powyższe dokumenty dostępne są na stronie internetowej Banku: https://www.bnpparibas.pl/klienci-indywidualni/inwestycje oraz w placówkach Banku.
-Szansa na zysk (Kupon) w wysokości do 7,5% (w skali roku)
-Sprawdź
-Lokata strukturyzowana PLN OSŁABIENIE 3M 1: /biuro-maklerskie/produkty-strukturyzowane/pln-oslabienie-3m-1
-Dostępny w:
-Sprawdź
-Lokata strukturyzowana PLN OSŁABIENIE 3M 1: /biuro-maklerskie/produkty-strukturyzowane/pln-oslabienie-3m-1
-Lokata strukturyzowana USD WZROST/SPADEK 6M 23
+Lokata strukturyzowana USD WZROST/SPADEK 6M 24
 ważne informacje
 Zasady otwierania i prowadzenia terminowych lokat strukturyzowanych oferowanych przez BNP Paribas Bank Polska S.A. są określone w Ogólnych Warunkach Umowy Terminowych Lokat Strukturyzowanych oraz w Warunkach Subskrypcji danej okresowej lokaty strukturyzowanej. Przed zawarciem z Klientem detalicznym Umowy Ramowej Terminowych Lokat Strukturyzowanych, bank przeprowadza ocenę adekwatności (tzw. ankieta MiFID). Bank dokonuje oceny czy lokata strukturyzowana jest zgodna z wiedzą, doświadczeniem, sytuacją finansową, tolerancją ryzyka oraz celami inwestycyjnymi Klienta. Na etapie wyboru produktu, mają na względzie odpowiedzi udzielone przez Klienta w ankiecie MiFID, Bank przekazuje informacje, czy produkt jest zgodny z jego oczekiwaniami i potrzebami. W przypadku przedterminowego rozwiązania przez Klienta lokaty strukturyzowanej w okresie inwestycji tj. przed Dniem Rozliczenia Lokaty, Bank nie wypłaca Klientowi odsetek oraz pomniejsza kwotę lokaty o opłatę, której przedział wyznaczony w prospekcie emisyjnym jest w Warunkach Subskrypcji. Jakakolwiek decyzja inwestycyjna powinna zostać podjęta na podstawie informacji zawartych w Warunkach Subskrypcji oraz dokumencie zawierającym kluczowe informacje (KID) dotyczącym lokaty a nie zawartego w niniejszej publikacji skróconego opisu. Powyższe dokumenty dostępne są na stronie internetowej Banku: https://www.bnpparibas.pl/klienci-indywidualni/inwestycje oraz w placówkach Banku.
 Szansa na zysk (Kupon) w wysokości do 6% (w skali roku)
 Sprawdź
-Lokata strukturyzowana USD WZROST/SPADEK 6M 23: /biuro-maklerskie/produkty-strukturyzowane/usd-wzrost-spadek-6m-23
+Lokata strukturyzowana USD WZROST/SPADEK 6M 24: /biuro-maklerskie/produkty-strukturyzowane/usd-wzrost-spadek-6m-24
 Dostępny w:
 Sprawdź
-Lokata strukturyzowana USD WZROST/SPADEK 6M 23: /biuro-maklerskie/produkty-strukturyzowane/usd-wzrost-spadek-6m-23
+Lokata strukturyzowana USD WZROST/SPADEK 6M 24: /biuro-maklerskie/produkty-strukturyzowane/usd-wzrost-spadek-6m-24
 Certyfikaty strukturyzowane „Chińskie Tygrysy II”
 ważne informacje
 Dystrybutorem certyfikatów strukturyzowanych (emitowanych przez BNP Paribas Issuance B.V.) jest Biuro Maklerskie BNP Paribas Bank Polska S.A., które na rzecz Klientów świadczy usługę przyjmowania i przekazywania zleceń nabycia lub zbycia instrumentów finansowych. Przed zawarciem z Klientem detalicznym Umowy świadczenia usług maklerskich przez Biuro Maklerskie BNP Paribas Bank Polska S.A., Biuro Maklerskie przeprowadza ocenę adekwatności (tzw. ankieta MiFID). Proces oceny adekwatności polega na dokonaniu przez Biuro Maklerskie oceny adekwatności usługi inwestycyjnej świadczonej na rzecz Klienta oraz instrumentów finansowych (w tym certyfikatów strukturyzowanych), będących jej przedmiotem, w odniesieniu do posiadanej przez Klienta wiedzy i doświadczenia inwestycyjnego. O wynikach oceny Biuro Maklerskie informuje Klienta. Ochrona wartości nominalnej certyfikatów strukturyzowanych obowiązuje w Dniu Wykupu. Jeśli Klient z własnej inicjatywy zakończy inwestycję przez Dniem Wykupu istnieje ryzyko poniesienia straty. Przed inwestycją w certyfikaty strukturyzowane inwestor powinien zapoznać się z czynnikami ryzyka, o których mowa w Prospekcie emisyjnym i Warunkach Końcowych oraz Dokumencie zawierającym kluczowe informacje www.bnpparibas.pl/biuro-maklerskie/produkty-strukturyzowane.
@@ -380,6 +371,15 @@ Sprawdź
 Lokata z funduszem: /biuro-maklerskie/fundusze-inwestycyjne-otwarte/lokata-z-funduszem
 Załóż lokatę
 Lokata z funduszem: https://goonline.bnpparibas.pl/login?source=www&destination=DF&subid=lokaty_ban_df
+Lokata strukturyzowana PLN WZROST SPADEK 6M 24
+ważne informacje
+Zasady otwierania i prowadzenia terminowych lokat strukturyzowanych oferowanych przez BNP Paribas Bank Polska S.A. są określone w Ogólnych Warunkach Umowy Terminowych Lokat Strukturyzowanych oraz w Warunkach Subskrypcji danej okresowej lokaty strukturyzowanej. Przed zawarciem z Klientem detalicznym Umowy Ramowej Terminowych Lokat Strukturyzowanych, bank przeprowadza ocenę adekwatności (tzw. ankieta MiFID). Bank dokonuje oceny czy lokata strukturyzowana jest zgodna z wiedzą, doświadczeniem, sytuacją finansową, tolerancją ryzyka oraz celami inwestycyjnymi Klienta. Na etapie wyboru produktu, mają na względzie odpowiedzi udzielone przez Klienta w ankiecie MiFID, Bank przekazuje informacje, czy produkt jest zgodny z jego oczekiwaniami i potrzebami. W przypadku przedterminowego rozwiązania przez Klienta lokaty strukturyzowanej w okresie inwestycji tj. przed Dniem Rozliczenia Lokaty, Bank nie wypłaca Klientowi odsetek oraz pomniejsza kwotę lokaty o opłatę, której przedział wyznaczony w prospekcie emisyjnym jest w Warunkach Subskrypcji. Jakakolwiek decyzja inwestycyjna powinna zostać podjęta na podstawie informacji zawartych w Warunkach Subskrypcji oraz dokumencie zawierającym kluczowe informacje (KID) dotyczącym lokaty a nie zawartego w niniejszej publikacji skróconego opisu. Powyższe dokumenty dostępne są na stronie internetowej Banku: https://www.bnpparibas.pl/klienci-indywidualni/inwestycje oraz w placówkach Banku.
+Szansa na zysk (Kupon) w wysokości do 6,0% (w skali roku)
+Sprawdź
+Lokata strukturyzowana PLN WZROST SPADEK 6M 24: /biuro-maklerskie/produkty-strukturyzowane/pln-wzrost-spadek-6m-24
+Dostępny w:
+Sprawdź
+Lokata strukturyzowana PLN WZROST SPADEK 6M 24: /biuro-maklerskie/produkty-strukturyzowane/pln-wzrost-spadek-6m-24
 Program Inwestycyjny Start ETF
 Wejdź płynnie w świat inwestycji. Możesz zacząć inwestować już od 100 zł
 Sprawdź

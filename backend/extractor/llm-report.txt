@@ -1,0 +1,2 @@
+- bnp-oszczednosci: ofert 8, odrzuconych 0, konfliktów 0
+- velobank-nowe-srodki: ofert 0, odrzuconych 3, konfliktów 0
