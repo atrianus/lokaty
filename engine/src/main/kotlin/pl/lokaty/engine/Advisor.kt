@@ -13,6 +13,8 @@ data class SavedDecision(
     val horizonEnd: LocalDate,
     /** Przewaga, o której użytkownik był już powiadomiony (decyzja 3: następne powiadomienie po wzroście o kolejny próg). */
     val lastNotifiedDifference: BigDecimal? = null,
+    /** Odcisk strategii, o której ostatnio powiadomiono (decyzja 3: jedno powiadomienie na strategię). Null w starszych zapisach. */
+    val lastNotifiedFingerprint: String? = null,
 )
 
 /** Odrzucona strategia z wartością z chwili odrzucenia (decyzja 4: wraca po wzroście o co najmniej próg). */
@@ -35,7 +37,10 @@ object Advisor {
             ?: return CheckResult(result, null, null, false)
         val cmp = Optimizer.compare(best.finalValue, decision.finalValue, threshold)
         val last = decision.lastNotifiedDifference
-        val notify = cmp.notify && (last == null || cmp.difference >= last + threshold)
+        // Ta sama strategia powiadamia ponownie dopiero po wzroście przewagi o próg; inna strategia powiadamia od razu.
+        // Zapisy bez odcisku (sprzed wersji 0.3) traktujemy jak tę samą strategię, żeby nie powtórzyć powiadomienia.
+        val sameStrategy = decision.lastNotifiedFingerprint == null || decision.lastNotifiedFingerprint == best.fingerprint
+        val notify = cmp.notify && (last == null || !sameStrategy || cmp.difference >= last + threshold)
         return CheckResult(result, best, cmp, notify)
     }
 }

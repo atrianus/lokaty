@@ -1,8 +1,13 @@
 package pl.lokaty.app.ui
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -45,11 +50,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import pl.lokaty.app.R
 import pl.lokaty.app.data.SnapshotSource
@@ -61,7 +68,7 @@ import pl.lokaty.engine.Snapshot
 import pl.lokaty.engine.Strategy
 import java.math.BigDecimal
 
-private val labelText = mapOf(
+internal val labelText = mapOf(
     "new_customers_only" to "tylko nowi klienci",
     "new_funds_only" to "tylko nowe środki",
     "account_required" to "wymaga konta",
@@ -85,7 +92,7 @@ private fun confidenceText(c: Confidence) = when (c) {
 }
 
 /** Nazwy banków i ofert do wyświetlania (zwykła mapa po identyfikatorach z migawki). */
-private class Names(snapshot: Snapshot?) {
+internal class Names(snapshot: Snapshot?) {
     private val offers: Map<String, OfferRef> = snapshot?.offers?.associateBy { it.id } ?: emptyMap()
     private val banks: Map<String, String> = snapshot?.banks?.associate { it.id to it.name } ?: emptyMap()
     fun offer(id: String): OfferRef? = offers[id]
@@ -100,25 +107,39 @@ private class Names(snapshot: Snapshot?) {
 fun MainScreen(vm: MainViewModel = viewModel()) {
     val state by vm.state.collectAsState()
     var tab by remember { mutableIntStateOf(0) }
+    var detailId by remember { mutableStateOf<String?>(null) }
     val names = remember(state.snapshot) { Names(state.snapshot) }
+    val detail = detailId?.let { names.offer(it) }
+    // Przycisk „wstecz” zamyka ekran szczegółów zamiast wychodzić z aplikacji.
+    BackHandler(enabled = detail != null) { detailId = null }
     Scaffold(
         bottomBar = {
             NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-                NavigationBarItem(selected = tab == 0, onClick = { tab = 0 }, label = { Text("Strategie") },
+                NavigationBarItem(selected = tab == 0, onClick = { tab = 0; detailId = null }, label = { Text("Strategie") },
                     icon = { Icon(painterResource(R.drawable.ic_tab_strategies), contentDescription = null) })
-                NavigationBarItem(selected = tab == 1, onClick = { tab = 1 }, label = { Text("Ustawienia") },
+                NavigationBarItem(selected = tab == 1, onClick = { tab = 1; detailId = null }, label = { Text("Oferty") },
+                    icon = { Icon(painterResource(R.drawable.ic_tab_offers), contentDescription = null) })
+                NavigationBarItem(selected = tab == 2, onClick = { tab = 2; detailId = null }, label = { Text("Ustawienia") },
                     icon = { Icon(painterResource(R.drawable.ic_tab_settings), contentDescription = null) })
-                NavigationBarItem(selected = tab == 2, onClick = { tab = 2 }, label = { Text("Dane") },
+                NavigationBarItem(selected = tab == 3, onClick = { tab = 3; detailId = null }, label = { Text("Dane") },
                     icon = { Icon(painterResource(R.drawable.ic_tab_data), contentDescription = null) })
             }
         },
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxWidth()) {
             state.notice?.let { NoticeBar(it, vm::dismissNotice) }
-            when (tab) {
-                0 -> StrategiesTab(state, names, vm)
-                1 -> SettingsTab(state, vm::saveSettings)
-                else -> DataTab(state, vm)
+            if (detail != null) {
+                OfferDetailScreen(
+                    offer = detail, bankName = names.bank(detail.id), excluded = detail.id in state.excluded,
+                    onToggleExcluded = { vm.toggleExcluded(detail.id) }, onBack = { detailId = null },
+                )
+            } else {
+                when (tab) {
+                    0 -> StrategiesTab(state, names, vm) { id -> if (names.offer(id) != null) detailId = id }
+                    1 -> OffersTab(state, names) { id -> if (names.offer(id) != null) detailId = id }
+                    2 -> SettingsTab(state, vm::saveSettings, vm::testNotification)
+                    else -> DataTab(state, vm)
+                }
             }
         }
     }
@@ -135,7 +156,7 @@ private fun NoticeBar(text: String, onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun StrategiesTab(state: UiState, names: Names, vm: MainViewModel) {
+private fun StrategiesTab(state: UiState, names: Names, vm: MainViewModel, onOpenOffer: (String) -> Unit) {
     val result = state.result
     LazyColumn(
         Modifier.fillMaxWidth(),
@@ -169,10 +190,10 @@ private fun StrategiesTab(state: UiState, names: Names, vm: MainViewModel) {
             if (result.inHorizon.isEmpty()) {
                 item { InfoCard("Brak strategii mieszczących się w horyzoncie. Spróbuj wydłużyć horyzont w ustawieniach albo sprawdź ponownie po pobraniu świeższych ofert.") }
             }
-            items(result.inHorizon, key = { "in-" + it.fingerprint }) { s -> StrategyCard(s, state, names, vm) }
+            items(result.inHorizon, key = { "in-" + it.fingerprint }) { s -> StrategyCard(s, state, names, vm, onOpenOffer) }
             if (result.overHorizon.isNotEmpty()) {
                 item { SectionTitle("Poza horyzontem", "Dają więcej, ale kończą się później. Możesz je odrzucić; aplikacja to zapamięta.") }
-                items(result.overHorizon, key = { "over-" + it.fingerprint }) { s -> StrategyCard(s, state, names, vm) }
+                items(result.overHorizon, key = { "over-" + it.fingerprint }) { s -> StrategyCard(s, state, names, vm, onOpenOffer) }
             }
             if (result.unverified.isNotEmpty()) {
                 item {
@@ -188,7 +209,7 @@ private fun StrategiesTab(state: UiState, names: Names, vm: MainViewModel) {
 }
 
 @Composable
-private fun SectionTitle(title: String, subtitle: String? = null) {
+internal fun SectionTitle(title: String, subtitle: String? = null) {
     Column(Modifier.padding(top = 6.dp)) {
         Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
         subtitle?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
@@ -196,7 +217,7 @@ private fun SectionTitle(title: String, subtitle: String? = null) {
 }
 
 @Composable
-private fun InfoCard(text: String, warning: Boolean = false) {
+internal fun InfoCard(text: String, warning: Boolean = false) {
     Card(
         colors = CardDefaults.cardColors(
             containerColor = if (warning) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.surfaceVariant,
@@ -206,14 +227,14 @@ private fun InfoCard(text: String, warning: Boolean = false) {
 }
 
 @Composable
-private fun Chip(text: String, container: androidx.compose.ui.graphics.Color, content: androidx.compose.ui.graphics.Color) {
+internal fun Chip(text: String, container: androidx.compose.ui.graphics.Color, content: androidx.compose.ui.graphics.Color) {
     Surface(shape = RoundedCornerShape(8.dp), color = container, contentColor = content) {
         Text(text, Modifier.padding(horizontal = 8.dp, vertical = 3.dp), style = MaterialTheme.typography.labelSmall)
     }
 }
 
 @Composable
-private fun ConfidenceChip(c: Confidence) {
+internal fun ConfidenceChip(c: Confidence) {
     val scheme = MaterialTheme.colorScheme
     when (c) {
         Confidence.EXACT -> Chip(confidenceText(c), scheme.primaryContainer, scheme.onPrimaryContainer)
@@ -261,7 +282,7 @@ private fun DecisionCard(description: String, finalValue: BigDecimal, state: UiS
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun StrategyCard(s: Strategy, state: UiState, names: Names, vm: MainViewModel) {
+private fun StrategyCard(s: Strategy, state: UiState, names: Names, vm: MainViewModel, onOpenOffer: (String) -> Unit) {
     val capital = BigDecimal(state.settings.capital)
     val isApproved = state.decision?.fingerprint == s.fingerprint
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
@@ -286,7 +307,7 @@ private fun StrategyCard(s: Strategy, state: UiState, names: Names, vm: MainView
                 }
             }
             Column {
-                s.lockedLegs.forEach { l -> LockedRow(l, names) }
+                s.lockedLegs.forEach { l -> LockedRow(l, names, onOpenOffer) }
                 s.legs.forEachIndexed { i, leg ->
                     TimelineRow(
                         title = names.bank(leg.offerId),
@@ -294,9 +315,11 @@ private fun StrategyCard(s: Strategy, state: UiState, names: Names, vm: MainView
                         info = "${date(leg.start)} → ${date(leg.result.maturityDate)} · odsetki netto ${signedMoney(leg.result.interestNet)}",
                         tag = null,
                         last = i == s.legs.lastIndex,
+                        onClick = { onOpenOffer(leg.offerId) },
                     )
                 }
             }
+            Text("Dotknij lokaty, żeby zobaczyć jej szczegóły i warunki.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (s.labels.isNotEmpty()) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     s.labels.forEach { Chip(labelText[it] ?: it, MaterialTheme.colorScheme.background, MaterialTheme.colorScheme.onSurfaceVariant) }
@@ -319,20 +342,21 @@ private fun StrategyCard(s: Strategy, state: UiState, names: Names, vm: MainView
 }
 
 @Composable
-private fun LockedRow(l: LockedLeg, names: Names) {
+private fun LockedRow(l: LockedLeg, names: Names, onOpenOffer: (String) -> Unit) {
     TimelineRow(
         title = names.bank(l.offerId),
         subtitle = listOf(names.product(l.offerId), names.details(l.offerId)).filter { it.isNotBlank() }.joinToString(" · "),
         info = "${date(l.start)} → dostępne ${date(l.availableDate)} · wypłata ${money(l.payout)}",
         tag = "zawarta",
         last = false,
+        onClick = { onOpenOffer(l.offerId) },
     )
 }
 
 /** Wiersz osi czasu: kropka i linia po lewej, dane lokaty po prawej. */
 @Composable
-private fun TimelineRow(title: String, subtitle: String, info: String, tag: String?, last: Boolean) {
-    Row(Modifier.height(IntrinsicSize.Min)) {
+private fun TimelineRow(title: String, subtitle: String, info: String, tag: String?, last: Boolean, onClick: (() -> Unit)? = null) {
+    Row(Modifier.height(IntrinsicSize.Min).then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)) {
         Column(Modifier.width(24.dp).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.padding(top = 5.dp).size(12.dp).background(MaterialTheme.colorScheme.primary, CircleShape))
             if (!last) {
@@ -381,7 +405,9 @@ private fun BreakCard(o: BreakOption, names: Names) {
 }
 
 @Composable
-private fun SettingsTab(state: UiState, onSave: (String, String, String) -> Unit) {
+private fun SettingsTab(state: UiState, onSave: (String, String, String) -> Unit, onTestNotification: (Boolean) -> Unit) {
+    val context = LocalContext.current
+    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> onTestNotification(granted) }
     var capital by remember(state.settings) { mutableStateOf(state.settings.capital) }
     var threshold by remember(state.settings) { mutableStateOf(state.settings.thresholdPln) }
     var months by remember(state.settings) { mutableStateOf(state.settings.horizonMonths.toString()) }
@@ -408,6 +434,27 @@ private fun SettingsTab(state: UiState, onSave: (String, String, String) -> Unit
         }
         state.settingsError?.let { item { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) } }
         item { Button(onClick = { onSave(capital, threshold, months) }, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("Zapisz") } }
+        item {
+            Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Powiadomienia", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        "Raz na dobę aplikacja w tle pobiera oferty i porównuje je z zatwierdzoną strategią. Gdy znajdzie lepszą o co najmniej próg, " +
+                            "wyśle jedno powiadomienie; kolejne o tej samej strategii dopiero po wzroście przewagi o następny próg. " +
+                            "Obliczenia robi Twój telefon, a powiadomienia możesz wyłączyć w ustawieniach systemu.",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    OutlinedButton(
+                        onClick = {
+                            val needsAsk = Build.VERSION.SDK_INT >= 33 &&
+                                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                            if (needsAsk) permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) else onTestNotification(true)
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text("Wyślij powiadomienie testowe") }
+                }
+            }
+        }
         item {
             InfoCard("Limity wyszukiwania: do ${state.settings.maxLegs} lokat w strategii, ${state.settings.maxShown} pokazywane strategie, przerwa między lokatami do ${state.settings.maxGapDays} dni.")
         }
@@ -448,7 +495,7 @@ private fun DataTab(state: UiState, vm: MainViewModel) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Twoje dane", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                     Text(
-                        "Ustawienia, zatwierdzona strategia, zawarte lokaty i odrzucone strategie są tylko na tym telefonie. " +
+                        "Ustawienia, zatwierdzona strategia, zawarte lokaty, odrzucone strategie i wykluczone oferty są tylko na tym telefonie. " +
                             "Kopia systemowa jest wyłączona, więc zapisz eksport do pliku, żeby nie stracić danych przy zmianie telefonu.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
@@ -468,7 +515,7 @@ private fun DataTab(state: UiState, vm: MainViewModel) {
         AlertDialog(
             onDismissRequest = { confirmImport = false },
             title = { Text("Zastąpić wszystkie dane?") },
-            text = { Text("Import usuwa obecne ustawienia, strategię, zawarte lokaty i odrzucone strategie, a wstawia dane z pliku. Jeśli plik jest niepoprawny, nic się nie zmieni.") },
+            text = { Text("Import usuwa obecne ustawienia, strategię, zawarte lokaty, odrzucone strategie i wykluczone oferty, a wstawia dane z pliku. Jeśli plik jest niepoprawny, nic się nie zmieni.") },
             confirmButton = {
                 TextButton(onClick = { confirmImport = false; importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) { Text("Wybierz plik") }
             },

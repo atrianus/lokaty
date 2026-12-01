@@ -62,6 +62,9 @@ object SnapshotParser {
             labels = labels,
             title = (o["product_name"] as String?) ?: "",
             sourceUrl = o["source_url"] as String?,
+            notes = (cond["notes"] as List<Any?>?)?.map { it as String } ?: emptyList(),
+            lastVerifiedAt = o["last_verified_at"] as String?,
+            missing = (o["missing"] as List<Any?>?)?.map { it as String } ?: emptyList(),
         )
     }
 }
