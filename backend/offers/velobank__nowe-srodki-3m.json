@@ -38,8 +38,8 @@
   },
   "availability_rule": "next_business_day",
   "source_url": "https://www.velobank.pl/klienci-indywidualni/oszczednosci/lokata-na-nowe-srodki.html",
-  "retrieved_at": "2026-11-30T17:14:33Z",
-  "last_verified_at": "2026-11-30T17:14:33Z",
+  "retrieved_at": "2026-12-02T00:06:36Z",
+  "last_verified_at": "2026-12-02T00:06:36Z",
   "completeness": "partial",
   "missing": [
     "day_count_rule",

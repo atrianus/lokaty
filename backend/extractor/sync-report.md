@@ -1,4 +1,4 @@
-# Synchronizacja ofert 2026-11-30 17:14 UTC
+# Synchronizacja ofert 2026-12-02 00:06 UTC
 
 ## Nic nie wymaga przeglądu
 

@@ -436,7 +436,7 @@ Indywidualne Konto Zabezpieczenia Emerytalnego IKZE: https://goonline.bnpparibas
 Indywidualne Konto Emerytalne IKE
 ważne informacje
 Dystrybutorem BNP Paribas FIO, BNP Paribas PARASOL SFIO oraz BNPP FIO jest Biuro Maklerskie BNP Paribas Bank Polska S.A., które na rzecz Klientów świadczy usługę przyjmowania i przekazywania zleceń nabycia lub zbycia instrumentów finansowych. Przed zawarciem z Klientem detalicznym „Umowy podstawowej świadczenia usługi przyjmowania i przekazywania zleceń dotyczących Jednostek Uczestnictwa, a w zakresie Certyfikatów inwestycyjnych oraz innych instrumentów finansowych dotyczącej przyjmowania zapisów w ofertach publicznych przez Biuro Maklerskie BNP Paribas Bank Polska S.A.”, Biuro Maklerskie przeprowadza ocenę adekwatności usługi inwestycyjnej świadczonej na rzecz Klienta oraz instrumentów finansowych, będących jej przedmiotem, w odniesieniu do posiadanej przez Klienta wiedzy i doświadczenia inwestycyjnego. Warunki otwarcia IKE są określone w Umowie o prowadzenie indywidualnego konta emerytalnego „BNP Paribas IKE” zawieranej z BNP Paribas FIO, BNP Paribas PARASOL SFIO oraz BNPP FIO oraz Regulaminie „BNP Paribas – IKE”, dostępnym na stronie www.tfi.bnpparibas.pl/dokumenty oraz u dystrybutora. Inwestowanie w jednostki uczestnictwa Funduszy obarczone jest ryzykiem inwestycyjnym włącznie z możliwością utraty części lub całości zainwestowanego kapitału. Informacje o funduszach inwestycyjnych oraz o ich ryzyku inwestycyjnym zawarte są w Prospektach Informacyjnych oraz KID dostępnych na stronie www.tfi.bnpparibas.pl oraz u dystrybutora.
-Zabezpieczasz przyszłość niezależnie od ZUS.
+Zabezpieczasz przyszłość niezależnie od ZUS
 Sprawdź
 Indywidualne Konto Emerytalne IKE: /klienci-indywidualni/emerytura/indywidualne-konto-emerytalne
 Złóż wniosek
@@ -515,7 +515,7 @@ Program partnerski
 Informacje prawne
 Zwrot
  prowizji
-Art. 111 Prawa bankowego
+Regulacje prawne
 Bank reprezentant i
  likwidator funduszy
 Trwały nośnik Banku BNP Paribas
