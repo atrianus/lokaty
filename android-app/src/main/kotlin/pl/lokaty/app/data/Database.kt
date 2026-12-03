@@ -10,7 +10,9 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
 import androidx.room.withTransaction
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 /** Ustawienia użytkownika (jeden wiersz). Kwoty jako tekst dziesiętny, nigdy Double. */
 @Entity(tableName = "settings")
@@ -36,6 +38,8 @@ data class DecisionEntity(
     val horizonEnd: String,
     val lastNotifiedDifference: String?,
     val approvedAt: String,
+    /** Odcisk strategii, o której ostatnio powiadomiono (jedno powiadomienie na strategię). */
+    val lastNotifiedFingerprint: String? = null,
 )
 
 /** Odrzucona strategia z wartością z chwili odrzucenia. */
@@ -55,6 +59,13 @@ data class LockedEntity(
     val amount: String,
     val payout: String,
     val availableDate: String,
+)
+
+/** Oferta wykluczona ręcznie przez użytkownika: nie bierze udziału w szukaniu strategii. */
+@Entity(tableName = "excluded_offer")
+data class ExcludedEntity(
+    @PrimaryKey val offerId: String,
+    val excludedAt: String,
 )
 
 @Dao
@@ -94,9 +105,29 @@ interface AppDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun reject(rejected: RejectedEntity)
+
+    @Query("SELECT * FROM excluded_offer")
+    suspend fun excluded(): List<ExcludedEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun exclude(excluded: ExcludedEntity)
+
+    @Query("DELETE FROM excluded_offer WHERE offerId = :offerId")
+    suspend fun include(offerId: String)
+
+    @Query("DELETE FROM excluded_offer")
+    suspend fun clearExcluded()
 }
 
-@Database(entities = [SettingsEntity::class, DecisionEntity::class, RejectedEntity::class, LockedEntity::class], version = 2, exportSchema = false)
+/** 2 → 3: tabela wykluczonych ofert i odcisk ostatnio powiadomionej strategii. Dane użytkownika zostają. */
+val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS `excluded_offer` (`offerId` TEXT NOT NULL, `excludedAt` TEXT NOT NULL, PRIMARY KEY(`offerId`))")
+        db.execSQL("ALTER TABLE `decision` ADD COLUMN `lastNotifiedFingerprint` TEXT")
+    }
+}
+
+@Database(entities = [SettingsEntity::class, DecisionEntity::class, RejectedEntity::class, LockedEntity::class, ExcludedEntity::class], version = 3, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun dao(): AppDao
 
@@ -105,7 +136,8 @@ abstract class AppDatabase : RoomDatabase() {
 
         fun get(context: Context): AppDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, AppDatabase::class.java, "lokaty.db")
-                // Wersja testowa: przy zmianie schematu dane lokalne są kasowane (użytkownik może je zaimportować z eksportu).
+                .addMigrations(MIGRATION_2_3)
+                // Wersja testowa: przy nieznanej zmianie schematu dane lokalne są kasowane (użytkownik może je zaimportować z eksportu).
                 .fallbackToDestructiveMigration()
                 .build().also { instance = it }
         }
@@ -115,11 +147,13 @@ abstract class AppDatabase : RoomDatabase() {
 /** Wszystko w jednej transakcji: albo cała zmiana, albo nic. */
 suspend fun AppDatabase.replaceAll(
     settings: SettingsEntity, decision: DecisionEntity?, locked: List<LockedEntity>, rejected: List<RejectedEntity>,
+    excluded: List<ExcludedEntity> = emptyList(),
 ) = withTransaction {
     val d = dao()
-    d.clearSettings(); d.clearDecision(); d.clearLocked(); d.clearRejected()
+    d.clearSettings(); d.clearDecision(); d.clearLocked(); d.clearRejected(); d.clearExcluded()
     d.saveSettings(settings)
     if (decision != null) d.saveDecision(decision)
     locked.forEach { d.addLocked(it.copy(id = 0)) }
     rejected.forEach { d.reject(it) }
+    excluded.forEach { d.exclude(it) }
 }

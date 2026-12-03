@@ -33,6 +33,10 @@ echo "== OptimizerTestKt"
 java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$OUT:$STDLIB" pl.lokaty.engine.OptimizerTestKt ../test-data/engine/optimizer-cases.json
 echo "== AdvisorTestKt"
 java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$OUT:$STDLIB" pl.lokaty.engine.AdvisorTestKt ../test-data/snapshots/valid/przyklad-minimalny.json
+echo "== ExclusionTestKt"
+java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$OUT:$STDLIB" pl.lokaty.engine.ExclusionTestKt ../test-data/snapshots/valid/przyklad-minimalny.json
+echo "== ReferenceTestKt"
+java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$OUT:$STDLIB" pl.lokaty.engine.ReferenceTestKt
 echo "== BreakTestKt"
 java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$OUT:$STDLIB" pl.lokaty.engine.BreakTestKt
 echo "== PerfTestKt"

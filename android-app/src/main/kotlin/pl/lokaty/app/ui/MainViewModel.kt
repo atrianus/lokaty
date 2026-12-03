@@ -8,6 +8,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import pl.lokaty.app.data.DecisionEntity
@@ -17,6 +19,7 @@ import pl.lokaty.app.data.Repository
 import pl.lokaty.app.data.SettingsEntity
 import pl.lokaty.app.data.SnapshotSource
 import pl.lokaty.app.data.toSettings
+import pl.lokaty.app.work.Notifier
 import pl.lokaty.engine.BreakOption
 import pl.lokaty.engine.LockedLeg
 import pl.lokaty.engine.OptimizerResult
@@ -41,6 +44,8 @@ data class UiState(
     val advice: String? = null,
     val adviceIsBetter: Boolean = false,
     val settingsError: String? = null,
+    /** Identyfikatory ofert wykluczonych ręcznie przez użytkownika. */
+    val excluded: Set<String> = emptySet(),
     /** Jednorazowa informacja (np. wynik importu). */
     val notice: String? = null,
 )
@@ -49,6 +54,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val repo = Repository(app)
     private val _state = MutableStateFlow(UiState())
     val state: StateFlow<UiState> = _state
+
+    /** Kolejne przeliczenia nie nakładają się: wolniejsze (z siecią) nie nadpisze nowszego wyniku starym stanem. */
+    private val computeLock = Mutex()
 
     init {
         viewModelScope.launch {
@@ -66,23 +74,23 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _state.update { it.copy(notice = null) }
     }
 
-    private suspend fun compute(fetch: Boolean) {
+    private suspend fun compute(fetch: Boolean): Unit = computeLock.withLock {
         _state.update { it.copy(loading = true) }
-        val old = _state.value
         val next = withContext(Dispatchers.Default) {
             val settingsEntity = repo.settings()
             val settings = settingsEntity.toSettings()
             val loaded = if (fetch) repo.refreshSnapshot() else repo.loadSnapshot()
             val snapshot = loaded.snapshot
             val rejected = repo.rejected()
+            val excluded = repo.excludedIds()
             val decision = repo.decision()
             val today = LocalDate.now()
             val base = repo.base(settings, repo.lockedLegs(), today)
-            val result = repo.plan(snapshot, settings, base, rejected)
+            val result = repo.plan(snapshot, settings, base, rejected, excluded)
             var advice: String? = null
             var better = false
             if (decision != null) {
-                val cmp = repo.check(snapshot, decision, settings, base, rejected).comparison
+                val cmp = repo.check(snapshot, decision, settings, base, rejected, excluded).comparison
                 when {
                     cmp == null -> advice = "Zatwierdzona strategia jest nadal najlepsza."
                     cmp.notify -> { advice = "Jest lepsza strategia: ${signedMoney(cmp.difference)} (powyżej progu powiadomienia)."; better = true }
@@ -92,15 +100,15 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             }
             val horizonEnd = decision?.let { LocalDate.parse(it.horizonEnd) } ?: base.start.plusMonths(settings.horizonMonths.toLong())
             val hold = decision?.let { BigDecimal(it.finalValue) } ?: result.inHorizon.firstOrNull()?.finalValue
-            val breaks = if (hold != null && base.locked.isNotEmpty()) repo.breakOptions(snapshot, base, hold, horizonEnd, settings) else emptyList()
+            val breaks = if (hold != null && base.locked.isNotEmpty()) repo.breakOptions(snapshot, base, hold, horizonEnd, settings, excluded) else emptyList()
             UiState(
                 loading = false, settings = settingsEntity, snapshot = snapshot, source = loaded.source,
                 snapshotNote = loaded.note, result = result, decision = decision, locked = base.locked,
-                breakOptions = breaks, holdValue = hold, advice = advice, adviceIsBetter = better,
+                breakOptions = breaks, holdValue = hold, advice = advice, adviceIsBetter = better, excluded = excluded,
             )
         }
         // Informacje jednorazowe i błąd formularza przeżywają przeliczenie.
-        _state.value = next.copy(notice = old.notice, settingsError = null)
+        _state.update { next.copy(notice = it.notice, settingsError = null) }
     }
 
     private fun decisionOf(s: Strategy): DecisionEntity {
@@ -151,6 +159,28 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             repo.reject(RejectedEntity(s.fingerprint, s.finalValue.toPlainString(), LocalDate.now().toString()))
             compute(fetch = false)
+        }
+    }
+
+    /** Wyklucza ofertę ze strategii albo ją przywraca. Zawarte już lokaty nie są ruszane. */
+    fun toggleExcluded(offerId: String) {
+        viewModelScope.launch {
+            val nowExcluded = offerId !in repo.excludedIds()
+            repo.setExcluded(offerId, nowExcluded)
+            compute(fetch = false)
+            _state.update {
+                it.copy(notice = if (nowExcluded) "Oferta wykluczona ze strategii. Możesz ją przywrócić na jej ekranie szczegółów." else "Oferta przywrócona do strategii.")
+            }
+        }
+    }
+
+    /** Przycisk testowy w ustawieniach: sprawdza, czy powiadomienia dochodzą na tym telefonie. */
+    fun testNotification(permissionGranted: Boolean = true) {
+        val ok = permissionGranted && Notifier.post(
+            getApplication<Application>(), "Test powiadomień", "Tak będzie wyglądać powiadomienie o lepszej strategii.", test = true,
+        )
+        _state.update {
+            it.copy(notice = if (ok) "Wysłano testowe powiadomienie." else "Brak zgody na powiadomienia. Włącz je dla aplikacji w ustawieniach systemu.")
         }
     }
 

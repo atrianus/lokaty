@@ -116,6 +116,14 @@ Jeśli dokumentów nie da się odczytać, ich treść streszcza ten plik i `docs
 - VeloBank: strona banku ma aktywną „Lokatę na Nowe Środki” edycja 14/2026 (13.11–9.12.2026): 2 mies. 3,0%, 3 mies. 3,2%, 6 mies. 3,5%, max 190 000 zł, nowe środki względem 9.11.2026 (wcześniejsza informacja z analizy.pl o wycofaniu była błędna). Dodane jako 3 zweryfikowane oferty z parserem; zasady zerwania nieznane.
 - Push z sesji agenta działa po instalacji Claude GitHub App (od 25.11.2026); pliki workflow nadal najlepiej wklejać ręcznie.
 
+## 8c. Wersja 0.3.0 (1.12.2026)
+
+- Zbudowane: ręczne wykluczanie ofert (zakładka „Oferty”, `Exclusions` w silniku, tabela `excluded_offer`, migracja Room 2→3 bez kasowania danych, eksport wersji 2 z wykluczeniami, import wersji 1 nadal działa), ekran szczegółów oferty (warunki, uwagi, braki, link do banku, wykluczenie/przywrócenie), powiadomienia (jedno na strategię: `lastNotifiedFingerprint`, dotknięcie otwiera aplikację, przycisk testowy, zadanie dobowe z warunkiem sieci), kontrola krzyżowa liczb i kalendarza.
+- Podatek potwierdzony w źródłach: art. 63 § 1a Ordynacji podatkowej, „do pełnych groszy w górę” (podatek 19% od odsetek, art. 30a ust. 1 pkt 1–3 ustawy o PIT). Silnik ma status „potwierdzone”. Do dopilnowania: sprawdzić jeszcze w ISAP aktualne brzmienie przed publikacją w sklepie.
+- Dodano oferty: BNP „Twoja Lokata na nowe środki” 4 mies., Erste (terminowa 3/6/12 mies., jesienna 3 mies., dla młodych 2 mies., z funduszem 3 mies.). Dwie ostatnie mają adnotację „Kwalifikowalność: sprawdź” (decyzja użytkownika z 27.11: oferty z ograniczeniami dodawane z adnotacją; poza aplikacją tylko oferty ze zmiennym lub warunkowym oprocentowaniem: Dynamiczny Zysk, Overnight).
+- Testy: Python 80 OK (nowy `tools/test_android_static.py`); silnik: `ExclusionTest`, `ReferenceTest` oraz dotychczasowe OK. Nie sprawdzone lokalnie: kompilacja i działanie aplikacji (CI + test na telefonie wg `docs/TESTY-0.3.0.md`).
+- Do zrobienia w następnym kroku (pkt 5): `day_count_rule` dla ofert, zasady zerwania (VeloBank, BNP), brakujące banki (Millennium, ING, Citi), porównanie wyników z kalkulatorami banków.
+
 ## 9. Jak pracujemy (praktyczne uwagi)
 
 - Agent przygotowuje kod i testy w środowisku (Python, Kotlin przez kompilator dołączony do Gradle), pakuje zmienione pliki do `.zip`; użytkownik wgrywa je do GitHuba **przez przeglądarkę** (Add file → Upload files) i potwierdza CI w zakładce Actions.

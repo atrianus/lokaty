@@ -18,6 +18,10 @@ data class OfferRef(
     /** Nazwa produktu i adres strony oferty: tylko do wyświetlania, nie wpływają na obliczenia. */
     val title: String = "",
     val sourceUrl: String? = null,
+    /** Opis warunków z migawki (uwagi), data ostatniej weryfikacji i brakujące pola: tylko do wyświetlania na ekranie szczegółów. */
+    val notes: List<String> = emptyList(),
+    val lastVerifiedAt: String? = null,
+    val missing: List<String> = emptyList(),
 )
 
 data class Leg(val offerId: String, val start: LocalDate, val amount: BigDecimal, val result: Result, val labels: List<String> = emptyList())

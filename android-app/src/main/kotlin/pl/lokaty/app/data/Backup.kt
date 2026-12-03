@@ -11,12 +11,14 @@ data class UserData(
     val decision: DecisionEntity?,
     val locked: List<LockedEntity>,
     val rejected: List<RejectedEntity>,
+    val excluded: List<ExcludedEntity> = emptyList(),
 )
 
 /** Eksport i import danych użytkownika jako JSON. Import jest „wszystko albo nic”: najpierw pełna walidacja, potem zamiana całości. */
 object Backup {
     const val FORMAT = "lokaty-backup"
-    const val VERSION = 1
+    /** Wersja 2 dodaje wykluczone oferty i odcisk powiadomionej strategii; wersja 1 nadal się importuje. */
+    const val VERSION = 2
 
     fun export(d: UserData): String {
         val o = JSONObject()
@@ -32,6 +34,7 @@ object Backup {
                 put("fingerprint", it.fingerprint); put("description", it.description); put("finalValue", it.finalValue)
                 put("capital", it.capital); put("start", it.start); put("horizonEnd", it.horizonEnd)
                 put("lastNotifiedDifference", it.lastNotifiedDifference ?: JSONObject.NULL); put("approvedAt", it.approvedAt)
+                put("lastNotifiedFingerprint", it.lastNotifiedFingerprint ?: JSONObject.NULL)
             })
         }
         o.put("locked", JSONArray().apply {
@@ -47,6 +50,9 @@ object Backup {
                 put(JSONObject().apply { put("fingerprint", it.fingerprint); put("valueAtRejection", it.valueAtRejection); put("rejectedAt", it.rejectedAt) })
             }
         })
+        o.put("excluded", JSONArray().apply {
+            d.excluded.forEach { put(JSONObject().apply { put("offerId", it.offerId); put("excludedAt", it.excludedAt) }) }
+        })
         return o.toString(2)
     }
 
@@ -54,7 +60,7 @@ object Backup {
     fun parse(text: String): UserData {
         val o = try { JSONObject(text) } catch (e: Exception) { throw IllegalArgumentException("To nie jest poprawny plik JSON.") }
         if (o.optString("format") != FORMAT) throw IllegalArgumentException("To nie jest plik eksportu aplikacji Lokaty.")
-        if (o.optInt("version", -1) != VERSION) throw IllegalArgumentException("Nieobsługiwana wersja pliku eksportu.")
+        if (o.optInt("version", -1) !in 1..VERSION) throw IllegalArgumentException("Nieobsługiwana wersja pliku eksportu.")
         try {
             val s = o.getJSONObject("settings")
             val settings = SettingsEntity(
@@ -72,6 +78,7 @@ object Backup {
                     start = date(it.getString("start")), horizonEnd = date(it.getString("horizonEnd")),
                     lastNotifiedDifference = if (it.isNull("lastNotifiedDifference")) null else dec(it.getString("lastNotifiedDifference")),
                     approvedAt = date(it.getString("approvedAt")),
+                    lastNotifiedFingerprint = if (it.isNull("lastNotifiedFingerprint")) null else it.optString("lastNotifiedFingerprint").ifBlank { null },
                 )
             }
             val locked = (o.optJSONArray("locked") ?: JSONArray()).let { a ->
@@ -86,7 +93,13 @@ object Backup {
                     RejectedEntity(r.getString("fingerprint"), dec(r.getString("valueAtRejection")), date(r.getString("rejectedAt")))
                 }
             }
-            return UserData(settings, decision, locked, rejected)
+            val excluded = (o.optJSONArray("excluded") ?: JSONArray()).let { a ->
+                (0 until a.length()).map {
+                    val e = a.getJSONObject(it)
+                    ExcludedEntity(e.getString("offerId").also { id -> require(id.isNotBlank()) }, date(e.getString("excludedAt")))
+                }
+            }
+            return UserData(settings, decision, locked, rejected, excluded)
         } catch (e: Exception) {
             throw IllegalArgumentException("Plik eksportu jest uszkodzony albo ma niepoprawne wartości. Nic nie zostało zmienione.")
         }
