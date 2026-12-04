@@ -9,21 +9,24 @@
       "rate_annual": "1,00",
       "amount_min": "1000 zł",
       "amount_max": "1 mln zł",
-      "account_required": "unknown",
       "early_termination_interest": "lose_all",
+      "account_required": "unknown",
       "new_customer_only": "unknown",
       "new_funds_only": "unknown",
       "one_time_only": "unknown",
-      "eligibility_summary": "Kwota maksymalna w bankowości internetowej Erste i aplikacji Erste 1 mln zł; w placówce brak limitu wpłaty.",
       "valid_from": null,
       "valid_until": null,
+      "eligibility_summary": "Kwota minimalna 1000 zł. Kwota maksymalna w bankowości internetowej Erste i aplikacja Erste 1 mln zł; w placówce brak limitu wpłaty.",
       "evidence": {
         "rate": "3 miesiące 1,00%",
-        "term": "Wybierasz czas trwania lokaty na 3, 6, 12 miesięcy",
+        "term": "3 miesiące",
         "amounts": "Kwota minimalna 1000 zł. Kwota maksymalna w bankowości internetowej Erste i aplikacja Erste 1 mln zł; w placówce brak limitu wpłaty.",
-        "conditions": "Stawki oprocentowania podane są w skali rocznej.",
+        "conditions": "Oprocentowanie stałe. Stawki oprocentowania podane są w skali rocznej.",
         "early_termination": "Jeśli potrzebujesz wcześniej wypłacić pieniądze, możesz zakończyć lokatę, nie otrzymasz wtedy odsetek."
-      }
+      },
+      "unverified_quotes": [
+        "cytat „conditions” nie jest dosłownym fragmentem strony"
+      ]
     },
     {
       "product_name": "Lokata terminowa",
@@ -32,21 +35,24 @@
       "rate_annual": "1,25",
       "amount_min": "1000 zł",
       "amount_max": "1 mln zł",
-      "account_required": "unknown",
       "early_termination_interest": "lose_all",
+      "account_required": "unknown",
       "new_customer_only": "unknown",
       "new_funds_only": "unknown",
       "one_time_only": "unknown",
-      "eligibility_summary": "Kwota maksymalna w bankowości internetowej Erste i aplikacji Erste 1 mln zł; w placówce brak limitu wpłaty.",
       "valid_from": null,
       "valid_until": null,
+      "eligibility_summary": "Kwota minimalna 1000 zł. Kwota maksymalna w bankowości internetowej Erste i aplikacja Erste 1 mln zł; w placówce brak limitu wpłaty.",
       "evidence": {
         "rate": "6 miesięcy 1,25%",
-        "term": "Wybierasz czas trwania lokaty na 3, 6, 12 miesięcy",
+        "term": "6 miesięcy",
         "amounts": "Kwota minimalna 1000 zł. Kwota maksymalna w bankowości internetowej Erste i aplikacja Erste 1 mln zł; w placówce brak limitu wpłaty.",
-        "conditions": "Stawki oprocentowania podane są w skali rocznej.",
+        "conditions": "Oprocentowanie stałe. Stawki oprocentowania podane są w skali rocznej.",
         "early_termination": "Jeśli potrzebujesz wcześniej wypłacić pieniądze, możesz zakończyć lokatę, nie otrzymasz wtedy odsetek."
-      }
+      },
+      "unverified_quotes": [
+        "cytat „conditions” nie jest dosłownym fragmentem strony"
+      ]
     },
     {
       "product_name": "Lokata terminowa",
@@ -55,25 +61,28 @@
       "rate_annual": "1,50",
       "amount_min": "1000 zł",
       "amount_max": "1 mln zł",
-      "account_required": "unknown",
       "early_termination_interest": "lose_all",
+      "account_required": "unknown",
       "new_customer_only": "unknown",
       "new_funds_only": "unknown",
       "one_time_only": "unknown",
-      "eligibility_summary": "Kwota maksymalna w bankowości internetowej Erste i aplikacji Erste 1 mln zł; w placówce brak limitu wpłaty.",
       "valid_from": null,
       "valid_until": null,
+      "eligibility_summary": "Kwota minimalna 1000 zł. Kwota maksymalna w bankowości internetowej Erste i aplikacja Erste 1 mln zł; w placówce brak limitu wpłaty.",
       "evidence": {
         "rate": "12 miesięcy 1,50%",
-        "term": "Wybierasz czas trwania lokaty na 3, 6, 12 miesięcy",
+        "term": "12 miesięcy",
         "amounts": "Kwota minimalna 1000 zł. Kwota maksymalna w bankowości internetowej Erste i aplikacja Erste 1 mln zł; w placówce brak limitu wpłaty.",
-        "conditions": "Stawki oprocentowania podane są w skali rocznej.",
+        "conditions": "Oprocentowanie stałe. Stawki oprocentowania podane są w skali rocznej.",
         "early_termination": "Jeśli potrzebujesz wcześniej wypłacić pieniądze, możesz zakończyć lokatę, nie otrzymasz wtedy odsetek."
-      }
+      },
+      "unverified_quotes": [
+        "cytat „conditions” nie jest dosłownym fragmentem strony"
+      ]
     }
   ],
   "rejected": [],
   "conflicts": [],
-  "extracted_at": "2026-12-03T05:24:27Z",
+  "extracted_at": "2026-12-04T06:10:43Z",
   "model": "claude-haiku-5-5"
 }
