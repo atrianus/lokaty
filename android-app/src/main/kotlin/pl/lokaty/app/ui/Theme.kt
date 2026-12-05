@@ -6,6 +6,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import pl.lokaty.app.data.ThemeMode
 
 private val Green = Color(0xFF0B6E4F)
 private val LightScheme = lightColorScheme(
@@ -43,6 +44,11 @@ private val DarkScheme = darkColorScheme(
 
 /** Zysk (dodatni) w kolorze głównym, żeby kwoty „na plus” były czytelne w obu trybach. */
 @Composable
-fun LokatyTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = if (isSystemInDarkTheme()) DarkScheme else LightScheme, content = content)
+fun LokatyTheme(mode: ThemeMode = ThemeMode.SYSTEM, content: @Composable () -> Unit) {
+    val dark = when (mode) {
+        ThemeMode.SYSTEM -> isSystemInDarkTheme()
+        ThemeMode.LIGHT -> false
+        ThemeMode.DARK -> true
+    }
+    MaterialTheme(colorScheme = if (dark) DarkScheme else LightScheme, content = content)
 }

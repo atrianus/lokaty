@@ -10,7 +10,7 @@
   "interest_type": "at_maturity",
   "rate_annual": "3.40",
   "tax_timing": "at_end",
-  "day_count_rule": "unknown",
+  "day_count_rule": "actual_365",
   "rounding": {
     "source": "default",
     "mode": "half_up"
@@ -24,7 +24,8 @@
     "notes": [
       "Limit 3 lokat jednocześnie",
       "Wymagane nowe środki względem dnia odniesienia 12.11.2026",
-      "Stawka i daty porównane ze stroną banku 23.11.2026"
+      "Stawka i daty porównane ze stroną banku 23.11.2026",
+      "actual/365 wg starszych regulaminów PKO; bieżącego regulaminu lokat nie udało się odczytać"
     ]
   },
   "early_termination": {
@@ -37,7 +38,6 @@
   "last_verified_at": "2026-12-05T14:36:10Z",
   "completeness": "partial",
   "missing": [
-    "day_count_rule",
     "amount_max_new_funds_limit"
   ],
   "valid_until": "2026-12-14",

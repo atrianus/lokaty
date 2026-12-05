@@ -72,17 +72,49 @@ class ZasobyTest(unittest.TestCase):
 
     def test_zakladki_i_ekran_szczegolow(self):
         s = text("ui/Screens.kt")
-        for label in ("Strategie", "Oferty", "Ustawienia", "Dane"):
+        for label in ("Strategie", "Oferty", "Mój plan", "Opcje"):
             self.assertIn(f'Text("{label}")', s)
+        for old in ('Text("Ustawienia")', 'Text("Dane")', "Horyzont", "Próg powiadomienia"):
+            self.assertNotIn(old, s)
         self.assertIn("OfferDetailScreen(", s)
         self.assertIn("BackHandler(", s)
 
 
+class WprowadzenieIOpcjeTest(unittest.TestCase):
+    def test_pierwsze_uruchomienie_wymusza_dane_planu(self):
+        s = text("ui/Screens.kt")
+        self.assertIn("if (!state.prefs.onboarded)", s)
+        self.assertIn("OnboardingScreen(", s)
+        # przycisk jest nieaktywny, dopóki wszystkie trzy pola nie są wypełnione
+        self.assertIn("enabled = ready", s)
+        self.assertIn('if (initial) ""', s)
+        for label in ("Kwota do ulokowania (zł)", "Na ile miesięcy odkładasz pieniądze", "Powiadom mnie, gdy da się zyskać więcej o (zł)"):
+            self.assertIn(label, s)
+
+    def test_opcje_zawieraja_dane_i_podstawowe_ustawienia(self):
+        s = text("ui/Screens.kt")
+        for needle in ("Powiadamiaj o lepszej strategii", "Sprawdzaj tylko przez Wi", "ACTION_APP_NOTIFICATION_SETTINGS",
+                       "ThemeMode.DARK", "Eksportuj dane do pliku", "Usuń wszystkie moje dane", "Pokaż wprowadzenie jeszcze raz", "Wersja aplikacji"):
+            self.assertIn(needle, s)
+
+    def test_wylaczone_powiadomienia_zatrzymuja_zadanie_w_tle(self):
+        self.assertIn("notificationsEnabled) return Result.success()", text("work/DailyCheckWorker.kt"))
+
+    def test_zakonczenie_wprowadzenia_i_usuniecie_danych_w_viewmodel(self):
+        v = text("ui/MainViewModel.kt")
+        self.assertRegex(v, r"fun completeOnboarding\([^)]*\)")
+        self.assertIn("onboarded = true", v)
+        self.assertIn("repo.deleteAllUserData()", v)
+        self.assertIn("DailyCheckScheduler.schedule", v)
+
+
 class PowiadomieniaTest(unittest.TestCase):
     def test_zadanie_w_tle_raz_na_dobe_z_siecia(self):
-        a = text("LokatyApp.kt")
+        a = text("work/DailyCheckScheduler.kt")
         self.assertIn("PeriodicWorkRequestBuilder<DailyCheckWorker>(1, TimeUnit.DAYS)", a)
         self.assertIn("NetworkType.CONNECTED", a)
+        self.assertIn("NetworkType.UNMETERED", a)
+        self.assertIn("DailyCheckScheduler.schedule", text("LokatyApp.kt"))
 
     def test_worker_uzywa_wykluczen_i_zapisuje_odcisk_tylko_po_wyslaniu(self):
         w = text("work/DailyCheckWorker.kt")

@@ -1,6 +1,8 @@
 package pl.lokaty.app.ui
 
 import android.Manifest
+import android.content.Intent
+import android.provider.Settings
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.BackHandler
@@ -37,6 +39,8 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -60,6 +64,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import pl.lokaty.app.R
 import pl.lokaty.app.data.SnapshotSource
+import pl.lokaty.app.data.ThemeMode
 import pl.lokaty.engine.BreakOption
 import pl.lokaty.engine.Confidence
 import pl.lokaty.engine.LockedLeg
@@ -112,6 +117,11 @@ fun MainScreen(vm: MainViewModel = viewModel()) {
     val detail = detailId?.let { names.offer(it) }
     // Przycisk „wstecz” zamyka ekran szczegółów zamiast wychodzić z aplikacji.
     BackHandler(enabled = detail != null) { detailId = null }
+    // Pierwsze uruchomienie: najpierw wprowadzenie i dane planu, dopiero potem aplikacja (ekran startowy: Strategie).
+    if (!state.prefs.onboarded) {
+        OnboardingScreen(state, vm::completeOnboarding)
+        return
+    }
     Scaffold(
         bottomBar = {
             NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
@@ -119,10 +129,10 @@ fun MainScreen(vm: MainViewModel = viewModel()) {
                     icon = { Icon(painterResource(R.drawable.ic_tab_strategies), contentDescription = null) })
                 NavigationBarItem(selected = tab == 1, onClick = { tab = 1; detailId = null }, label = { Text("Oferty") },
                     icon = { Icon(painterResource(R.drawable.ic_tab_offers), contentDescription = null) })
-                NavigationBarItem(selected = tab == 2, onClick = { tab = 2; detailId = null }, label = { Text("Ustawienia") },
+                NavigationBarItem(selected = tab == 2, onClick = { tab = 2; detailId = null }, label = { Text("Mój plan") },
                     icon = { Icon(painterResource(R.drawable.ic_tab_settings), contentDescription = null) })
-                NavigationBarItem(selected = tab == 3, onClick = { tab = 3; detailId = null }, label = { Text("Dane") },
-                    icon = { Icon(painterResource(R.drawable.ic_tab_data), contentDescription = null) })
+                NavigationBarItem(selected = tab == 3, onClick = { tab = 3; detailId = null }, label = { Text("Opcje") },
+                    icon = { Icon(painterResource(R.drawable.ic_tab_options), contentDescription = null) })
             }
         },
     ) { padding ->
@@ -137,8 +147,8 @@ fun MainScreen(vm: MainViewModel = viewModel()) {
                 when (tab) {
                     0 -> StrategiesTab(state, names, vm) { id -> if (names.offer(id) != null) detailId = id }
                     1 -> OffersTab(state, names) { id -> if (names.offer(id) != null) detailId = id }
-                    2 -> SettingsTab(state, vm::saveSettings, vm::testNotification)
-                    else -> DataTab(state, vm)
+                    2 -> PlanTab(state, vm::saveSettings)
+                    else -> OptionsTab(state, vm)
                 }
             }
         }
@@ -183,16 +193,16 @@ private fun StrategiesTab(state: UiState, names: Names, vm: MainViewModel, onOpe
         if (result != null) {
             item {
                 SectionTitle(
-                    "Strategie w horyzoncie",
-                    if (state.settings.capital.isNotBlank()) "Kapitał ${money(BigDecimal(state.settings.capital))}, horyzont ${state.settings.horizonMonths} mies." else null,
+                    "Strategie dopasowane do Twojego planu",
+                    if (state.settings.capital.isNotBlank()) "Kwota ${money(BigDecimal(state.settings.capital))}, czas lokowania ${state.settings.horizonMonths} mies." else null,
                 )
             }
             if (result.inHorizon.isEmpty()) {
-                item { InfoCard("Brak strategii mieszczących się w horyzoncie. Spróbuj wydłużyć horyzont w ustawieniach albo sprawdź ponownie po pobraniu świeższych ofert.") }
+                item { InfoCard("Brak strategii mieszczących się w Twoim czasie lokowania. Spróbuj wydłużyć czas w zakładce Mój plan albo sprawdź ponownie po pobraniu świeższych ofert.") }
             }
             items(result.inHorizon, key = { "in-" + it.fingerprint }) { s -> StrategyCard(s, state, names, vm, onOpenOffer) }
             if (result.overHorizon.isNotEmpty()) {
-                item { SectionTitle("Poza horyzontem", "Dają więcej, ale kończą się później. Możesz je odrzucić; aplikacja to zapamięta.") }
+                item { SectionTitle("Dłuższe niż Twój czas lokowania", "Dają więcej, ale kończą się później. Możesz je odrzucić; aplikacja to zapamięta.") }
                 items(result.overHorizon, key = { "over-" + it.fingerprint }) { s -> StrategyCard(s, state, names, vm, onOpenOffer) }
             }
             if (result.unverified.isNotEmpty()) {
@@ -273,7 +283,7 @@ private fun DecisionCard(description: String, finalValue: BigDecimal, state: UiS
         AlertDialog(
             onDismissRequest = { confirm = false },
             title = { Text("Wyczyścić?") },
-            text = { Text("Usunięta zostanie zatwierdzona strategia i zapis zawartych lokat. Ustawienia i odrzucone strategie zostają.") },
+            text = { Text("Usunięta zostanie zatwierdzona strategia i zapis zawartych lokat. Plan i odrzucone strategie zostają.") },
             confirmButton = { TextButton(onClick = { confirm = false; onReset() }) { Text("Wyczyść") } },
             dismissButton = { TextButton(onClick = { confirm = false }) { Text("Anuluj") } },
         )
@@ -301,7 +311,7 @@ private fun StrategyCard(s: Strategy, state: UiState, names: Names, vm: MainView
             if (s.overHorizon) {
                 Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.tertiaryContainer, contentColor = MaterialTheme.colorScheme.onTertiaryContainer) {
                     Text(
-                        "Wykracza poza horyzont o ${s.extraDays ?: "?"} dni; dodatkowy zysk względem najlepszej w horyzoncie: ${s.extraProfit?.let { signedMoney(it) } ?: "?"}.",
+                        "Kończy się później niż Twój czas lokowania o ${s.extraDays ?: "?"} dni; dodatkowy zysk względem najlepszej mieszczącej się w czasie: ${s.extraProfit?.let { signedMoney(it) } ?: "?"}.",
                         Modifier.padding(10.dp), style = MaterialTheme.typography.bodySmall,
                     )
                 }
@@ -391,7 +401,7 @@ private fun BreakCard(o: BreakOption, names: Names) {
                     Text(title, style = MaterialTheme.typography.labelLarge)
                     Text("Wypłata ${money(v.payoutNow)}, dostępna ${date(v.availableDate)}.", style = MaterialTheme.typography.bodyMedium)
                     Text(
-                        "Wartość na końcu horyzontu: ${money(v.finalValue)} (${signedMoney(v.difference)} względem utrzymania lokaty).",
+                        "Wartość na końcu czasu lokowania: ${money(v.finalValue)} (${signedMoney(v.difference)} względem utrzymania lokaty).",
                         style = MaterialTheme.typography.bodyMedium,
                         color = if (v.difference.signum() > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                     )
@@ -405,56 +415,63 @@ private fun BreakCard(o: BreakOption, names: Names) {
 }
 
 @Composable
-private fun SettingsTab(state: UiState, onSave: (String, String, String) -> Unit, onTestNotification: (Boolean) -> Unit) {
-    val context = LocalContext.current
-    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> onTestNotification(granted) }
-    var capital by remember(state.settings) { mutableStateOf(state.settings.capital) }
-    var threshold by remember(state.settings) { mutableStateOf(state.settings.thresholdPln) }
-    var months by remember(state.settings) { mutableStateOf(state.settings.horizonMonths.toString()) }
+private fun PlanFields(state: UiState, initial: Boolean, buttonText: String, onSubmit: (String, String, String) -> Unit) {
+    var capital by remember(if (initial) Unit else state.settings) { mutableStateOf(if (initial) "" else state.settings.capital) }
+    var months by remember(if (initial) Unit else state.settings) { mutableStateOf(if (initial) "" else state.settings.horizonMonths.toString()) }
+    var threshold by remember(if (initial) Unit else state.settings) { mutableStateOf(if (initial) "" else state.settings.thresholdPln) }
     val decimal = KeyboardOptions(keyboardType = KeyboardType.Decimal)
+    val ready = capital.isNotBlank() && months.isNotBlank() && threshold.isNotBlank()
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        OutlinedTextField(
+            capital, { capital = it }, label = { Text("Kwota do ulokowania (zł)") }, singleLine = true, keyboardOptions = decimal,
+            supportingText = { Text("Ile pieniędzy chcesz ulokować na lokatach. Od tej kwoty liczymy zysk.") },
+            modifier = Modifier.fillMaxWidth(),
+        )
+        OutlinedTextField(
+            months, { months = it }, label = { Text("Na ile miesięcy odkładasz pieniądze") }, singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            supportingText = { Text("Po ilu miesiącach chcesz znów mieć te pieniądze do dyspozycji. Strategie, które kończą się później, pokażemy osobno.") },
+            modifier = Modifier.fillMaxWidth(),
+        )
+        OutlinedTextField(
+            threshold, { threshold = it }, label = { Text("Powiadom mnie, gdy da się zyskać więcej o (zł)") }, singleLine = true, keyboardOptions = decimal,
+            supportingText = { Text("Aplikacja codziennie sprawdza oferty. Gdy znajdzie strategię lepszą od Twojej o co najmniej tyle złotych, wyśle powiadomienie. Mniejsze różnice zobaczysz w aplikacji, ale bez powiadomienia.") },
+            modifier = Modifier.fillMaxWidth(),
+        )
+        state.settingsError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
+        Button(onClick = { onSubmit(capital, threshold, months) }, enabled = ready, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text(buttonText) }
+    }
+}
+
+@Composable
+private fun OnboardingScreen(state: UiState, onDone: (String, String, String) -> Unit) {
+    LazyColumn(Modifier.fillMaxWidth(), contentPadding = androidx.compose.foundation.layout.PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        item { Spacer(Modifier.height(24.dp)) }
+        item { Text("Witaj w Lokatach", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold) }
+        item {
+            Text(
+                "Aplikacja układa z aktualnych ofert polskich banków najlepszą kolejność lokat dla Twoich pieniędzy i powiadamia, gdy pojawi się lepsza. " +
+                    "Nie zakłada lokat za Ciebie, a wszystkie dane zostają na tym telefonie.",
+                style = MaterialTheme.typography.bodyLarge,
+            )
+        }
+        item { SectionTitle("Zacznijmy od trzech informacji", "Wszystkie są potrzebne, żeby policzyć strategie. Zmienisz je później w zakładce Mój plan.") }
+        item { PlanFields(state, initial = true, buttonText = "Zacznij", onSubmit = onDone) }
+        item {
+            Text(
+                "Wyniki są przybliżone i nie są poradą finansową; przed założeniem lokaty sprawdź warunki w banku, w tym limit gwarancji BFG.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun PlanTab(state: UiState, onSave: (String, String, String) -> Unit) {
     LazyColumn(Modifier.fillMaxWidth(), contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        item { Text("Ustawienia", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold) }
-        item {
-            OutlinedTextField(capital, { capital = it }, label = { Text("Kapitał (zł)") }, singleLine = true, keyboardOptions = decimal, modifier = Modifier.fillMaxWidth())
-        }
-        item {
-            OutlinedTextField(
-                months, { months = it }, label = { Text("Horyzont (miesiące)") }, singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                supportingText = { Text("To miękki limit: strategie dłuższe są pokazywane osobno.") },
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-        item {
-            OutlinedTextField(
-                threshold, { threshold = it }, label = { Text("Próg powiadomienia (zł)") }, singleLine = true, keyboardOptions = decimal,
-                supportingText = { Text("Powiadomienie o lepszej strategii od tej przewagi. Mniejsze przewagi są oznaczane, nie ukrywane.") },
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-        state.settingsError?.let { item { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) } }
-        item { Button(onClick = { onSave(capital, threshold, months) }, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("Zapisz") } }
-        item {
-            Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Powiadomienia", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    Text(
-                        "Raz na dobę aplikacja w tle pobiera oferty i porównuje je z zatwierdzoną strategią. Gdy znajdzie lepszą o co najmniej próg, " +
-                            "wyśle jedno powiadomienie; kolejne o tej samej strategii dopiero po wzroście przewagi o następny próg. " +
-                            "Obliczenia robi Twój telefon, a powiadomienia możesz wyłączyć w ustawieniach systemu.",
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    OutlinedButton(
-                        onClick = {
-                            val needsAsk = Build.VERSION.SDK_INT >= 33 &&
-                                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
-                            if (needsAsk) permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) else onTestNotification(true)
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) { Text("Wyślij powiadomienie testowe") }
-                }
-            }
-        }
+        item { Text("Mój plan", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold) }
+        item { Text("Na tej podstawie aplikacja liczy strategie. Po zapisaniu przeliczy je od nowa.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        item { PlanFields(state, initial = false, buttonText = "Zapisz plan", onSubmit = onSave) }
         item {
             InfoCard("Limity wyszukiwania: do ${state.settings.maxLegs} lokat w strategii, ${state.settings.maxShown} pokazywane strategie, przerwa między lokatami do ${state.settings.maxGapDays} dni.")
         }
@@ -462,64 +479,137 @@ private fun SettingsTab(state: UiState, onSave: (String, String, String) -> Unit
 }
 
 @Composable
-private fun DataTab(state: UiState, vm: MainViewModel) {
+private fun SwitchRow(title: String, text: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f).padding(end = 12.dp)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Switch(checked = checked, onCheckedChange = onChange)
+    }
+}
+
+@Composable
+private fun OptionCard(title: String, content: @Composable () -> Unit) {
+    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            content()
+        }
+    }
+}
+
+@Composable
+private fun OptionsTab(state: UiState, vm: MainViewModel) {
+    val context = LocalContext.current
+    val prefs = state.prefs
     var confirmImport by remember { mutableStateOf(false) }
+    var confirmDelete by remember { mutableStateOf(false) }
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri -> if (uri != null) vm.exportTo(uri) }
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) vm.importFrom(uri) }
+    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> vm.testNotification(granted) }
     val snap = state.snapshot
+    val version = remember { runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "?" }
     LazyColumn(Modifier.fillMaxWidth(), contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        item { Text("Dane", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold) }
+        item { Text("Opcje", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold) }
         item {
-            Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("Oferty lokat", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    Text(
-                        when (state.source) {
-                            SnapshotSource.NETWORK -> "Źródło: pobrane z sieci."
-                            SnapshotSource.CACHE -> "Źródło: zapisane wcześniej na telefonie (brak świeżego pobrania)."
-                            SnapshotSource.SAMPLE -> "Źródło: dane przykładowe (wymyślone)."
-                        },
-                        style = MaterialTheme.typography.bodyMedium,
+            OptionCard("Powiadomienia") {
+                SwitchRow(
+                    "Powiadamiaj o lepszej strategii",
+                    "Raz na dobę aplikacja w tle sprawdza oferty. Po wyłączeniu nie pobiera ofert w tle i nie wysyła powiadomień.",
+                    prefs.notificationsEnabled, vm::setNotificationsEnabled,
+                )
+                SwitchRow(
+                    "Sprawdzaj tylko przez Wi‑Fi",
+                    "Oszczędza transfer danych w sieci komórkowej. Dotyczy sprawdzania w tle.",
+                    prefs.wifiOnly, vm::setWifiOnly,
+                )
+                OutlinedButton(
+                    onClick = {
+                        val needsAsk = Build.VERSION.SDK_INT >= 33 &&
+                            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                        if (needsAsk) permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) else vm.testNotification(true)
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                ) { Text("Wyślij powiadomienie testowe") }
+                TextButton(onClick = {
+                    context.startActivity(
+                        Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                     )
-                    if (snap != null) {
-                        Text("Migawka z ${date(snap.date)}, rewizja ${snap.revision}.", style = MaterialTheme.typography.bodyMedium)
-                        Text("Banki: ${snap.banks.size}, oferty: ${snap.offers.size}.", style = MaterialTheme.typography.bodyMedium)
+                }) { Text("Ustawienia powiadomień w systemie") }
+            }
+        }
+        item {
+            OptionCard("Wygląd") {
+                listOf(ThemeMode.SYSTEM to "Jak w telefonie", ThemeMode.LIGHT to "Jasny", ThemeMode.DARK to "Ciemny").forEach { (mode, label) ->
+                    Row(Modifier.fillMaxWidth().clickable { vm.setTheme(mode) }, verticalAlignment = Alignment.CenterVertically) {
+                        RadioButton(selected = prefs.theme == mode, onClick = { vm.setTheme(mode) })
+                        Text(label, style = MaterialTheme.typography.bodyLarge)
                     }
-                    state.snapshotNote?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                    OutlinedButton(onClick = vm::refresh, enabled = !state.loading) { Text("Pobierz oferty teraz") }
                 }
             }
         }
         item {
-            Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Twoje dane", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    Text(
-                        "Ustawienia, zatwierdzona strategia, zawarte lokaty, odrzucone strategie i wykluczone oferty są tylko na tym telefonie. " +
-                            "Kopia systemowa jest wyłączona, więc zapisz eksport do pliku, żeby nie stracić danych przy zmianie telefonu.",
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    Button(onClick = { exportLauncher.launch("lokaty-dane.json") }, modifier = Modifier.fillMaxWidth()) { Text("Eksportuj dane do pliku") }
-                    OutlinedButton(onClick = { confirmImport = true }, modifier = Modifier.fillMaxWidth()) { Text("Importuj dane z pliku") }
+            OptionCard("Oferty lokat") {
+                Text(
+                    when (state.source) {
+                        SnapshotSource.NETWORK -> "Źródło: pobrane z sieci."
+                        SnapshotSource.CACHE -> "Źródło: zapisane wcześniej na telefonie (brak świeżego pobrania)."
+                        SnapshotSource.SAMPLE -> "Źródło: dane przykładowe (wymyślone)."
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                if (snap != null) {
+                    Text("Migawka z ${date(snap.date)}, rewizja ${snap.revision}.", style = MaterialTheme.typography.bodyMedium)
+                    Text("Banki: ${snap.banks.size}, oferty: ${snap.offers.size}.", style = MaterialTheme.typography.bodyMedium)
                 }
+                state.snapshotNote?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                OutlinedButton(onClick = vm::refresh, enabled = !state.loading) { Text("Pobierz oferty teraz") }
             }
         }
         item {
-            InfoCard(
-                "Aplikacja liczy i porównuje oferty, ale nie jest doradcą ani nie zakłada lokat za Ciebie. Wyniki są przybliżone; " +
-                    "przed założeniem lokaty sprawdź warunki w banku, w tym limit gwarancji BFG.",
-            )
+            OptionCard("Twoje dane") {
+                Text(
+                    "Plan, zatwierdzona strategia, zawarte lokaty, odrzucone strategie i wykluczone oferty są tylko na tym telefonie. " +
+                        "Kopia systemowa jest wyłączona, więc zapisz eksport do pliku, żeby nie stracić danych przy zmianie telefonu.",
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                Button(onClick = { exportLauncher.launch("lokaty-dane.json") }, modifier = Modifier.fillMaxWidth()) { Text("Eksportuj dane do pliku") }
+                OutlinedButton(onClick = { confirmImport = true }, modifier = Modifier.fillMaxWidth()) { Text("Importuj dane z pliku") }
+                TextButton(onClick = { confirmDelete = true }) { Text("Usuń wszystkie moje dane", color = MaterialTheme.colorScheme.error) }
+            }
+        }
+        item {
+            OptionCard("Pomoc i informacje") {
+                TextButton(onClick = vm::showOnboardingAgain) { Text("Pokaż wprowadzenie jeszcze raz") }
+                Text("Wersja aplikacji: $version", style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    "Aplikacja liczy i porównuje oferty, ale nie jest doradcą ani nie zakłada lokat za Ciebie. Wyniki są przybliżone; " +
+                        "przed założeniem lokaty sprawdź warunki w banku, w tym limit gwarancji BFG.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
     if (confirmImport) {
         AlertDialog(
             onDismissRequest = { confirmImport = false },
             title = { Text("Zastąpić wszystkie dane?") },
-            text = { Text("Import usuwa obecne ustawienia, strategię, zawarte lokaty, odrzucone strategie i wykluczone oferty, a wstawia dane z pliku. Jeśli plik jest niepoprawny, nic się nie zmieni.") },
+            text = { Text("Import usuwa obecny plan, strategię, zawarte lokaty, odrzucone strategie i wykluczone oferty, a wstawia dane z pliku. Jeśli plik jest niepoprawny, nic się nie zmieni.") },
             confirmButton = {
                 TextButton(onClick = { confirmImport = false; importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) { Text("Wybierz plik") }
             },
             dismissButton = { TextButton(onClick = { confirmImport = false }) { Text("Anuluj") } },
+        )
+    }
+    if (confirmDelete) {
+        AlertDialog(
+            onDismissRequest = { confirmDelete = false },
+            title = { Text("Usunąć wszystkie dane?") },
+            text = { Text("Zniknie plan, zatwierdzona strategia, zawarte lokaty, odrzucone strategie i wykluczone oferty. Tej operacji nie można cofnąć (chyba że masz eksport do pliku). Aplikacja wróci do wprowadzenia.") },
+            confirmButton = { TextButton(onClick = { confirmDelete = false; vm.deleteAllData() }) { Text("Usuń") } },
+            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Anuluj") } },
         )
     }
 }

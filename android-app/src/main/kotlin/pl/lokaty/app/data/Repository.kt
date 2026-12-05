@@ -61,6 +61,9 @@ class Repository(private val context: Context) {
         dao.clearDecision(); dao.clearLocked()
     }
 
+    /** Usuwa wszystko, co użytkownik wprowadził (ustawienia wracają do domyślnych). */
+    suspend fun deleteAllUserData() = database.replaceAll(SettingsEntity(), null, emptyList(), emptyList(), emptyList())
+
     suspend fun exportJson(): String = Backup.export(UserData(settings(), decision(), lockedLegs(), rejected(), dao.excluded()))
 
     /** Import zastępuje wszystkie dane użytkownika. Rzuca IllegalArgumentException (bez zmian w bazie), gdy plik jest niepoprawny. */

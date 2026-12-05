@@ -12,13 +12,17 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import pl.lokaty.app.data.AppPrefs
 import pl.lokaty.app.data.DecisionEntity
 import pl.lokaty.app.data.LockedEntity
 import pl.lokaty.app.data.RejectedEntity
 import pl.lokaty.app.data.Repository
 import pl.lokaty.app.data.SettingsEntity
+import pl.lokaty.app.data.ThemeMode
+import pl.lokaty.app.data.UserPrefs
 import pl.lokaty.app.data.SnapshotSource
 import pl.lokaty.app.data.toSettings
+import pl.lokaty.app.work.DailyCheckScheduler
 import pl.lokaty.app.work.Notifier
 import pl.lokaty.engine.BreakOption
 import pl.lokaty.engine.LockedLeg
@@ -48,11 +52,14 @@ data class UiState(
     val excluded: Set<String> = emptySet(),
     /** Jednorazowa informacja (np. wynik importu). */
     val notice: String? = null,
+    /** Opcje samej aplikacji (wprowadzenie, powiadomienia, sieć, motyw). */
+    val prefs: UserPrefs = UserPrefs(),
 )
 
 class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val repo = Repository(app)
-    private val _state = MutableStateFlow(UiState())
+    private val appPrefs = AppPrefs(app)
+    private val _state = MutableStateFlow(UiState(prefs = appPrefs.load()))
     val state: StateFlow<UiState> = _state
 
     /** Kolejne przeliczenia nie nakładają się: wolniejsze (z siecią) nie nadpisze nowszego wyniku starym stanem. */
@@ -108,7 +115,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             )
         }
         // Informacje jednorazowe i błąd formularza przeżywają przeliczenie.
-        _state.update { next.copy(notice = it.notice, settingsError = null) }
+        _state.update { next.copy(notice = it.notice, settingsError = null, prefs = it.prefs) }
     }
 
     private fun decisionOf(s: Strategy): DecisionEntity {
@@ -184,24 +191,65 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Zapisuje plan (kwota, czas lokowania, próg powiadomienia). Zwraca true, gdy dane były poprawne. */
+    private suspend fun trySaveSettings(capital: String, threshold: String, horizonMonths: String): Boolean {
+        val cap = capital.replace(',', '.').trim().toBigDecimalOrNull()
+        val th = threshold.replace(',', '.').trim().toBigDecimalOrNull()
+        val months = horizonMonths.trim().toIntOrNull()
+        if (cap == null || th == null || months == null || cap.signum() <= 0 || th.signum() < 0 || months < 1 || months > 120) {
+            _state.update { it.copy(settingsError = "Kwota do ulokowania musi być większa od zera, minimalny zysk nie może być ujemny, a czas lokowania to 1–120 miesięcy.") }
+            return false
+        }
+        repo.saveSettings(
+            repo.settings().copy(
+                capital = cap.setScale(2, RoundingMode.HALF_UP).toPlainString(),
+                thresholdPln = th.setScale(2, RoundingMode.HALF_UP).toPlainString(),
+                horizonMonths = months,
+            ),
+        )
+        return true
+    }
+
     fun saveSettings(capital: String, threshold: String, horizonMonths: String) {
         viewModelScope.launch {
-            val cap = capital.replace(',', '.').trim().toBigDecimalOrNull()
-            val th = threshold.replace(',', '.').trim().toBigDecimalOrNull()
-            val months = horizonMonths.trim().toIntOrNull()
-            if (cap == null || th == null || months == null || cap.signum() <= 0 || th.signum() < 0 || months < 1 || months > 120) {
-                _state.update { it.copy(settingsError = "Kwota musi być większa od zera, próg nie może być ujemny, a horyzont to 1–120 miesięcy.") }
-                return@launch
-            }
-            repo.saveSettings(
-                _state.value.settings.copy(
-                    capital = cap.setScale(2, RoundingMode.HALF_UP).toPlainString(),
-                    thresholdPln = th.setScale(2, RoundingMode.HALF_UP).toPlainString(),
-                    horizonMonths = months,
-                ),
-            )
+            if (!trySaveSettings(capital, threshold, horizonMonths)) return@launch
             compute(fetch = false)
-            _state.update { it.copy(notice = "Ustawienia zapisane.") }
+            _state.update { it.copy(notice = "Plan zapisany.") }
+        }
+    }
+
+    /** Koniec wprowadzenia: zapisuje plan i dopiero wtedy pokazuje aplikację (ekran startowy to Strategie). */
+    fun completeOnboarding(capital: String, threshold: String, horizonMonths: String) {
+        viewModelScope.launch {
+            if (!trySaveSettings(capital, threshold, horizonMonths)) return@launch
+            setPrefs(_state.value.prefs.copy(onboarded = true))
+            compute(fetch = false)
+        }
+    }
+
+    fun showOnboardingAgain() = setPrefs(_state.value.prefs.copy(onboarded = false))
+
+    private fun setPrefs(p: UserPrefs) {
+        appPrefs.save(p)
+        _state.update { it.copy(prefs = p, settingsError = null) }
+    }
+
+    fun setNotificationsEnabled(on: Boolean) = setPrefs(_state.value.prefs.copy(notificationsEnabled = on))
+
+    fun setWifiOnly(on: Boolean) {
+        setPrefs(_state.value.prefs.copy(wifiOnly = on))
+        DailyCheckScheduler.schedule(getApplication<Application>(), on)
+    }
+
+    fun setTheme(mode: ThemeMode) = setPrefs(_state.value.prefs.copy(theme = mode))
+
+    /** Usuwa wszystkie dane użytkownika z telefonu (plan wraca do wartości domyślnych) i pokazuje wprowadzenie od nowa. */
+    fun deleteAllData() {
+        viewModelScope.launch {
+            repo.deleteAllUserData()
+            setPrefs(_state.value.prefs.copy(onboarded = false))
+            compute(fetch = false)
+            _state.update { it.copy(notice = "Dane zostały usunięte z telefonu.") }
         }
     }
 

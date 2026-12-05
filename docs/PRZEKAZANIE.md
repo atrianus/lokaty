@@ -132,3 +132,20 @@ Jeśli dokumentów nie da się odczytać, ich treść streszcza ten plik i `docs
 - Wartości referencyjne testów liczą niezależne skrypty Python (`tools/engine_reference.py`, `tools/optimizer_reference.py`); są to obliczenia według reguł projektu, nie porównanie z bankiem.
 - Zmiana schematu migawki: wersja pomocnicza (1.1) dla zmian niełamiących, główna (2.0) dla łamiących; żadna migawka jeszcze nie została opublikowana.
 - Pamięć użytkownika zawiera plik `/areas/aplikacja-lokaty.md` z historią decyzji (agent z dostępem do pamięci powinien go przeczytać).
+
+## 8d. Krok 5 (5.12.2026): regulaminy i nowe oferty
+- Regulaminy (ING 29.06.2026, Pekao 07.2025, Erste, mBank 25.06.2025, Millennium ZA_19_25 i ZA_80_25, VeloBank) potwierdzają model: faktyczne dni / 365, dni = zapadalność − start. Zaokrąglanie odsetek nie wynika z żadnego regulaminu (zostaje założenie half-up).
+- Zerwanie: ING, Pekao, Erste, Velo, Millennium Nowe Środki = utrata odsetek; mBank = stawka obniżona (0,01% wg oferty); Millennium Dedykowana = odsetki za faktyczny okres (oferty nie mamy).
+- Dodane banki: Credit Agricole, Santander Consumer Bank (to nie Erste/dawny Santander Bank Polska). Dodane oferty: ING (5), Millennium (2), Santander Consumer (7), Credit Agricole (6, w tym Prime z „Kwalifikowalność: sprawdź"), PKO Lokata mobilna 3 mies.
+- Pominięte celowo: oferty ze stawką „do" (Millennium Millenet, Urodzinowa), Zysk+ Progresja (stawka rosnąca, zerwanie częściowe), lokaty 1,50% Direct+/Zysk+, lokaty walutowe, PKO standardowe 1/1,75/2% (brak potwierdzonych okresów).
+- Strona Credit Agricole blokuje boty (robots.txt); jej stawek nie sprawdza codzienny wykrywacz.
+- Citi Handlowy: bankowość detaliczna (w tym lokaty) została przeniesiona do VeloBanku (informacja od użytkownika, 5.12.2026), więc bank i źródło usunięto z banks.json i sources.json. Oferty VeloBanku (edycja 14/2026: 2/3/6 mies., 3,0/3,2/3,5%, do 9.12.2026) zgadzają się ze stroną. „Elastyczne Konto Oszczędnościowe" Velo to konto, nie lokata, więc pominięte.
+
+## 8e. Alert o zmianie adresu strony banku (5.12.2026)
+Codzienny wykrywacz (`backend/collector/detect_changes.py`) liczy kolejne dni z problemem dla każdego źródła (`state/source_health.json`). Problem to: HTTP 404/410, przekierowanie na inną ścieżkę, brak znaku % na stronie (po 2 dniach) albo inna awaria pobrania (po 3 dniach). Workflow `collect.yml` zakłada wtedy Issue „Lokaty: adres strony banku do sprawdzenia" (GitHub wyśle właścicielowi powiadomienie), a gdy adresy znów działają, zamyka je. Użytkownicy aplikacji nic o tym nie widzą.
+
+## 8f. Wersja 0.4.0 (5.12.2026): uwagi pierwszych testerów
+- Wprowadzenie przy pierwszym uruchomieniu (kwota, czas lokowania, minimalny zysk do powiadomienia; wszystkie pola wymagane), potem ekranem startowym są Strategie.
+- Nazwy pól: „Kapitał” → „Kwota do ulokowania”, „Horyzont” → „Na ile miesięcy odkładasz pieniądze”, „Próg powiadomienia” → „Powiadom mnie, gdy da się zyskać więcej o (zł)”, każde z objaśnieniem. Zakładka „Ustawienia” → „Mój plan”.
+- Zakładka „Dane” przeniesiona do „Opcje”. Opcje: powiadomienia (włącz/wyłącz, tylko Wi‑Fi, test, ustawienia systemowe), motyw, oferty, eksport/import/usunięcie danych, wprowadzenie jeszcze raz, wersja. Opcje samej aplikacji są w SharedPreferences (`AppPrefs`), nie w bazie Room (bez migracji, nie wchodzą do eksportu).
+- Kolejne propozycje, jeśli testerzy poproszą: pora dnia sprawdzania, ciche godziny, język, blokada ekranu.

@@ -1,0 +1,49 @@
+{
+  "offer_id": "santander-consumer-bank/lokata-online-4m",
+  "bank_id": "santander-consumer-bank",
+  "product_name": "Lokata Online (nowe środki) 4 mies.",
+  "verification": "verified",
+  "term": {
+    "value": 4,
+    "unit": "months"
+  },
+  "interest_type": "at_maturity",
+  "rate_annual": "3.50",
+  "tax_timing": "at_end",
+  "day_count_rule": "unknown",
+  "rounding": {
+    "source": "default",
+    "mode": "half_up"
+  },
+  "valid_from": "2026-11-10",
+  "conditions": {
+    "new_customer_only": "no",
+    "new_funds_only": "yes",
+    "account_required": "unknown",
+    "one_time_only": "no",
+    "notes": [
+      "Nowe środki: wpłaty ponad saldo lokat terminowych w banku z 9.11.2026",
+      "Podwyższona stawka wymaga wszystkich zgód marketingowych",
+      "Tabela oprocentowania z 10.11.2026; strona nie podaje daty końca oferty",
+      "Lokata Mobilna (aplikacja) ma identyczne stawki i limit: https://www.santanderconsumer.pl/oszczednosci/lokaty-mobilne",
+      "To Santander Consumer Bank, nie Erste Bank Polska (dawniej Santander Bank Polska)",
+      "Zasady zerwania nie są podane na stronie"
+    ]
+  },
+  "early_termination": {
+    "allowed": "yes",
+    "interest_treatment": "unknown"
+  },
+  "availability_rule": "next_business_day",
+  "source_url": "https://www.santanderconsumer.pl/oszczednosci/lokaty-przez-internet",
+  "retrieved_at": "2026-12-05T14:30:00Z",
+  "last_verified_at": "2026-12-05T14:30:00Z",
+  "completeness": "partial",
+  "missing": [
+    "valid_until",
+    "day_count_rule",
+    "early_termination_terms"
+  ],
+  "amount_min": "1000",
+  "amount_max": "400000"
+}

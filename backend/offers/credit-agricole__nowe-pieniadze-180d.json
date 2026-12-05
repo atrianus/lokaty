@@ -1,0 +1,47 @@
+{
+  "offer_id": "credit-agricole/nowe-pieniadze-180d",
+  "bank_id": "credit-agricole",
+  "product_name": "Lokata na nowe pieniądze 180 dni",
+  "verification": "verified",
+  "term": {
+    "value": 180,
+    "unit": "days"
+  },
+  "interest_type": "at_maturity",
+  "rate_annual": "3.30",
+  "tax_timing": "at_end",
+  "day_count_rule": "unknown",
+  "rounding": {
+    "source": "default",
+    "mode": "half_up"
+  },
+  "valid_from": "2026-12-04",
+  "conditions": {
+    "new_customer_only": "no",
+    "new_funds_only": "yes",
+    "account_required": "yes",
+    "one_time_only": "no",
+    "notes": [
+      "Limit 100 000 zł; wymaga konta innego niż Prime",
+      "Dzień odniesienia dla nowych pieniędzy: 30.11.2026",
+      "Wymagane konto osobiste Credit Agricole",
+      "Strona banku jest zablokowana dla automatycznego odczytu (robots.txt), więc stawek nie sprawdza codzienny wykrywacz; sprawdź ręcznie",
+      "Zerwanie: utrata odsetek (według FAQ banku; regulaminu nie udało się odczytać)"
+    ]
+  },
+  "early_termination": {
+    "allowed": "yes",
+    "interest_treatment": "lose_all"
+  },
+  "availability_rule": "next_business_day",
+  "source_url": "https://www.credit-agricole.pl/klienci-indywidualni/oszczednosci",
+  "retrieved_at": "2026-12-05T14:30:00Z",
+  "last_verified_at": "2026-12-05T14:30:00Z",
+  "completeness": "partial",
+  "missing": [
+    "valid_until",
+    "day_count_rule"
+  ],
+  "amount_min": "1000",
+  "amount_max": "100000"
+}

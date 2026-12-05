@@ -1,0 +1,45 @@
+{
+  "offer_id": "millennium/lokata-na-nowe-srodki-3m",
+  "bank_id": "millennium",
+  "product_name": "Lokata na Nowe Środki 3 mies.",
+  "verification": "verified",
+  "term": {
+    "value": 3,
+    "unit": "months"
+  },
+  "interest_type": "at_maturity",
+  "rate_annual": "3.40",
+  "tax_timing": "at_end",
+  "day_count_rule": "unknown",
+  "rounding": {
+    "source": "default",
+    "mode": "half_up"
+  },
+  "valid_from": "2026-12-05",
+  "conditions": {
+    "new_customer_only": "unknown",
+    "new_funds_only": "yes",
+    "account_required": "unknown",
+    "one_time_only": "unknown",
+    "notes": [
+      "Kwalifikowalność: sprawdź. Szczegóły warunków nowych środków są na podstronie lokaty i w regulaminie (ZA_19_25)",
+      "Strona nie podaje okresu obowiązywania oferty",
+      "Zerwanie: utrata odsetek (regulamin ZA_19_25)"
+    ]
+  },
+  "early_termination": {
+    "allowed": "yes",
+    "interest_treatment": "lose_all"
+  },
+  "availability_rule": "next_business_day",
+  "source_url": "https://www.bankmillennium.pl/klienci-indywidualni/produkty-oszczednosciowe/lokaty",
+  "retrieved_at": "2026-12-05T14:30:00Z",
+  "last_verified_at": "2026-12-05T14:30:00Z",
+  "completeness": "partial",
+  "missing": [
+    "valid_until",
+    "day_count_rule",
+    "amount_max"
+  ],
+  "amount_min": "1000"
+}
