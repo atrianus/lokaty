@@ -1,0 +1,48 @@
+{
+  "offer_id": "pko-bp/lokata-mobilna-3m",
+  "bank_id": "pko-bp",
+  "product_name": "Lokata mobilna 3 mies.",
+  "verification": "verified",
+  "term": {
+    "value": 3,
+    "unit": "months"
+  },
+  "interest_type": "at_maturity",
+  "rate_annual": "3.00",
+  "tax_timing": "at_end",
+  "day_count_rule": "unknown",
+  "rounding": {
+    "source": "default",
+    "mode": "half_up"
+  },
+  "valid_from": "2026-12-05",
+  "conditions": {
+    "new_customer_only": "unknown",
+    "new_funds_only": "unknown",
+    "account_required": "yes",
+    "one_time_only": "no",
+    "notes": [
+      "Tylko w aplikacji mobilnej PKO; 1 aktywna lokata (wspólne konto łącznie 1)",
+      "Lokata nieodnawialna, bez dopłat",
+      "Strona nie podaje okresu oferty (modyfikacja 1.10.2026); meta-opis strony podaje 3,5%, treść 3%: potwierdź w aplikacji",
+      "Warunek nowych środków: brak informacji na stronie",
+      "Zerwanie: wpłacona kwota bez odsetek"
+    ]
+  },
+  "early_termination": {
+    "allowed": "yes",
+    "interest_treatment": "lose_all"
+  },
+  "availability_rule": "next_business_day",
+  "source_url": "https://www.pkobp.pl/klienci-indywidualni/oszczednosci/lokaty/lokata-mobilna/",
+  "retrieved_at": "2026-12-05T14:30:00Z",
+  "last_verified_at": "2026-12-05T14:30:00Z",
+  "completeness": "partial",
+  "missing": [
+    "valid_until",
+    "day_count_rule",
+    "conditions_new_funds"
+  ],
+  "amount_min": "1000",
+  "amount_max": "50000"
+}

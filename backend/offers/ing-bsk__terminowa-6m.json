@@ -1,0 +1,43 @@
+{
+  "offer_id": "ing-bsk/terminowa-6m",
+  "bank_id": "ing-bsk",
+  "product_name": "Lokata terminowa 6 mies.",
+  "verification": "verified",
+  "term": {
+    "value": 6,
+    "unit": "months"
+  },
+  "interest_type": "at_maturity",
+  "rate_annual": "1.50",
+  "tax_timing": "at_end",
+  "day_count_rule": "actual_365",
+  "rounding": {
+    "source": "default",
+    "mode": "half_up"
+  },
+  "valid_from": "2026-11-09",
+  "conditions": {
+    "new_customer_only": "no",
+    "new_funds_only": "no",
+    "account_required": "yes",
+    "one_time_only": "no",
+    "notes": [
+      "Wymagane konto oszczędnościowe (OKO, OKO Direct, OKO Premium lub Dream Saver w PLN)",
+      "Stawka ze strony banku (stan z 9.11.2026, odczyt 5.12.2026); strona nie podaje okresu obowiązywania ani warunku nowych środków",
+      "Odsetki: faktyczna liczba dni, rok 365 dni; zerwanie = utrata odsetek (Regulamin ING, §20 w wersji z 29.06.2026)"
+    ]
+  },
+  "early_termination": {
+    "allowed": "yes",
+    "interest_treatment": "lose_all"
+  },
+  "availability_rule": "next_business_day",
+  "source_url": "https://www.ing.pl/indywidualni/inwestycje-i-oszczednosci/lokata-terminowa",
+  "retrieved_at": "2026-12-05T14:30:00Z",
+  "last_verified_at": "2026-12-05T14:30:00Z",
+  "completeness": "partial",
+  "missing": [
+    "valid_until"
+  ],
+  "amount_min": "1000"
+}

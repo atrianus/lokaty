@@ -10,7 +10,7 @@
   "interest_type": "at_maturity",
   "rate_annual": "4.20",
   "tax_timing": "at_end",
-  "day_count_rule": "unknown",
+  "day_count_rule": "actual_365",
   "rounding": {
     "source": "default",
     "mode": "half_up"
@@ -28,7 +28,8 @@
       "Jedna nieodnawialna lokata w promocji; po zerwaniu nie można otworzyć kolejnej w tej promocji",
       "Przystąpienie do promocji: 17.11.2026–10.01.2027; lokatę można otworzyć najpóźniej 5. dnia roboczego po spełnieniu warunków; umowa do 20.01.2027",
       "Nie dla klientów Bankowości Prywatnej",
-      "Stawka i warunki porównane ze stroną banku 25.11.2026"
+      "Stawka i warunki porównane ze stroną banku 25.11.2026",
+      "Regulamin lokat Pekao (07.2025): odsetki za faktyczną liczbę dni, rok 365 dni; zerwanie = utrata odsetek"
     ]
   },
   "early_termination": {
@@ -41,7 +42,6 @@
   "last_verified_at": "2026-12-04T06:10:43Z",
   "completeness": "partial",
   "missing": [
-    "day_count_rule",
     "interest_payout_terms"
   ],
   "amount_min": "5000",

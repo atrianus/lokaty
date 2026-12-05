@@ -1,0 +1,47 @@
+{
+  "offer_id": "santander-consumer-bank/zysk-plus-wzrost-3m",
+  "bank_id": "santander-consumer-bank",
+  "product_name": "Zysk+ Wzrost 3 mies. (oddział)",
+  "verification": "verified",
+  "term": {
+    "value": 3,
+    "unit": "months"
+  },
+  "interest_type": "at_maturity",
+  "rate_annual": "3.20",
+  "tax_timing": "at_end",
+  "day_count_rule": "unknown",
+  "rounding": {
+    "source": "default",
+    "mode": "half_up"
+  },
+  "valid_from": "2026-11-10",
+  "conditions": {
+    "new_customer_only": "no",
+    "new_funds_only": "yes",
+    "account_required": "unknown",
+    "one_time_only": "no",
+    "notes": [
+      "Tylko w oddziale",
+      "Nowe środki: wpłaty ponad saldo lokat terminowych z 9.11.2026",
+      "Tabela oprocentowania z 10.11.2026; strona nie podaje daty końca oferty",
+      "Lokata odnawia się automatycznie na ten sam okres",
+      "To Santander Consumer Bank, nie Erste Bank Polska"
+    ]
+  },
+  "early_termination": {
+    "allowed": "yes",
+    "interest_treatment": "lose_all"
+  },
+  "availability_rule": "next_business_day",
+  "source_url": "https://www.santanderconsumer.pl/oszczednosci/lokaty-w-oddziale",
+  "retrieved_at": "2026-12-05T14:30:00Z",
+  "last_verified_at": "2026-12-05T14:30:00Z",
+  "completeness": "partial",
+  "missing": [
+    "valid_until",
+    "day_count_rule",
+    "amount_max"
+  ],
+  "amount_min": "1000"
+}

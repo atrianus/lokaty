@@ -132,3 +132,10 @@ Jeśli dokumentów nie da się odczytać, ich treść streszcza ten plik i `docs
 - Wartości referencyjne testów liczą niezależne skrypty Python (`tools/engine_reference.py`, `tools/optimizer_reference.py`); są to obliczenia według reguł projektu, nie porównanie z bankiem.
 - Zmiana schematu migawki: wersja pomocnicza (1.1) dla zmian niełamiących, główna (2.0) dla łamiących; żadna migawka jeszcze nie została opublikowana.
 - Pamięć użytkownika zawiera plik `/areas/aplikacja-lokaty.md` z historią decyzji (agent z dostępem do pamięci powinien go przeczytać).
+
+## 8d. Krok 5 (5.12.2026): regulaminy i nowe oferty
+- Regulaminy (ING 29.06.2026, Pekao 07.2025, Erste, mBank 25.06.2025, Millennium ZA_19_25 i ZA_80_25, VeloBank) potwierdzają model: faktyczne dni / 365, dni = zapadalność − start. Zaokrąglanie odsetek nie wynika z żadnego regulaminu (zostaje założenie half-up).
+- Zerwanie: ING, Pekao, Erste, Velo, Millennium Nowe Środki = utrata odsetek; mBank = stawka obniżona (0,01% wg oferty); Millennium Dedykowana = odsetki za faktyczny okres (oferty nie mamy).
+- Dodane banki: Credit Agricole, Santander Consumer Bank (to nie Erste/dawny Santander Bank Polska). Dodane oferty: ING (5), Millennium (2), Santander Consumer (7), Credit Agricole (6, w tym Prime z „Kwalifikowalność: sprawdź"), PKO Lokata mobilna 3 mies.
+- Pominięte celowo: oferty ze stawką „do" (Millennium Millenet, Urodzinowa), Zysk+ Progresja (stawka rosnąca, zerwanie częściowe), lokaty 1,50% Direct+/Zysk+, lokaty walutowe, PKO standardowe 1/1,75/2% (brak potwierdzonych okresów).
+- Strona Credit Agricole blokuje boty (robots.txt); jej stawek nie sprawdza codzienny wykrywacz.
