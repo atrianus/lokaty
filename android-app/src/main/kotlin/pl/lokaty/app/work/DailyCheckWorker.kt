@@ -3,6 +3,7 @@ package pl.lokaty.app.work
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
+import pl.lokaty.app.data.AppPrefs
 import pl.lokaty.app.data.Repository
 import pl.lokaty.app.data.toSettings
 import pl.lokaty.app.ui.money
@@ -15,6 +16,8 @@ class DailyCheckWorker(context: Context, params: WorkerParameters) : CoroutineWo
 
     override suspend fun doWork(): Result {
         val repo = Repository(applicationContext)
+        // Wyłączone w Opcjach: nie pobieramy ofert w tle i nie wysyłamy powiadomień (dane odświeżą się po otwarciu aplikacji).
+        if (!AppPrefs(applicationContext).load().notificationsEnabled) return Result.success()
         val decision = repo.decision() ?: return Result.success()
         val settings = repo.settings().toSettings()
         // Świeże oferty (jeśli jest sieć); przy błędzie zostają dane zapisane wcześniej.

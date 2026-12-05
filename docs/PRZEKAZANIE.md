@@ -143,3 +143,9 @@ Jeśli dokumentów nie da się odczytać, ich treść streszcza ten plik i `docs
 
 ## 8e. Alert o zmianie adresu strony banku (5.12.2026)
 Codzienny wykrywacz (`backend/collector/detect_changes.py`) liczy kolejne dni z problemem dla każdego źródła (`state/source_health.json`). Problem to: HTTP 404/410, przekierowanie na inną ścieżkę, brak znaku % na stronie (po 2 dniach) albo inna awaria pobrania (po 3 dniach). Workflow `collect.yml` zakłada wtedy Issue „Lokaty: adres strony banku do sprawdzenia" (GitHub wyśle właścicielowi powiadomienie), a gdy adresy znów działają, zamyka je. Użytkownicy aplikacji nic o tym nie widzą.
+
+## 8f. Wersja 0.4.0 (5.12.2026): uwagi pierwszych testerów
+- Wprowadzenie przy pierwszym uruchomieniu (kwota, czas lokowania, minimalny zysk do powiadomienia; wszystkie pola wymagane), potem ekranem startowym są Strategie.
+- Nazwy pól: „Kapitał” → „Kwota do ulokowania”, „Horyzont” → „Na ile miesięcy odkładasz pieniądze”, „Próg powiadomienia” → „Powiadom mnie, gdy da się zyskać więcej o (zł)”, każde z objaśnieniem. Zakładka „Ustawienia” → „Mój plan”.
+- Zakładka „Dane” przeniesiona do „Opcje”. Opcje: powiadomienia (włącz/wyłącz, tylko Wi‑Fi, test, ustawienia systemowe), motyw, oferty, eksport/import/usunięcie danych, wprowadzenie jeszcze raz, wersja. Opcje samej aplikacji są w SharedPreferences (`AppPrefs`), nie w bazie Room (bez migracji, nie wchodzą do eksportu).
+- Kolejne propozycje, jeśli testerzy poproszą: pora dnia sprawdzania, ciche godziny, język, blokada ekranu.

@@ -7,6 +7,10 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.viewmodel.compose.viewModel
+import pl.lokaty.app.ui.MainViewModel
 import pl.lokaty.app.ui.LokatyTheme
 import pl.lokaty.app.ui.MainScreen
 
@@ -17,8 +21,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         if (Build.VERSION.SDK_INT >= 33) notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         setContent {
-            LokatyTheme {
-                Surface { MainScreen() }
+            val vm: MainViewModel = viewModel()
+            val prefs by vm.state.collectAsState()
+            LokatyTheme(prefs.prefs.theme) {
+                Surface { MainScreen(vm) }
             }
         }
     }
