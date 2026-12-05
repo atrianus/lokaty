@@ -140,3 +140,6 @@ Jeśli dokumentów nie da się odczytać, ich treść streszcza ten plik i `docs
 - Pominięte celowo: oferty ze stawką „do" (Millennium Millenet, Urodzinowa), Zysk+ Progresja (stawka rosnąca, zerwanie częściowe), lokaty 1,50% Direct+/Zysk+, lokaty walutowe, PKO standardowe 1/1,75/2% (brak potwierdzonych okresów).
 - Strona Credit Agricole blokuje boty (robots.txt); jej stawek nie sprawdza codzienny wykrywacz.
 - Citi Handlowy: bankowość detaliczna (w tym lokaty) została przeniesiona do VeloBanku (informacja od użytkownika, 5.12.2026), więc bank i źródło usunięto z banks.json i sources.json. Oferty VeloBanku (edycja 14/2026: 2/3/6 mies., 3,0/3,2/3,5%, do 9.12.2026) zgadzają się ze stroną. „Elastyczne Konto Oszczędnościowe" Velo to konto, nie lokata, więc pominięte.
+
+## 8e. Alert o zmianie adresu strony banku (5.12.2026)
+Codzienny wykrywacz (`backend/collector/detect_changes.py`) liczy kolejne dni z problemem dla każdego źródła (`state/source_health.json`). Problem to: HTTP 404/410, przekierowanie na inną ścieżkę, brak znaku % na stronie (po 2 dniach) albo inna awaria pobrania (po 3 dniach). Workflow `collect.yml` zakłada wtedy Issue „Lokaty: adres strony banku do sprawdzenia" (GitHub wyśle właścicielowi powiadomienie), a gdy adresy znów działają, zamyka je. Użytkownicy aplikacji nic o tym nie widzą.

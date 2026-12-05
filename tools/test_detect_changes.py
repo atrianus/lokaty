@@ -33,6 +33,48 @@ class T(unittest.TestCase):
         r = d.report([{**SRC, "status": "unchanged", "detail": "a"}, {**SRC, "id": "z", "status": "changed", "detail": "b"}], "dziś")
         self.assertLess(r.index("changed"), r.index("unchanged"))
 
+    def test_404_to_problem_gone(self):
+        import urllib.error
+        def nf(u): raise urllib.error.HTTPError(u, 404, "Not Found", None, None)
+        res = d.run([SRC], self.dir, nf)
+        self.assertEqual(res[0]["problem"][0], "gone")
+
+    def test_przekierowanie_na_inna_sciezke(self):
+        def f(u):
+            d.FINAL_URL[u] = "https://x.pl/nowy/adres"
+            return PAGE
+        src = {**SRC, "url": "https://x.pl/stary"}
+        self.assertEqual(d.run([src], self.dir, f)[0]["problem"][0], "moved")
+
+    def test_przekierowanie_tylko_www_i_slash_to_nie_problem(self):
+        def f(u):
+            d.FINAL_URL[u] = "https://www.x.pl/stary/"
+            return PAGE
+        src = {**SRC, "url": "https://x.pl/stary"}
+        self.assertIsNone(d.run([src], self.dir, f)[0]["problem"])
+
+    def test_brak_oprocentowania_na_stronie(self):
+        page = "<html><body><p>" + "Zapraszamy do naszego banku, sprawdź ofertę. " * 10 + "</p></body></html>"
+        self.assertEqual(d.run([SRC], self.dir, lambda u: page)[0]["problem"][0], "no_rates")
+
+    def test_alert_dopiero_po_kolejnych_dniach_i_znika_po_naprawie(self):
+        import urllib.error
+        hp = self.dir / "health.json"
+        def nf(u): raise urllib.error.HTTPError(u, 404, "Not Found", None, None)
+        self.assertEqual(d.update_health(d.run([SRC], self.dir, nf), hp, "2026-12-05"), [])
+        a = d.update_health(d.run([SRC], self.dir, nf), hp, "2026-12-06")
+        self.assertEqual(len(a), 1)
+        self.assertEqual(a[0]["since"], "2026-12-05")
+        self.assertIn("sources.json", d.alerts_markdown(a))
+        self.assertEqual(d.update_health(d.run([SRC], self.dir, lambda u: PAGE), hp, "2026-12-07"), [])
+        self.assertEqual(d.alerts_markdown([]), "")
+
+    def test_zwykla_awaria_sieci_zglaszana_po_trzech_dniach(self):
+        hp = self.dir / "health.json"
+        def boom(u): raise OSError("brak sieci")
+        out = [d.update_health(d.run([SRC], self.dir, boom), hp, f"2026-12-0{i}") for i in (1, 2, 3)]
+        self.assertEqual([len(x) for x in out], [0, 0, 1])
+
     def test_sources_poprawne(self):
         import json
         s = json.loads((Path(d.HERE) / "sources.json").read_text(encoding="utf-8"))["sources"]
