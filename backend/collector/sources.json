@@ -58,11 +58,6 @@
       "url": "https://www.aliorbank.pl/klienci-indywidualni/oszczednosci/lokata-na-nowe-srodki.html"
     },
     {
-      "id": "citi-produkty-oszczednosciowe",
-      "bank_id": "citi-handlowy",
-      "url": "https://www.citibankonline.pl/konta-osobiste/produkty-oszczednosciowe/"
-    },
-    {
       "id": "velobank-nowe-srodki",
       "bank_id": "velobank",
       "url": "https://www.velobank.pl/klienci-indywidualni/oszczednosci/lokata-na-nowe-srodki.html"

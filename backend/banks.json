@@ -41,11 +41,6 @@
       "bfg_covered": "yes"
     },
     {
-      "bank_id": "citi-handlowy",
-      "name": "Bank Handlowy w Warszawie (Citi Handlowy)",
-      "bfg_covered": "yes"
-    },
-    {
       "bank_id": "velobank",
       "name": "VeloBank",
       "bfg_covered": "yes"
