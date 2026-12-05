@@ -380,13 +380,6 @@ Lokata strukturyzowana PLN WZROST SPADEK 6M 24: /biuro-maklerskie/produkty-struk
 Dostępny w:
 Sprawdź
 Lokata strukturyzowana PLN WZROST SPADEK 6M 24: /biuro-maklerskie/produkty-strukturyzowane/pln-wzrost-spadek-6m-24
-Program Inwestycyjny Start ETF
-Wejdź płynnie w świat inwestycji. Możesz zacząć inwestować już od 100 zł
-Sprawdź
-Program Inwestycyjny Start ETF: /biuro-maklerskie/fundusze-inwestycyjne-otwarte/program-inwestycyjny-start-etf
-Dostępny w:
-Sprawdź
-Program Inwestycyjny Start ETF: /biuro-maklerskie/fundusze-inwestycyjne-otwarte/program-inwestycyjny-start-etf
 Portfele inwestycyjne
 ważne informacje
 Wyłącznym dystrybutorem BNP Paribas FIO, BNP Paribas PARASOL SFIO oraz BNPP FIO jest Biuro Maklerskie BNP Paribas Bank Polska S.A., które na rzecz Klientów świadczy usługę przyjmowania i przekazywania zleceń nabycia lub zbycia instrumentów finansowych. Przed zawarciem z Klientem detalicznym „Umowy podstawowej świadczenia usługi przyjmowania i przekazywania zleceń dotyczących Jednostek Uczestnictwa, a w zakresie Certyfikatów inwestycyjnych oraz innych instrumentów finansowych dotyczącej przyjmowania zapisów w ofertach publicznych przez Biuro Maklerskie BNP Paribas Bank Polska S.A.”, Biuro Maklerskie przeprowadza ocenę adekwatności (tzw. ankieta MiFID) usługi inwestycyjnej świadczonej na rzecz Klienta oraz instrumentów finansowych, będących jej przedmiotem, w odniesieniu do posiadanej przez Klienta wiedzy i doświadczenia inwestycyjnego. O wynikach oceny Biuro Maklerskie informuje Klienta. Inwestowanie w jednostki uczestnictwa Funduszy obarczone jest ryzykiem inwestycyjnym włącznie z możliwością utraty części lub całości zainwestowanego kapitału. Informacje o funduszach inwestycyjnych oraz o ich ryzyku inwestycyjnym zawarte są w Prospektach Informacyjnych oraz KID dostępnych na stronie www.tfi.bnpparibas.pl oraz u dystrybutora. Dotychczasowe wyniki Funduszy BNP Paribas TFI S.A. nie stanowią gwarancji osiągnięcia podobnych wyników w przyszłości. Jednostki uczestnictwa Funduszy BNP Paribas TFI S.A. nie są objęte gwarancją Bankowego Funduszu Gwarancyjnego.
@@ -405,6 +398,13 @@ Certyfikaty strukturyzowane „Zima z EURO”: /biuro-maklerskie/produkty-strukt
 Dostępny w:
 Sprawdź
 Certyfikaty strukturyzowane „Zima z EURO”: /biuro-maklerskie/produkty-strukturyzowane/certyfikat-zima-z-euro
+Program Inwestycyjny
+Wejdź płynnie w świat inwestycji. Możesz zacząć inwestować już od 100 zł
+Sprawdź
+Program Inwestycyjny: /biuro-maklerskie/fundusze-inwestycyjne-otwarte/program-inwestycyjny-start-etf
+Dostępny w:
+Sprawdź
+Program Inwestycyjny: /biuro-maklerskie/fundusze-inwestycyjne-otwarte/program-inwestycyjny-start-etf
 z
 ZOBACZ WIĘCEJ
 Emerytury
