@@ -1,8 +1,29 @@
 # Kontrola stawek ofert
 
+- **no_page** `credit-agricole/nowe-pieniadze-180d` (verified): brak zapisanej strony źródłowej
+- **no_page** `credit-agricole/nowe-pieniadze-1r` (verified): brak zapisanej strony źródłowej
+- **no_page** `credit-agricole/nowe-pieniadze-90d` (verified): brak zapisanej strony źródłowej
+- **no_page** `credit-agricole/prime-180d` (verified): brak zapisanej strony źródłowej
+- **no_page** `credit-agricole/prime-1r` (verified): brak zapisanej strony źródłowej
+- **no_page** `credit-agricole/prime-90d` (verified): brak zapisanej strony źródłowej
+- **no_page** `ing-bsk/plus-12m` (verified): brak zapisanej strony źródłowej
+- **no_page** `ing-bsk/plus-6m` (verified): brak zapisanej strony źródłowej
+- **no_page** `ing-bsk/terminowa-12m` (verified): brak zapisanej strony źródłowej
+- **no_page** `ing-bsk/terminowa-3m` (verified): brak zapisanej strony źródłowej
+- **no_page** `ing-bsk/terminowa-6m` (verified): brak zapisanej strony źródłowej
+- **no_page** `millennium/lokata-mobilna-3m` (verified): brak zapisanej strony źródłowej
+- **no_page** `millennium/lokata-na-nowe-srodki-3m` (verified): brak zapisanej strony źródłowej
 - **no_page** `pekao/standardowa-12m` (verified): brak zapisanej strony źródłowej
 - **no_page** `pekao/standardowa-3m` (verified): brak zapisanej strony źródłowej
 - **no_page** `pekao/standardowa-6m` (verified): brak zapisanej strony źródłowej
+- **no_page** `pko-bp/lokata-mobilna-3m` (verified): brak zapisanej strony źródłowej
+- **no_page** `santander-consumer-bank/lokata-online-12m` (verified): brak zapisanej strony źródłowej
+- **no_page** `santander-consumer-bank/lokata-online-3m` (verified): brak zapisanej strony źródłowej
+- **no_page** `santander-consumer-bank/lokata-online-4m` (verified): brak zapisanej strony źródłowej
+- **no_page** `santander-consumer-bank/lokata-online-6m` (verified): brak zapisanej strony źródłowej
+- **no_page** `santander-consumer-bank/zysk-plus-wzrost-12m` (verified): brak zapisanej strony źródłowej
+- **no_page** `santander-consumer-bank/zysk-plus-wzrost-3m` (verified): brak zapisanej strony źródłowej
+- **no_page** `santander-consumer-bank/zysk-plus-wzrost-6m` (verified): brak zapisanej strony źródłowej
 - **ok** `alior/nowe-srodki-182d` (verified): stawka 3.60% jest na stronie
 - **ok** `alior/nowe-srodki-365d` (verified): stawka 3.00% jest na stronie
 - **ok** `alior/nowe-srodki-92d` (verified): stawka 3.60% jest na stronie
