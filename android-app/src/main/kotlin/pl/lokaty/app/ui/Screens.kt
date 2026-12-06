@@ -2,6 +2,7 @@ package pl.lokaty.app.ui
 
 import android.Manifest
 import android.content.Intent
+import androidx.compose.foundation.Image
 import android.provider.Settings
 import android.content.pm.PackageManager
 import android.os.Build
@@ -38,6 +39,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
@@ -175,7 +177,16 @@ private fun StrategiesTab(state: UiState, names: Names, vm: MainViewModel, onOpe
         contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item { Text("Lokaty", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold) }
+        item {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Image(painterResource(R.drawable.ic_mascot), contentDescription = null, modifier = Modifier.size(52.dp))
+                Column {
+                    Text("Piggo", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                    Text("Niech Twoje pieniądze pracują", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+        item { GoalCard(state) }
         if (state.source == SnapshotSource.SAMPLE) {
             item { InfoCard("Dane przykładowe: banki i oferty są wymyślone. Prawdziwe oferty pojawią się po uruchomieniu publikacji ofert.", warning = true) }
         }
@@ -217,6 +228,36 @@ private fun StrategiesTab(state: UiState, names: Names, vm: MainViewModel, onOpe
             }
         }
         item { Spacer(Modifier.height(8.dp)) }
+    }
+}
+
+/** Cel oszczędzania: pasek postępu liczony z kwoty i najlepszej strategii. Bez celu nic nie pokazuje. */
+@Composable
+private fun GoalCard(state: UiState) {
+    val goal = runCatching { BigDecimal(state.settings.goalAmount) }.getOrDefault(BigDecimal.ZERO)
+    if (goal.signum() <= 0) return
+    val capital = runCatching { BigDecimal(state.settings.capital) }.getOrDefault(BigDecimal.ZERO)
+    val best = state.decision?.let { runCatching { BigDecimal(it.finalValue) }.getOrNull() } ?: state.result?.inHorizon?.firstOrNull()?.finalValue
+    val shown = best ?: capital
+    val progress = shown.divide(goal, 4, java.math.RoundingMode.DOWN).toFloat().coerceIn(0f, 1f)
+    val percent = shown.multiply(BigDecimal(100)).divide(goal, 0, java.math.RoundingMode.DOWN).toInt()
+    val name = state.settings.goalName.ifBlank { "Mój cel" }
+    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer, contentColor = MaterialTheme.colorScheme.onSecondaryContainer)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Cel: $name", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().height(12.dp), color = MaterialTheme.colorScheme.primary, trackColor = MaterialTheme.colorScheme.surface)
+            Text(
+                if (best == null) "Masz ${money(capital)} z ${money(goal)} ($percent% celu)."
+                else "Po ${state.settings.horizonMonths} mies. z najlepszą strategią będziesz mieć ${money(best)}, czyli $percent% celu (${money(goal)}).",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            if (best != null) {
+                Text(
+                    if (best >= goal) "Ta strategia wystarcza na Twój cel." else "Brakuje jeszcze ${money(goal.subtract(best))}. Pomoże większa kwota albo dłuższy czas lokowania (zakładka Mój plan).",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+        }
     }
 }
 
@@ -428,10 +469,14 @@ private fun BreakCard(o: BreakOption, names: Names) {
 }
 
 @Composable
-private fun PlanFields(state: UiState, initial: Boolean, buttonText: String, onSubmit: (String, String, String) -> Unit) {
+private fun PlanFields(state: UiState, initial: Boolean, buttonText: String, onSubmit: (String, String, String, String, String) -> Unit) {
     var capital by remember(if (initial) Unit else state.settings) { mutableStateOf(if (initial) "" else state.settings.capital) }
     var months by remember(if (initial) Unit else state.settings) { mutableStateOf(if (initial) "" else state.settings.horizonMonths.toString()) }
     var threshold by remember(if (initial) Unit else state.settings) { mutableStateOf(if (initial) "" else state.settings.thresholdPln) }
+    var goalName by remember(if (initial) Unit else state.settings) { mutableStateOf(if (initial) "" else state.settings.goalName) }
+    var goalAmount by remember(if (initial) Unit else state.settings) {
+        mutableStateOf(if (initial || state.settings.goalAmount.toBigDecimalOrNull()?.signum() != 1) "" else state.settings.goalAmount)
+    }
     val decimal = KeyboardOptions(keyboardType = KeyboardType.Decimal)
     val ready = capital.isNotBlank() && months.isNotBlank() && threshold.isNotBlank()
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -451,16 +496,31 @@ private fun PlanFields(state: UiState, initial: Boolean, buttonText: String, onS
             supportingText = { Text("Aplikacja codziennie sprawdza oferty. Gdy znajdzie strategię lepszą od Twojej o co najmniej tyle złotych, wyśle powiadomienie. Mniejsze różnice zobaczysz w aplikacji, ale bez powiadomienia.") },
             modifier = Modifier.fillMaxWidth(),
         )
+        Text("Cel oszczędzania (opcjonalnie)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+        OutlinedTextField(
+            goalName, { goalName = it.take(60) }, label = { Text("Na co oszczędzasz?") }, singleLine = true,
+            supportingText = { Text("Np. wakacje, laptop, kaucja za mieszkanie.") }, modifier = Modifier.fillMaxWidth(),
+        )
+        OutlinedTextField(
+            goalAmount, { goalAmount = it }, label = { Text("Ile to kosztuje (zł)") }, singleLine = true, keyboardOptions = decimal,
+            supportingText = { Text("Pokażemy pasek postępu: ile z celu da się uzbierać z najlepszą strategią. Zostaw puste, jeśli nie masz celu.") },
+            modifier = Modifier.fillMaxWidth(),
+        )
         state.settingsError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
-        Button(onClick = { onSubmit(capital, threshold, months) }, enabled = ready, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text(buttonText) }
+        Button(onClick = { onSubmit(capital, threshold, months, goalName, goalAmount) }, enabled = ready, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text(buttonText) }
     }
 }
 
 @Composable
-private fun OnboardingScreen(state: UiState, onDone: (String, String, String) -> Unit) {
+private fun OnboardingScreen(state: UiState, onDone: (String, String, String, String, String) -> Unit) {
     LazyColumn(Modifier.fillMaxWidth(), contentPadding = androidx.compose.foundation.layout.PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item { Spacer(Modifier.height(24.dp)) }
-        item { Text("Witaj w Lokatach", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold) }
+        item {
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Image(painterResource(R.drawable.ic_mascot), contentDescription = null, modifier = Modifier.size(120.dp))
+            }
+        }
+        item { Text("Cześć, jestem Piggo!", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold) }
         item {
             Text(
                 "Aplikacja układa z aktualnych ofert polskich banków najlepszą kolejność lokat dla Twoich pieniędzy i powiadamia, gdy pojawi się lepsza. " +
@@ -480,7 +540,7 @@ private fun OnboardingScreen(state: UiState, onDone: (String, String, String) ->
 }
 
 @Composable
-private fun PlanTab(state: UiState, onSave: (String, String, String) -> Unit) {
+private fun PlanTab(state: UiState, onSave: (String, String, String, String, String) -> Unit) {
     LazyColumn(Modifier.fillMaxWidth(), contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item { Text("Mój plan", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold) }
         item { Text("Na tej podstawie aplikacja liczy strategie. Po zapisaniu przeliczy je od nowa.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }

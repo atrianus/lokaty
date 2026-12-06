@@ -24,6 +24,9 @@ data class SettingsEntity(
     val maxLegs: Int = 3,
     val maxShown: Int = 4,
     val maxGapDays: Int = 7,
+    /** Cel oszczędzania (opcjonalny): nazwa i kwota; pusta nazwa i 0 = brak celu. */
+    val goalName: String = "",
+    val goalAmount: String = "0.00",
 )
 
 /** Zatwierdzona strategia (jedna aktywna). */
@@ -127,7 +130,14 @@ val MIGRATION_2_3 = object : Migration(2, 3) {
     }
 }
 
-@Database(entities = [SettingsEntity::class, DecisionEntity::class, RejectedEntity::class, LockedEntity::class, ExcludedEntity::class], version = 3, exportSchema = false)
+val MIGRATION_3_4 = object : Migration(3, 4) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `settings` ADD COLUMN `goalName` TEXT NOT NULL DEFAULT ''")
+        db.execSQL("ALTER TABLE `settings` ADD COLUMN `goalAmount` TEXT NOT NULL DEFAULT '0.00'")
+    }
+}
+
+@Database(entities = [SettingsEntity::class, DecisionEntity::class, RejectedEntity::class, LockedEntity::class, ExcludedEntity::class], version = 4, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun dao(): AppDao
 
@@ -136,7 +146,7 @@ abstract class AppDatabase : RoomDatabase() {
 
         fun get(context: Context): AppDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, AppDatabase::class.java, "lokaty.db")
-                .addMigrations(MIGRATION_2_3)
+                .addMigrations(MIGRATION_2_3, MIGRATION_3_4)
                 // Wersja testowa: przy nieznanej zmianie schematu dane lokalne są kasowane (użytkownik może je zaimportować z eksportu).
                 .fallbackToDestructiveMigration()
                 .build().also { instance = it }

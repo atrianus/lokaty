@@ -20,10 +20,18 @@ class RoomTest(unittest.TestCase):
 
     def test_wersja_bazy_i_migracja(self):
         version = int(re.search(r"version = (\d+), exportSchema", self.db).group(1))
-        self.assertEqual(version, 3)
+        self.assertEqual(version, 4)
         migrations = [(int(a), int(b)) for a, b in re.findall(r"Migration\((\d+), (\d+)\)", self.db)]
         self.assertIn((2, 3), migrations)
-        self.assertIn(".addMigrations(MIGRATION_2_3)", self.db)
+        self.assertIn((3, 4), migrations)
+        self.assertIn(".addMigrations(MIGRATION_2_3, MIGRATION_3_4)", self.db)
+
+    def test_cel_oszczedzania_w_encji_i_migracji(self):
+        mig = re.search(r"MIGRATION_3_4.*?\n}\n", self.db, re.S).group(0)
+        self.assertIn("ADD COLUMN `goalName` TEXT NOT NULL DEFAULT ''", mig)
+        self.assertIn("ADD COLUMN `goalAmount` TEXT NOT NULL DEFAULT '0.00'", mig)
+        self.assertRegex(self.db, r'val goalName: String = ""')
+        self.assertRegex(self.db, r'val goalAmount: String = "0.00"')
 
     def test_wszystkie_encje_zarejestrowane(self):
         declared = set(re.findall(r"@Entity\(tableName = \"(\w+)\"\)\s*data class (\w+)", self.db))
@@ -49,8 +57,13 @@ class BackupTest(unittest.TestCase):
         self.b = text("data/Backup.kt")
 
     def test_stary_eksport_nadal_sie_importuje(self):
-        self.assertIn("const val VERSION = 2", self.b)
+        self.assertIn("const val VERSION = 3", self.b)
         self.assertIn('!in 1..VERSION', self.b)
+
+    def test_cel_w_eksporcie_i_import_starego_pliku_bez_celu(self):
+        self.assertIn('put("goalName"', self.b)
+        self.assertIn('s.optString("goalName", "")', self.b)
+        self.assertIn('if (s.has("goalAmount"))', self.b)
 
     def test_eksport_i_import_maja_wykluczone_i_odcisk(self):
         for needle in ('o.put("excluded"', 'o.optJSONArray("excluded")', '"lastNotifiedFingerprint"'):
@@ -78,6 +91,29 @@ class ZasobyTest(unittest.TestCase):
             self.assertNotIn(old, s)
         self.assertIn("OfferDetailScreen(", s)
         self.assertIn("BackHandler(", s)
+
+
+class WygladITozsamoscTest(unittest.TestCase):
+    RES = KT.parents[3] / "res"
+
+    def test_nazwa_i_maskotka(self):
+        self.assertIn(">Piggo<", (self.RES / "values/strings.xml").read_text(encoding="utf-8"))
+        self.assertTrue((self.RES / "drawable/ic_mascot.xml").exists())
+        s = text("ui/Screens.kt")
+        self.assertIn("R.drawable.ic_mascot", s)
+        self.assertIn("Cześć, jestem Piggo!", s)
+
+    def test_ikona_adaptacyjna_bez_odwolan_do_brakujacych_zasobow(self):
+        icon = (self.RES / "mipmap-anydpi/ic_launcher.xml").read_text(encoding="utf-8")
+        self.assertIn("@drawable/ic_launcher_foreground", icon)
+        self.assertIn("@color/ic_launcher_background", icon)
+
+    def test_cel_oszczedzania_w_interfejsie(self):
+        s = text("ui/Screens.kt")
+        for needle in ("GoalCard(state)", "Na co oszczędzasz?", "Ile to kosztuje (zł)", "Ta strategia wystarcza na Twój cel."):
+            self.assertIn(needle, s)
+        v = text("ui/MainViewModel.kt")
+        self.assertIn("goalName: String, goalAmount: String", v)
 
 
 class WprowadzenieIOpcjeTest(unittest.TestCase):

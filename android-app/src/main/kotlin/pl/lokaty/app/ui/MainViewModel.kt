@@ -192,7 +192,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Zapisuje plan (kwota, czas lokowania, próg powiadomienia). Zwraca true, gdy dane były poprawne. */
-    private suspend fun trySaveSettings(capital: String, threshold: String, horizonMonths: String): Boolean {
+    private suspend fun trySaveSettings(capital: String, threshold: String, horizonMonths: String, goalName: String, goalAmount: String): Boolean {
         val cap = capital.replace(',', '.').trim().toBigDecimalOrNull()
         val th = threshold.replace(',', '.').trim().toBigDecimalOrNull()
         val months = horizonMonths.trim().toIntOrNull()
@@ -200,28 +200,35 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             _state.update { it.copy(settingsError = "Kwota do ulokowania musi być większa od zera, minimalny zysk nie może być ujemny, a czas lokowania to 1–120 miesięcy.") }
             return false
         }
+        val goal = if (goalAmount.isBlank()) java.math.BigDecimal.ZERO else goalAmount.replace(',', '.').trim().toBigDecimalOrNull()
+        if (goal == null || goal.signum() < 0) {
+            _state.update { it.copy(settingsError = "Kwota celu musi być liczbą większą od zera albo pusta (bez celu).") }
+            return false
+        }
         repo.saveSettings(
             repo.settings().copy(
                 capital = cap.setScale(2, RoundingMode.HALF_UP).toPlainString(),
                 thresholdPln = th.setScale(2, RoundingMode.HALF_UP).toPlainString(),
                 horizonMonths = months,
+                goalName = if (goal.signum() == 0) "" else goalName.trim().take(60),
+                goalAmount = goal.setScale(2, RoundingMode.HALF_UP).toPlainString(),
             ),
         )
         return true
     }
 
-    fun saveSettings(capital: String, threshold: String, horizonMonths: String) {
+    fun saveSettings(capital: String, threshold: String, horizonMonths: String, goalName: String, goalAmount: String) {
         viewModelScope.launch {
-            if (!trySaveSettings(capital, threshold, horizonMonths)) return@launch
+            if (!trySaveSettings(capital, threshold, horizonMonths, goalName, goalAmount)) return@launch
             compute(fetch = false)
             _state.update { it.copy(notice = "Plan zapisany.") }
         }
     }
 
     /** Koniec wprowadzenia: zapisuje plan i dopiero wtedy pokazuje aplikację (ekran startowy to Strategie). */
-    fun completeOnboarding(capital: String, threshold: String, horizonMonths: String) {
+    fun completeOnboarding(capital: String, threshold: String, horizonMonths: String, goalName: String, goalAmount: String) {
         viewModelScope.launch {
-            if (!trySaveSettings(capital, threshold, horizonMonths)) return@launch
+            if (!trySaveSettings(capital, threshold, horizonMonths, goalName, goalAmount)) return@launch
             setPrefs(_state.value.prefs.copy(onboarded = true))
             compute(fetch = false)
         }
