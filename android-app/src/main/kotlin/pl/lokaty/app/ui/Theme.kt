@@ -1,27 +1,30 @@
 package pl.lokaty.app.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import pl.lokaty.app.data.ThemeMode
 
-private val Green = Color(0xFF0B6E4F)
+private val Green = Color(0xFF08875D)
 private val LightScheme = lightColorScheme(
     primary = Green,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFCDEEDD),
+    primaryContainer = Color(0xFFD1F6E5),
     onPrimaryContainer = Color(0xFF002114),
-    secondaryContainer = Color(0xFFDDE8E1),
-    onSecondaryContainer = Color(0xFF111E17),
+    secondaryContainer = Color(0xFFFFE9A8),
+    onSecondaryContainer = Color(0xFF3A2A00),
     tertiary = Color(0xFF8A5A00),
-    tertiaryContainer = Color(0xFFFFE2B3),
+    tertiaryContainer = Color(0xFFFFE9B0),
     onTertiaryContainer = Color(0xFF2B1800),
-    background = Color(0xFFF7FAF8),
-    surface = Color(0xFFF7FAF8),
-    surfaceVariant = Color(0xFFE6ECE8),
+    background = Color(0xFFF4FBF7),
+    surface = Color(0xFFFFFFFF),
+    surfaceVariant = Color(0xFFE8F5EE),
     onSurfaceVariant = Color(0xFF404943),
     error = Color(0xFFB3261E),
 )
@@ -50,5 +53,9 @@ fun LokatyTheme(mode: ThemeMode = ThemeMode.SYSTEM, content: @Composable () -> U
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
     }
-    MaterialTheme(colorScheme = if (dark) DarkScheme else LightScheme, content = content)
+    MaterialTheme(
+        colorScheme = if (dark) DarkScheme else LightScheme,
+        shapes = Shapes(small = RoundedCornerShape(12.dp), medium = RoundedCornerShape(20.dp), large = RoundedCornerShape(28.dp)),
+        content = content,
+    )
 }
