@@ -162,7 +162,7 @@ Codzienny wykrywacz (`backend/collector/detect_changes.py`) liczy kolejne dni z 
 - Sprawdzenie Erste i BNP (6.12): stawki w ofertach zgodne ze stronami. Erste ma nową lokatę „dla Ciebie na powitanie” 6% (2% + 4% za 30 płatności w 3 mies., Konto Erste Platinum, tylko nowi klienci premium, do 15.12.2026): NIE dodano (stawka warunkowa, jak Velolokata dla aktywnych). BNP: „Konto Lokacyjne” 3,60% do 100 tys. zł do 29.01.2027 to konto, nie lokata (nie dodano); „Lokata na Nowe Środki” do 3% (stawka „do”) pominięta.
 
 ## 8i. Wersja 0.5.0 „Lokatka” (6.12.2026)
-- Decyzje właściciela: nazwa Lokatka, styl świeży i kolorowy, motywacja: cel oszczędzania + maskotka.
+- Decyzje właściciela: nazwa Lokatka, ikona i maskotka: skarbonka (wariant A z pięciu propozycji), styl świeży i kolorowy, motywacja: cel oszczędzania + maskotka.
 - Do zrobienia przed publikacją: sprawdzić dostępność nazwy w Google Play i znaki towarowe (UPRP/EUIPO); ikona 512×512 i grafika funkcji do sklepu (źródło: wektor `ic_mascot.xml` / `ic_launcher_foreground.xml`); ekran powitalny systemu na Androidzie 12+ używa ikony automatycznie.
 - Cel oszczędzania: `SettingsEntity.goalName/goalAmount` (Room v4, migracja 3→4), eksport w wersji 3. Pasek postępu liczy wartość końcową najlepszej strategii względem kwoty celu (bez dodatkowych założeń o przyszłych wpłatach).
 - Pakiet i klasy nadal nazywają się `pl.lokaty.app` (nazwa techniczna; zmiana nazwy pakietu po publikacji nie jest możliwa, więc zdecyduj przed pierwszą publikacją w Google Play).
