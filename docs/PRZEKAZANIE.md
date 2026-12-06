@@ -149,3 +149,9 @@ Codzienny wykrywacz (`backend/collector/detect_changes.py`) liczy kolejne dni z 
 - Nazwy pól: „Kapitał” → „Kwota do ulokowania”, „Horyzont” → „Na ile miesięcy odkładasz pieniądze”, „Próg powiadomienia” → „Powiadom mnie, gdy da się zyskać więcej o (zł)”, każde z objaśnieniem. Zakładka „Ustawienia” → „Mój plan”.
 - Zakładka „Dane” przeniesiona do „Opcje”. Opcje: powiadomienia (włącz/wyłącz, tylko Wi‑Fi, test, ustawienia systemowe), motyw, oferty, eksport/import/usunięcie danych, wprowadzenie jeszcze raz, wersja. Opcje samej aplikacji są w SharedPreferences (`AppPrefs`), nie w bazie Room (bez migracji, nie wchodzą do eksportu).
 - Kolejne propozycje, jeśli testerzy poproszą: pora dnia sprawdzania, ciche godziny, język, blokada ekranu.
+
+## 8g. Cykl życia i świeżość ofert (6.12.2026)
+- `backend/collector/offer_lifecycle.py` (codziennie w `collect.yml`): raport `lifecycle-report.md` → Issue „Lokaty: oferty wygasają lub są nieświeże” (wygasłe, kończące się w 3 dni, niepotwierdzane ponad 7 dni). Pliki ofert nie są zmieniane; silnik i tak pomija oferty po `valid_until`.
+- `check_rates.confirm_fresh`: gdy stawka oferty jest na świeżo pobranej stronie banku, odświeża `last_verified_at` (słaby dowód, więc nic poza datą). Oferty bez wpisu w `sources.json` (np. Credit Agricole) starzeją się i trafiają do Issue po 7 dniach: trzeba je potwierdzić ręcznie.
+- Silnik: `Freshness` (próg 7 dni, wspólny z raportem; test pilnuje zgodności). Aplikacja: żółte ostrzeżenie na karcie strategii i zdanie w powiadomieniu, gdy oferta z planu jest nieświeża.
+- Nie zrobiono (świadomie): pobieranie stron banków z telefonu przed powiadomieniem (kruche, obciąża banki i telefon); zamiast tego ostrzeżenie o wieku danych.
