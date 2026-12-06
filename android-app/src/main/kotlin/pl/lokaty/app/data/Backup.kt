@@ -60,7 +60,7 @@ object Backup {
     /** Zwraca dane albo rzuca IllegalArgumentException z opisem po polsku. Nic nie zapisuje. */
     fun parse(text: String): UserData {
         val o = try { JSONObject(text) } catch (e: Exception) { throw IllegalArgumentException("To nie jest poprawny plik JSON.") }
-        if (o.optString("format") != FORMAT) throw IllegalArgumentException("To nie jest plik eksportu aplikacji Lokatka.")
+        if (o.optString("format") != FORMAT) throw IllegalArgumentException("To nie jest plik eksportu aplikacji Piggo.")
         if (o.optInt("version", -1) !in 1..VERSION) throw IllegalArgumentException("Nieobsługiwana wersja pliku eksportu.")
         try {
             val s = o.getJSONObject("settings")

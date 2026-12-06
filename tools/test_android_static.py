@@ -97,11 +97,11 @@ class WygladITozsamoscTest(unittest.TestCase):
     RES = KT.parents[3] / "res"
 
     def test_nazwa_i_maskotka(self):
-        self.assertIn(">Lokatka<", (self.RES / "values/strings.xml").read_text(encoding="utf-8"))
+        self.assertIn(">Piggo<", (self.RES / "values/strings.xml").read_text(encoding="utf-8"))
         self.assertTrue((self.RES / "drawable/ic_mascot.xml").exists())
         s = text("ui/Screens.kt")
         self.assertIn("R.drawable.ic_mascot", s)
-        self.assertIn("Cześć, jestem Lokatka!", s)
+        self.assertIn("Cześć, jestem Piggo!", s)
 
     def test_ikona_adaptacyjna_bez_odwolan_do_brakujacych_zasobow(self):
         icon = (self.RES / "mipmap-anydpi/ic_launcher.xml").read_text(encoding="utf-8")

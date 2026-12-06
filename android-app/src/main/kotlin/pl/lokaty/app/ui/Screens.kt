@@ -181,7 +181,7 @@ private fun StrategiesTab(state: UiState, names: Names, vm: MainViewModel, onOpe
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Image(painterResource(R.drawable.ic_mascot), contentDescription = null, modifier = Modifier.size(52.dp))
                 Column {
-                    Text("Lokatka", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                    Text("Piggo", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                     Text("Niech Twoje pieniądze pracują", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -520,7 +520,7 @@ private fun OnboardingScreen(state: UiState, onDone: (String, String, String, St
                 Image(painterResource(R.drawable.ic_mascot), contentDescription = null, modifier = Modifier.size(120.dp))
             }
         }
-        item { Text("Cześć, jestem Lokatka!", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold) }
+        item { Text("Cześć, jestem Piggo!", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold) }
         item {
             Text(
                 "Aplikacja układa z aktualnych ofert polskich banków najlepszą kolejność lokat dla Twoich pieniędzy i powiadamia, gdy pojawi się lepsza. " +
