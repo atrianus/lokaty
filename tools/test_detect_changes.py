@@ -75,6 +75,22 @@ class T(unittest.TestCase):
         out = [d.update_health(d.run([SRC], self.dir, boom), hp, f"2026-12-0{i}") for i in (1, 2, 3)]
         self.assertEqual([len(x) for x in out], [0, 0, 1])
 
+    def test_przebudowa_strony_alert_od_razu_i_utrzymany_kilka_dni(self):
+        hp = self.dir / "health.json"
+        big = "<html><body><p>" + "Lokata 3,30% w skali roku. " * 40 + "</p></body></html>"
+        d.check(SRC, self.dir, lambda u: big)
+        small = "<html><body><p>" + "Lokata, nowa wersja strony bez tabeli. 3,3% " * 6 + "</p></body></html>"
+        res = d.run([SRC], self.dir, lambda u: small)
+        self.assertEqual(res[0]["problem"][0], "structure")
+        self.assertEqual(len(d.update_health(res, hp, "2026-12-05")), 1)
+        # kolejne dni: strona już się nie zmienia, alert wciąż trwa (ttl), potem znika
+        days = [len(d.update_health(d.run([SRC], self.dir, lambda u: small), hp, f"2026-12-0{i}")) for i in (6, 7, 8, 9)]
+        self.assertEqual(days, [1, 1, 1, 0])
+
+    def test_zmiana_samej_stawki_to_nie_przebudowa(self):
+        d.check(SRC, self.dir, lambda u: PAGE)
+        self.assertIsNone(d.run([SRC], self.dir, lambda u: PAGE.replace("3,30", "3,50"))[0]["problem"])
+
     def test_sources_poprawne(self):
         import json
         s = json.loads((Path(d.HERE) / "sources.json").read_text(encoding="utf-8"))["sources"]
