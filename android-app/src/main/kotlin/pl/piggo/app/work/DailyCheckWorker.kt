@@ -1,12 +1,12 @@
-package pl.lokaty.app.work
+package pl.piggo.app.work
 
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import pl.lokaty.app.data.AppPrefs
-import pl.lokaty.app.data.Repository
-import pl.lokaty.app.data.toSettings
-import pl.lokaty.app.ui.money
+import pl.piggo.app.data.AppPrefs
+import pl.piggo.app.data.Repository
+import pl.piggo.app.data.toSettings
+import pl.piggo.app.ui.money
 import pl.lokaty.engine.Freshness
 
 /**

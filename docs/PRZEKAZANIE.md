@@ -165,4 +165,4 @@ Codzienny wykrywacz (`backend/collector/detect_changes.py`) liczy kolejne dni z 
 - Decyzje właściciela: nazwa Piggo (wcześniej roboczo Lokatka), ikona i maskotka: moneta-świnka (wariant 4 z dziesięciu propozycji), styl świeży i kolorowy, motywacja: cel oszczędzania + maskotka.
 - Do zrobienia przed publikacją: sprawdzić dostępność nazwy w Google Play i znaki towarowe (UPRP/EUIPO); ikona 512×512 i grafika funkcji do sklepu (źródło: wektor `ic_mascot.xml` / `ic_launcher_foreground.xml`); ekran powitalny systemu na Androidzie 12+ używa ikony automatycznie.
 - Cel oszczędzania: `SettingsEntity.goalName/goalAmount` (Room v4, migracja 3→4), eksport w wersji 3. Pasek postępu liczy wartość końcową najlepszej strategii względem kwoty celu (bez dodatkowych założeń o przyszłych wpłatach).
-- Pakiet i klasy nadal nazywają się `pl.lokaty.app` (nazwa techniczna; zmiana nazwy pakietu po publikacji nie jest możliwa, więc zdecyduj przed pierwszą publikacją w Google Play).
+- Pakiet i klasy nadal nazywają się `pl.piggo.app` (nazwa techniczna; zmiana nazwy pakietu po publikacji nie jest możliwa, więc zdecyduj przed pierwszą publikacją w Google Play).

@@ -6,12 +6,12 @@
 
     <!-- Kopia systemowa wyłączona (decyzja D10): ochroną danych jest eksport. -->
     <application
-        android:name=".LokatyApp"
+        android:name=".PiggoApp"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
-        android:theme="@style/Theme.Lokaty">
+        android:theme="@style/Theme.Piggo">
         <activity
             android:name=".MainActivity"
             android:exported="true">

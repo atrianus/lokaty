@@ -1,4 +1,4 @@
-package pl.lokaty.app.ui
+package pl.piggo.app.ui
 
 import android.app.Application
 import android.net.Uri
@@ -12,18 +12,18 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import pl.lokaty.app.data.AppPrefs
-import pl.lokaty.app.data.DecisionEntity
-import pl.lokaty.app.data.LockedEntity
-import pl.lokaty.app.data.RejectedEntity
-import pl.lokaty.app.data.Repository
-import pl.lokaty.app.data.SettingsEntity
-import pl.lokaty.app.data.ThemeMode
-import pl.lokaty.app.data.UserPrefs
-import pl.lokaty.app.data.SnapshotSource
-import pl.lokaty.app.data.toSettings
-import pl.lokaty.app.work.DailyCheckScheduler
-import pl.lokaty.app.work.Notifier
+import pl.piggo.app.data.AppPrefs
+import pl.piggo.app.data.DecisionEntity
+import pl.piggo.app.data.LockedEntity
+import pl.piggo.app.data.RejectedEntity
+import pl.piggo.app.data.Repository
+import pl.piggo.app.data.SettingsEntity
+import pl.piggo.app.data.ThemeMode
+import pl.piggo.app.data.UserPrefs
+import pl.piggo.app.data.SnapshotSource
+import pl.piggo.app.data.toSettings
+import pl.piggo.app.work.DailyCheckScheduler
+import pl.piggo.app.work.Notifier
 import pl.lokaty.engine.BreakOption
 import pl.lokaty.engine.LockedLeg
 import pl.lokaty.engine.OptimizerResult

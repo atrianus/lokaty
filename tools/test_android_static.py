@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 APP = Path(__file__).resolve().parents[1] / "android-app" / "src" / "main"
-KT = APP / "kotlin" / "pl" / "lokaty" / "app"
+KT = APP / "kotlin" / "pl" / "piggo" / "app"
 
 
 def text(rel: str) -> str:
@@ -93,6 +93,26 @@ class ZasobyTest(unittest.TestCase):
         self.assertIn("BackHandler(", s)
 
 
+class PodpisywanieTest(unittest.TestCase):
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def test_pakiet_to_piggo_i_klucz_z_sekretow(self):
+        g = (self.ROOT / "android-app" / "build.gradle.kts").read_text(encoding="utf-8")
+        self.assertIn('namespace = "pl.piggo.app"', g)
+        self.assertIn('applicationId = "pl.piggo.app"', g)
+        for var in ("PIGGO_KEYSTORE_FILE", "PIGGO_KEYSTORE_PASSWORD", "PIGGO_KEY_ALIAS", "PIGGO_KEY_PASSWORD"):
+            self.assertIn(var, g)
+        self.assertNotRegex(g, r'storePassword = "[^"]')
+        self.assertFalse(list(self.ROOT.glob("**/*.jks")) + list(self.ROOT.glob("**/*.keystore")), "klucz podpisu nie może trafić do repozytorium")
+
+    def test_workflow_wydania_uzywa_sekretow_i_weryfikuje_podpis(self):
+        w = (self.ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
+        self.assertIn("secrets.PIGGO_KEYSTORE_BASE64", w)
+        self.assertIn("apksigner", w)
+        self.assertIn("gh release create", w)
+        self.assertIn("contents: write", w)
+
+
 class WygladITozsamoscTest(unittest.TestCase):
     RES = KT.parents[3] / "res"
 
@@ -156,7 +176,7 @@ class PowiadomieniaTest(unittest.TestCase):
         self.assertIn("PeriodicWorkRequestBuilder<DailyCheckWorker>(1, TimeUnit.DAYS)", a)
         self.assertIn("NetworkType.CONNECTED", a)
         self.assertIn("NetworkType.UNMETERED", a)
-        self.assertIn("DailyCheckScheduler.schedule", text("LokatyApp.kt"))
+        self.assertIn("DailyCheckScheduler.schedule", text("PiggoApp.kt"))
 
     def test_worker_uzywa_wykluczen_i_zapisuje_odcisk_tylko_po_wyslaniu(self):
         w = text("work/DailyCheckWorker.kt")

@@ -1,10 +1,10 @@
-package pl.lokaty.app
+package pl.piggo.app
 
 import android.app.Application
-import pl.lokaty.app.data.AppPrefs
-import pl.lokaty.app.work.DailyCheckScheduler
+import pl.piggo.app.data.AppPrefs
+import pl.piggo.app.work.DailyCheckScheduler
 
-class LokatyApp : Application() {
+class PiggoApp : Application() {
     override fun onCreate() {
         super.onCreate()
         DailyCheckScheduler.schedule(this, AppPrefs(this).load().wifiOnly)

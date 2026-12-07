@@ -1,4 +1,4 @@
-package pl.lokaty.app.data
+package pl.piggo.app.data
 
 import org.json.JSONArray
 import org.json.JSONObject

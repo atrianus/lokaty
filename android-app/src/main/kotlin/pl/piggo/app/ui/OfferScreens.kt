@@ -1,4 +1,4 @@
-package pl.lokaty.app.ui
+package pl.piggo.app.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement

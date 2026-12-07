@@ -1,4 +1,4 @@
-package pl.lokaty.app.data
+package pl.piggo.app.data
 
 import android.content.Context
 import pl.lokaty.engine.Advisor

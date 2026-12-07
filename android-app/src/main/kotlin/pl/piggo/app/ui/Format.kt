@@ -1,4 +1,4 @@
-package pl.lokaty.app.ui
+package pl.piggo.app.ui
 
 import pl.lokaty.engine.TermUnit
 import java.math.BigDecimal

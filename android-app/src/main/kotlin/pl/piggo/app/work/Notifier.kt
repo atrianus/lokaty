@@ -1,4 +1,4 @@
-package pl.lokaty.app.work
+package pl.piggo.app.work
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -12,8 +12,8 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import pl.lokaty.app.MainActivity
-import pl.lokaty.app.R
+import pl.piggo.app.MainActivity
+import pl.piggo.app.R
 
 /** Powiadomienia aplikacji: jeden kanał, dotknięcie otwiera aplikację. Zgoda systemowa jest wymagana od Androida 13. */
 object Notifier {

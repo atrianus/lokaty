@@ -1,4 +1,4 @@
-package pl.lokaty.app.ui
+package pl.piggo.app.ui
 
 import android.Manifest
 import android.content.Intent
@@ -64,9 +64,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
-import pl.lokaty.app.R
-import pl.lokaty.app.data.SnapshotSource
-import pl.lokaty.app.data.ThemeMode
+import pl.piggo.app.R
+import pl.piggo.app.data.SnapshotSource
+import pl.piggo.app.data.ThemeMode
 import pl.lokaty.engine.BreakOption
 import pl.lokaty.engine.Confidence
 import pl.lokaty.engine.Freshness

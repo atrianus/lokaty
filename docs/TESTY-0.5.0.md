@@ -9,3 +9,6 @@ Zmiany: nazwa Piggo, nowa ikona i maskotka (moneta-świnka), jaśniejsza kolorow
 5. Eksport i import: plik z celem wraca z celem; plik z wersji 0.3.0/0.4.0 (bez celu) importuje się poprawnie.
 6. Aktualizacja z 0.4.0 bez usuwania danych: plan i strategie zostają, a cel jest pusty (migracja bazy 3→4).
 7. Ciemny motyw (Opcje → Wygląd): karty i karta celu czytelne.
+
+## Uwaga: zmiana nazwy pakietu
+Od tej wersji aplikacja ma identyfikator `pl.piggo.app`, więc instaluje się jako **nowa, osobna aplikacja** obok starej „Lokaty". Stara wersja nie zaktualizuje się: odinstaluj ją (wcześniej Dane → Eksportuj, potem w Piggo Importuj). Instrukcja instalacji: docs/INSTALACJA-TESTERZY.md.

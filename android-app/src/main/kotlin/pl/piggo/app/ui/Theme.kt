@@ -1,4 +1,4 @@
-package pl.lokaty.app.ui
+package pl.piggo.app.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -9,7 +9,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import pl.lokaty.app.data.ThemeMode
+import pl.piggo.app.data.ThemeMode
 
 private val Green = Color(0xFF08875D)
 private val LightScheme = lightColorScheme(
@@ -47,7 +47,7 @@ private val DarkScheme = darkColorScheme(
 
 /** Zysk (dodatni) w kolorze głównym, żeby kwoty „na plus” były czytelne w obu trybach. */
 @Composable
-fun LokatyTheme(mode: ThemeMode = ThemeMode.SYSTEM, content: @Composable () -> Unit) {
+fun PiggoTheme(mode: ThemeMode = ThemeMode.SYSTEM, content: @Composable () -> Unit) {
     val dark = when (mode) {
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
         ThemeMode.LIGHT -> false
