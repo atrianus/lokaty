@@ -18,9 +18,12 @@ class DailyCheckWorker(context: Context, params: WorkerParameters) : CoroutineWo
     override suspend fun doWork(): Result {
         val repo = Repository(applicationContext)
         // Wyłączone w Opcjach: nie pobieramy ofert w tle i nie wysyłamy powiadomień (dane odświeżą się po otwarciu aplikacji).
-        if (!AppPrefs(applicationContext).load().notificationsEnabled) return Result.success()
+        val prefs = AppPrefs(applicationContext).load()
+        if (!prefs.notificationsEnabled) return Result.success()
         val decision = repo.decision() ?: return Result.success()
-        val settings = repo.settings().toSettings()
+        val stored = repo.settings().toSettings()
+        // Opcja „tylko pojedyncza lokata": do powiadomień szukamy strategii z jednej lokaty (plan i ekran główny zostają bez zmian).
+        val settings = if (prefs.multiLegNotify) stored else stored.copy(limits = stored.limits.copy(maxLegs = 1))
         // Świeże oferty (jeśli jest sieć); przy błędzie zostają dane zapisane wcześniej.
         val snapshot = repo.refreshSnapshot().snapshot
         val base = repo.base(settings, repo.lockedLegs(), java.time.LocalDate.now())

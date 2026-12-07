@@ -93,6 +93,15 @@ class ZasobyTest(unittest.TestCase):
         self.assertIn("BackHandler(", s)
 
 
+class PowiadomieniaOpcjeTest(unittest.TestCase):
+    def test_powiadomienia_o_kilku_lokatach_i_prog_w_opcjach(self):
+        self.assertIn("multiLegNotify", text("data/AppPrefs.kt"))
+        self.assertIn("maxLegs = 1", text("work/DailyCheckWorker.kt"))
+        scr = text("ui/Screens.kt")
+        self.assertIn("Powiadamiaj o strategiach z kilku lokat", scr)
+        self.assertIn("Zapisz próg", scr)
+
+
 class PodpisywanieTest(unittest.TestCase):
     ROOT = Path(__file__).resolve().parents[1]
 

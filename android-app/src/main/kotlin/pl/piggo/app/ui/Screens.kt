@@ -593,6 +593,21 @@ private fun OptionsTab(state: UiState, vm: MainViewModel) {
                     prefs.notificationsEnabled, vm::setNotificationsEnabled,
                 )
                 SwitchRow(
+                    "Powiadamiaj o strategiach z kilku lokat",
+                    "Wyłącz, jeśli chcesz dostawać powiadomienia tylko o strategiach z jednej lokaty. Strategie z kilku lokat nadal zobaczysz w aplikacji.",
+                    prefs.multiLegNotify, vm::setMultiLegNotify,
+                )
+                var thr by remember(state.settings.thresholdPln) { mutableStateOf(state.settings.thresholdPln) }
+                OutlinedTextField(
+                    thr, { thr = it }, label = { Text("Powiadom, gdy da się zyskać więcej o (zł)") }, singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth(),
+                    supportingText = { Text("Różnice mniejsze niż ta kwota zobaczysz w aplikacji, ale bez powiadomienia.") },
+                )
+                Button(
+                    onClick = { vm.saveSettings(state.settings.capital, thr, state.settings.horizonMonths.toString(), state.settings.goalName, state.settings.goalAmount) },
+                    enabled = thr.isNotBlank() && thr != state.settings.thresholdPln, modifier = Modifier.fillMaxWidth(),
+                ) { Text("Zapisz próg") }
+                SwitchRow(
                     "Sprawdzaj tylko przez Wi‑Fi",
                     "Oszczędza transfer danych w sieci komórkowej. Dotyczy sprawdzania w tle.",
                     prefs.wifiOnly, vm::setWifiOnly,

@@ -243,6 +243,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setNotificationsEnabled(on: Boolean) = setPrefs(_state.value.prefs.copy(notificationsEnabled = on))
 
+    fun setMultiLegNotify(on: Boolean) = setPrefs(_state.value.prefs.copy(multiLegNotify = on))
+
     fun setWifiOnly(on: Boolean) {
         setPrefs(_state.value.prefs.copy(wifiOnly = on))
         DailyCheckScheduler.schedule(getApplication<Application>(), on)
