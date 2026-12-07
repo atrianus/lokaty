@@ -1,12 +1,12 @@
-# Raport zmian ofert (2026-12-06 14:35 UTC)
+# Raport zmian ofert (2026-12-07 17:22 UTC)
 
 - **changed** `pekao-standardowa` (pekao): a5912b195d2d
+- **changed** `erste-lokata-terminowa` (erste-bank-polska): 12131dc61a8b
+- **changed** `erste-oprocentowanie` (erste-bank-polska): 5c79ed19745f
 - **changed** `velobank-nowe-srodki` (velobank): cf02bfa4cf26
 - **error** `ing-lokata-terminowa` (ing-bsk): za mało tekstu (strona wymaga skryptów lub zablokowała pobranie)
 - **error** `ing-oprocentowanie` (ing-bsk): za mało tekstu (strona wymaga skryptów lub zablokowała pobranie)
 - **unchanged** `pko-bp-nowe-srodki` (pko-bp): 9a9c383a52ab
-- **unchanged** `erste-lokata-terminowa` (erste-bank-polska): 883e73242acf
-- **unchanged** `erste-oprocentowanie` (erste-bank-polska): 63657974001f
 - **unchanged** `mbank-promo-3m` (mbank): 4211e7e47048
 - **unchanged** `bnp-oszczednosci` (bnp-paribas): e5ada85fe963
 - **unchanged** `millennium-nowe-srodki` (millennium): 13074479f2ed
