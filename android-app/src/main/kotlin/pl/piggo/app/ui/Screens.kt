@@ -394,6 +394,10 @@ private fun StrategyCard(s: Strategy, state: UiState, names: Names, vm: MainView
             }
             if (s.legs.isNotEmpty()) {
                 Button(onClick = { vm.lockFirstLeg(s) }, modifier = Modifier.fillMaxWidth()) { Text("Zawarłem pierwszą lokatę") }
+                Text(
+                    "Wskazówka: po założeniu lokaty w banku dotknij tego przycisku. Dzięki temu Piggo przypomni Ci, gdy lokata będzie się kończyć.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 if (!isApproved) {

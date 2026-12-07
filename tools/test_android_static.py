@@ -111,6 +111,7 @@ class PrzypomnieniaOLokatachTest(unittest.TestCase):
         self.assertIn("Przypominaj o końcu lokaty", text("ui/Screens.kt"))
         self.assertIn("maturityDaysBefore", text("data/AppPrefs.kt"))
         self.assertIn("ID_MATURITY", text("work/Notifier.kt"))
+        self.assertIn("Piggo przypomni Ci", text("ui/Screens.kt"))
 
 
 class PodpisywanieTest(unittest.TestCase):
