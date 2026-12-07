@@ -28,6 +28,7 @@ class DailyCheckWorker(context: Context, params: WorkerParameters) : CoroutineWo
         // Świeże oferty (jeśli jest sieć); przy błędzie zostają dane zapisane wcześniej.
         val snapshot = repo.refreshSnapshot().snapshot
         remindAboutMaturity(repo, prefs, snapshot)
+        repo.archiveIfExpired(java.time.LocalDate.now())
         val decision = repo.decision() ?: return Result.success()
         val stored = repo.settings().toSettings()
         // Opcja „tylko pojedyncza lokata": do powiadomień szukamy strategii z jednej lokaty (plan i ekran główny zostają bez zmian).

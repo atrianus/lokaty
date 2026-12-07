@@ -20,11 +20,11 @@ class RoomTest(unittest.TestCase):
 
     def test_wersja_bazy_i_migracja(self):
         version = int(re.search(r"version = (\d+), exportSchema", self.db).group(1))
-        self.assertEqual(version, 4)
+        self.assertEqual(version, 5)
         migrations = [(int(a), int(b)) for a, b in re.findall(r"Migration\((\d+), (\d+)\)", self.db)]
         self.assertIn((2, 3), migrations)
         self.assertIn((3, 4), migrations)
-        self.assertIn(".addMigrations(MIGRATION_2_3, MIGRATION_3_4)", self.db)
+        self.assertIn(".addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)", self.db)
 
     def test_cel_oszczedzania_w_encji_i_migracji(self):
         mig = re.search(r"MIGRATION_3_4.*?\n}\n", self.db, re.S).group(0)
@@ -57,7 +57,7 @@ class BackupTest(unittest.TestCase):
         self.b = text("data/Backup.kt")
 
     def test_stary_eksport_nadal_sie_importuje(self):
-        self.assertIn("const val VERSION = 3", self.b)
+        self.assertIn("const val VERSION = 4", self.b)
         self.assertIn('!in 1..VERSION', self.b)
 
     def test_cel_w_eksporcie_i_import_starego_pliku_bez_celu(self):
@@ -85,7 +85,7 @@ class ZasobyTest(unittest.TestCase):
 
     def test_zakladki_i_ekran_szczegolow(self):
         s = text("ui/Screens.kt")
-        for label in ("Strategie", "Oferty", "Mój plan", "Opcje"):
+        for label in ("Strategia", "Propozycje", "Oferty", "Plan", "Opcje"):
             self.assertIn(f'Text("{label}")', s)
         for old in ('Text("Ustawienia")', 'Text("Dane")', "Horyzont", "Próg powiadomienia"):
             self.assertNotIn(old, s)
@@ -112,6 +112,32 @@ class PrzypomnieniaOLokatachTest(unittest.TestCase):
         self.assertIn("maturityDaysBefore", text("data/AppPrefs.kt"))
         self.assertIn("ID_MATURITY", text("work/Notifier.kt"))
         self.assertIn("Piggo przypomni Ci", text("ui/Screens.kt"))
+
+
+class PanelStrategiiTest(unittest.TestCase):
+    def test_panel_historia_i_baza(self):
+        db = text("data/Database.kt")
+        self.assertIn("version = 5", db)
+        self.assertIn("MIGRATION_4_5", db)
+        self.assertIn("MIGRATION_4_5)", db.split("addMigrations(")[1].split("\n")[0])
+        self.assertIn("HistoryEntity::class", db)
+        self.assertIn("planJson", db)
+        self.assertIn("VERSION = 4", text("data/Backup.kt"))
+        self.assertIn('"history"', text("data/Backup.kt"))
+
+    def test_start_na_panelu_i_przeniesienie_do_historii(self):
+        scr = text("ui/Screens.kt")
+        self.assertIn("TAB_PANEL else TAB_PROPOSALS", scr)
+        self.assertIn("onChosen()", scr)
+        vm = text("ui/MainViewModel.kt")
+        self.assertIn('"Zastąpiona"', vm)
+        self.assertIn('"Anulowana"', vm)
+        self.assertIn("archiveIfExpired", vm)
+        self.assertIn("archiveIfExpired", text("work/DailyCheckWorker.kt"))
+        self.assertIn('"Zakończona"', text("data/Repository.kt"))
+        panel = text("ui/PanelScreen.kt")
+        for fragment in ("Zawarłem tę lokatę", "HowTo.steps", "Historia strategii", "Otwórz stronę oferty"):
+            self.assertIn(fragment, panel)
 
 
 class PodpisywanieTest(unittest.TestCase):

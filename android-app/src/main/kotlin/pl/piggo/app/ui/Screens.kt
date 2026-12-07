@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -112,10 +113,19 @@ internal class Names(snapshot: Snapshot?) {
     } ?: ""
 }
 
+internal const val TAB_PANEL = 0
+internal const val TAB_PROPOSALS = 1
+internal const val TAB_OFFERS = 2
+internal const val TAB_PLAN = 3
+internal const val TAB_OPTIONS = 4
+
 @Composable
 fun MainScreen(vm: MainViewModel = viewModel()) {
     val state by vm.state.collectAsState()
-    var tab by remember { mutableIntStateOf(0) }
+    // -1: jeszcze nie wybrano. Ekran startowy to panel „Strategia”, gdy jest wybrana strategia, a inaczej propozycje.
+    var tabChoice by remember { mutableIntStateOf(-1) }
+    val tab = if (tabChoice >= 0) tabChoice else if (state.decision != null) TAB_PANEL else TAB_PROPOSALS
+    fun go(t: Int) { tabChoice = t; detailId = null }
     var detailId by remember { mutableStateOf<String?>(null) }
     val names = remember(state.snapshot) { Names(state.snapshot) }
     val detail = detailId?.let { names.offer(it) }
@@ -126,16 +136,25 @@ fun MainScreen(vm: MainViewModel = viewModel()) {
         OnboardingScreen(state, vm::completeOnboarding)
         return
     }
+    // Dopóki nie wczytano danych, nie wiadomo, czy jest wybrana strategia: pokazujemy chwilowy ekran ładowania zamiast przeskoku.
+    if (tabChoice < 0 && state.snapshot == null) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Image(painterResource(R.drawable.ic_mascot), contentDescription = null, modifier = Modifier.size(96.dp))
+        }
+        return
+    }
     Scaffold(
         bottomBar = {
             NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-                NavigationBarItem(selected = tab == 0, onClick = { tab = 0; detailId = null }, label = { Text("Strategie") },
+                NavigationBarItem(selected = tab == TAB_PANEL, onClick = { go(TAB_PANEL) }, label = { Text("Strategia") },
+                    icon = { Icon(painterResource(R.drawable.ic_tab_panel), contentDescription = null) })
+                NavigationBarItem(selected = tab == TAB_PROPOSALS, onClick = { go(TAB_PROPOSALS) }, label = { Text("Propozycje") },
                     icon = { Icon(painterResource(R.drawable.ic_tab_strategies), contentDescription = null) })
-                NavigationBarItem(selected = tab == 1, onClick = { tab = 1; detailId = null }, label = { Text("Oferty") },
+                NavigationBarItem(selected = tab == TAB_OFFERS, onClick = { go(TAB_OFFERS) }, label = { Text("Oferty") },
                     icon = { Icon(painterResource(R.drawable.ic_tab_offers), contentDescription = null) })
-                NavigationBarItem(selected = tab == 2, onClick = { tab = 2; detailId = null }, label = { Text("Mój plan") },
+                NavigationBarItem(selected = tab == TAB_PLAN, onClick = { go(TAB_PLAN) }, label = { Text("Plan") },
                     icon = { Icon(painterResource(R.drawable.ic_tab_settings), contentDescription = null) })
-                NavigationBarItem(selected = tab == 3, onClick = { tab = 3; detailId = null }, label = { Text("Opcje") },
+                NavigationBarItem(selected = tab == TAB_OPTIONS, onClick = { go(TAB_OPTIONS) }, label = { Text("Opcje") },
                     icon = { Icon(painterResource(R.drawable.ic_tab_options), contentDescription = null) })
             }
         },
@@ -149,9 +168,10 @@ fun MainScreen(vm: MainViewModel = viewModel()) {
                 )
             } else {
                 when (tab) {
-                    0 -> StrategiesTab(state, names, vm) { id -> if (names.offer(id) != null) detailId = id }
-                    1 -> OffersTab(state, names) { id -> if (names.offer(id) != null) detailId = id }
-                    2 -> PlanTab(state, vm::saveSettings)
+                    TAB_PANEL -> StrategyPanelTab(state, names, vm, onFindStrategy = { go(TAB_PROPOSALS) }) { id -> if (names.offer(id) != null) detailId = id }
+                    TAB_PROPOSALS -> StrategiesTab(state, names, vm, onChosen = { go(TAB_PANEL) }, onShowPanel = { go(TAB_PANEL) }) { id -> if (names.offer(id) != null) detailId = id }
+                    TAB_OFFERS -> OffersTab(state, names) { id -> if (names.offer(id) != null) detailId = id }
+                    TAB_PLAN -> PlanTab(state, vm::saveSettings)
                     else -> OptionsTab(state, vm)
                 }
             }
@@ -170,7 +190,7 @@ private fun NoticeBar(text: String, onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun StrategiesTab(state: UiState, names: Names, vm: MainViewModel, onOpenOffer: (String) -> Unit) {
+private fun StrategiesTab(state: UiState, names: Names, vm: MainViewModel, onChosen: () -> Unit, onShowPanel: () -> Unit, onOpenOffer: (String) -> Unit) {
     val result = state.result
     LazyColumn(
         Modifier.fillMaxWidth(),
@@ -197,7 +217,20 @@ private fun StrategiesTab(state: UiState, names: Names, vm: MainViewModel, onOpe
             }
         }
         state.decision?.let { d ->
-            item { DecisionCard(d.description.split(" → ").joinToString(" → ") { names.bank(it) }, BigDecimal(d.finalValue), state, names, vm::resetDecision) }
+            item {
+                Card(
+                    Modifier.fillMaxWidth().clickable(onClick = onShowPanel),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer),
+                ) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text("Masz wybraną strategię: ${money(BigDecimal(d.finalValue))}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        state.advice?.let {
+                            Text(it, style = MaterialTheme.typography.bodyMedium, fontWeight = if (state.adviceIsBetter) FontWeight.SemiBold else FontWeight.Normal)
+                        }
+                        Text("Dotknij, żeby zobaczyć szczegóły i kroki w zakładce Strategia.", style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
         }
         if (state.breakOptions.isNotEmpty()) {
             item { SectionTitle("Opcje ze zerwaniem", "Informacyjnie: aplikacja nie rekomenduje zerwania lokaty.") }
@@ -213,10 +246,10 @@ private fun StrategiesTab(state: UiState, names: Names, vm: MainViewModel, onOpe
             if (result.inHorizon.isEmpty()) {
                 item { InfoCard("Brak strategii mieszczących się w Twoim czasie lokowania. Spróbuj wydłużyć czas w zakładce Mój plan albo sprawdź ponownie po pobraniu świeższych ofert.") }
             }
-            items(result.inHorizon, key = { "in-" + it.fingerprint }) { s -> StrategyCard(s, state, names, vm, onOpenOffer) }
+            items(result.inHorizon, key = { "in-" + it.fingerprint }) { s -> StrategyCard(s, state, names, vm, onChosen, onOpenOffer) }
             if (result.overHorizon.isNotEmpty()) {
                 item { SectionTitle("Dłuższe niż Twój czas lokowania", "Dają więcej, ale kończą się później. Możesz je odrzucić; aplikacja to zapamięta.") }
-                items(result.overHorizon, key = { "over-" + it.fingerprint }) { s -> StrategyCard(s, state, names, vm, onOpenOffer) }
+                items(result.overHorizon, key = { "over-" + it.fingerprint }) { s -> StrategyCard(s, state, names, vm, onChosen, onOpenOffer) }
             }
             if (result.unverified.isNotEmpty()) {
                 item {
@@ -296,46 +329,9 @@ internal fun ConfidenceChip(c: Confidence) {
     }
 }
 
-@Composable
-private fun DecisionCard(description: String, finalValue: BigDecimal, state: UiState, names: Names, onReset: () -> Unit) {
-    var confirm by remember { mutableStateOf(false) }
-    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer)) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("Twoja zatwierdzona strategia", style = MaterialTheme.typography.labelLarge)
-            Text(money(finalValue), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            Text(description, style = MaterialTheme.typography.bodyMedium)
-            state.advice?.let {
-                Text(
-                    it, style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = if (state.adviceIsBetter) FontWeight.SemiBold else FontWeight.Normal,
-                )
-            }
-            if (state.locked.isNotEmpty()) {
-                Text("Zawarte lokaty:", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 4.dp))
-                state.locked.forEach { l ->
-                    Text(
-                        "${names.bank(l.offerId)}: ${money(l.amount)} od ${date(l.start)}, dostępne ${date(l.availableDate)}, wypłata ${money(l.payout)}",
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-            }
-            TextButton(onClick = { confirm = true }) { Text("Wyczyść strategię i zawarte lokaty") }
-        }
-    }
-    if (confirm) {
-        AlertDialog(
-            onDismissRequest = { confirm = false },
-            title = { Text("Wyczyścić?") },
-            text = { Text("Usunięta zostanie zatwierdzona strategia i zapis zawartych lokat. Plan i odrzucone strategie zostają.") },
-            confirmButton = { TextButton(onClick = { confirm = false; onReset() }) { Text("Wyczyść") } },
-            dismissButton = { TextButton(onClick = { confirm = false }) { Text("Anuluj") } },
-        )
-    }
-}
-
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun StrategyCard(s: Strategy, state: UiState, names: Names, vm: MainViewModel, onOpenOffer: (String) -> Unit) {
+private fun StrategyCard(s: Strategy, state: UiState, names: Names, vm: MainViewModel, onChosen: () -> Unit, onOpenOffer: (String) -> Unit) {
     val capital = BigDecimal(state.settings.capital)
     val isApproved = state.decision?.fingerprint == s.fingerprint
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
@@ -390,10 +386,10 @@ private fun StrategyCard(s: Strategy, state: UiState, names: Names, vm: MainView
                 }
             }
             if (isApproved) {
-                Text("To jest Twoja zatwierdzona strategia.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                Text("To jest Twoja wybrana strategia.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
             }
             if (s.legs.isNotEmpty()) {
-                Button(onClick = { vm.lockFirstLeg(s) }, modifier = Modifier.fillMaxWidth()) { Text("Zawarłem pierwszą lokatę") }
+                Button(onClick = { vm.lockFirstLeg(s); onChosen() }, modifier = Modifier.fillMaxWidth()) { Text("Zawarłem pierwszą lokatę") }
                 Text(
                     "Wskazówka: po założeniu lokaty w banku dotknij tego przycisku. Dzięki temu Piggo przypomni Ci, gdy lokata będzie się kończyć.",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -401,7 +397,7 @@ private fun StrategyCard(s: Strategy, state: UiState, names: Names, vm: MainView
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 if (!isApproved) {
-                    OutlinedButton(onClick = { vm.approve(s) }, modifier = Modifier.weight(1f)) { Text("Zatwierdź plan") }
+                    OutlinedButton(onClick = { vm.approve(s); onChosen() }, modifier = Modifier.weight(1f)) { Text("Wybierz tę strategię") }
                 }
                 TextButton(onClick = { vm.reject(s) }, modifier = Modifier.weight(1f)) { Text("Odrzuć") }
             }

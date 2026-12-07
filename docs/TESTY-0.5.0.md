@@ -18,3 +18,12 @@ Od tej wersji aplikacja ma identyfikator `pl.piggo.app`, więc instaluje się ja
 - Dotyczy lokat zapisanych w aplikacji jako zawarte. Pierwsze powiadomienie: „Lokata kończy się wkrótce"; drugie w dniu końca: „Lokata się skończyła: czas założyć kolejną". Każde idzie raz, razem w jednym powiadomieniu na dobę.
 - Cisza, gdy po lokacie zapisano już kolejną. Po 7 dniach od końca przypomnienia ustają.
 - Test: zapisz lokatę kończącą się za 2–3 dni i poczekaj na codzienne sprawdzenie (albo ustaw wyprzedzenie 7 dni).
+
+## Panel „Strategia” i historia
+- Nowa zakładka **Strategia** (pierwsza od lewej). Gdy masz wybraną strategię, aplikacja startuje właśnie od niej; bez strategii startuje od zakładki **Propozycje** (dawne „Strategie”). Zakładka „Mój plan” nazywa się teraz **Plan**.
+- Wybór strategii („Wybierz tę strategię” albo „Zawarłem pierwszą lokatę”) od razu przenosi do panelu.
+- Panel pokazuje wartość na końcu, zysk, okres, pasek postępu i dla każdej lokaty kartę „Krok n z m”: kwota, stawka, okres, daty, wypłata, warunki oraz instrukcję „jak założyć” krok po kroku, przycisk otwierający stronę oferty i „Zawarłem tę lokatę” (dla kolejnej do założenia).
+- Strategia zostaje w panelu do zastąpienia inną albo 30 dni po zakończeniu. Potem trafia do **Historii strategii** (na dole panelu) jako „zakończona”; zastąpiona inną jako „zastąpiona”; wyczyszczona przyciskiem jako „anulowana”.
+- Historia wchodzi do eksportu i importu danych (nowa wersja pliku 4; starsze pliki nadal się importują).
+- Stare zatwierdzone strategie (sprzed tej wersji) nie mają szczegółów: panel poprosi o ponowny wybór w Propozycjach.
+- Testuj: wybór strategii, zaznaczanie kolejnych lokat, zmianę strategii (powinna pojawić się w historii), czytelność instrukcji. Zakończenie + 30 dni możesz sprawdzić tylko zmieniając datę w telefonie.

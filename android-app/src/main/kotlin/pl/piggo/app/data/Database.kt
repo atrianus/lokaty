@@ -43,6 +43,25 @@ data class DecisionEntity(
     val approvedAt: String,
     /** Odcisk strategii, o której ostatnio powiadomiono (jedno powiadomienie na strategię). */
     val lastNotifiedFingerprint: String? = null,
+    /** Lokaty strategii ze szczegółami do panelu „Strategia” (JSON, patrz PlanJson); pusty zapis = tylko opis. */
+    val planJson: String = "[]",
+)
+
+/** Zakończona, zastąpiona albo anulowana strategia w historii. */
+@Entity(tableName = "history")
+data class HistoryEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    /** „Zakończona”, „Zastąpiona” albo „Anulowana”. */
+    val status: String,
+    val archivedAt: String,
+    val capital: String,
+    val start: String,
+    val end: String,
+    val plannedValue: String,
+    /** Wypłata ostatniej zawartej lokaty strategii, jeśli ją zapisano; inaczej null. */
+    val actualValue: String?,
+    val description: String,
+    val planJson: String,
 )
 
 /** Odrzucona strategia z wartością z chwili odrzucenia. */
@@ -87,6 +106,15 @@ interface AppDao {
 
     @Query("DELETE FROM decision")
     suspend fun clearDecision()
+
+    @Query("SELECT * FROM history ORDER BY archivedAt DESC, id DESC")
+    suspend fun history(): List<HistoryEntity>
+
+    @Insert
+    suspend fun addHistory(h: HistoryEntity)
+
+    @Query("DELETE FROM history")
+    suspend fun clearHistory()
 
     @Query("SELECT * FROM locked_leg ORDER BY availableDate, id")
     suspend fun lockedLegs(): List<LockedEntity>
@@ -137,7 +165,19 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
     }
 }
 
-@Database(entities = [SettingsEntity::class, DecisionEntity::class, RejectedEntity::class, LockedEntity::class, ExcludedEntity::class], version = 4, exportSchema = false)
+/** 4 → 5: szczegóły lokat w decyzji (panel „Strategia”) i historia strategii. Dane użytkownika zostają. */
+val MIGRATION_4_5 = object : Migration(4, 5) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `decision` ADD COLUMN `planJson` TEXT NOT NULL DEFAULT '[]'")
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `history` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `status` TEXT NOT NULL, " +
+                "`archivedAt` TEXT NOT NULL, `capital` TEXT NOT NULL, `start` TEXT NOT NULL, `end` TEXT NOT NULL, " +
+                "`plannedValue` TEXT NOT NULL, `actualValue` TEXT, `description` TEXT NOT NULL, `planJson` TEXT NOT NULL)",
+        )
+    }
+}
+
+@Database(entities = [SettingsEntity::class, DecisionEntity::class, RejectedEntity::class, LockedEntity::class, ExcludedEntity::class, HistoryEntity::class], version = 5, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun dao(): AppDao
 
@@ -146,7 +186,7 @@ abstract class AppDatabase : RoomDatabase() {
 
         fun get(context: Context): AppDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(context.applicationContext, AppDatabase::class.java, "lokaty.db")
-                .addMigrations(MIGRATION_2_3, MIGRATION_3_4)
+                .addMigrations(MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                 // Wersja testowa: przy nieznanej zmianie schematu dane lokalne są kasowane (użytkownik może je zaimportować z eksportu).
                 .fallbackToDestructiveMigration()
                 .build().also { instance = it }
@@ -157,13 +197,14 @@ abstract class AppDatabase : RoomDatabase() {
 /** Wszystko w jednej transakcji: albo cała zmiana, albo nic. */
 suspend fun AppDatabase.replaceAll(
     settings: SettingsEntity, decision: DecisionEntity?, locked: List<LockedEntity>, rejected: List<RejectedEntity>,
-    excluded: List<ExcludedEntity> = emptyList(),
+    excluded: List<ExcludedEntity> = emptyList(), history: List<HistoryEntity> = emptyList(),
 ) = withTransaction {
     val d = dao()
-    d.clearSettings(); d.clearDecision(); d.clearLocked(); d.clearRejected(); d.clearExcluded()
+    d.clearSettings(); d.clearDecision(); d.clearLocked(); d.clearRejected(); d.clearExcluded(); d.clearHistory()
     d.saveSettings(settings)
     if (decision != null) d.saveDecision(decision)
     locked.forEach { d.addLocked(it.copy(id = 0)) }
     rejected.forEach { d.reject(it) }
     excluded.forEach { d.exclude(it) }
+    history.forEach { d.addHistory(it.copy(id = 0)) }
 }

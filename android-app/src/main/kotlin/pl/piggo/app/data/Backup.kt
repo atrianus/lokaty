@@ -12,13 +12,14 @@ data class UserData(
     val locked: List<LockedEntity>,
     val rejected: List<RejectedEntity>,
     val excluded: List<ExcludedEntity> = emptyList(),
+    val history: List<HistoryEntity> = emptyList(),
 )
 
 /** Eksport i import danych użytkownika jako JSON. Import jest „wszystko albo nic”: najpierw pełna walidacja, potem zamiana całości. */
 object Backup {
     const val FORMAT = "lokaty-backup"
-    /** Wersja 2 dodaje wykluczone oferty i odcisk powiadomionej strategii; wersja 1 nadal się importuje. */
-    const val VERSION = 3
+    /** Wersja 2 dodaje wykluczone oferty i odcisk powiadomionej strategii, 4: szczegóły lokat strategii i historię; starsze wersje nadal się importują. */
+    const val VERSION = 4
 
     fun export(d: UserData): String {
         val o = JSONObject()
@@ -36,6 +37,7 @@ object Backup {
                 put("capital", it.capital); put("start", it.start); put("horizonEnd", it.horizonEnd)
                 put("lastNotifiedDifference", it.lastNotifiedDifference ?: JSONObject.NULL); put("approvedAt", it.approvedAt)
                 put("lastNotifiedFingerprint", it.lastNotifiedFingerprint ?: JSONObject.NULL)
+                put("planJson", it.planJson)
             })
         }
         o.put("locked", JSONArray().apply {
@@ -53,6 +55,17 @@ object Backup {
         })
         o.put("excluded", JSONArray().apply {
             d.excluded.forEach { put(JSONObject().apply { put("offerId", it.offerId); put("excludedAt", it.excludedAt) }) }
+        })
+        o.put("history", JSONArray().apply {
+            d.history.forEach {
+                put(
+                    JSONObject().apply {
+                        put("status", it.status); put("archivedAt", it.archivedAt); put("capital", it.capital)
+                        put("start", it.start); put("end", it.end); put("plannedValue", it.plannedValue)
+                        put("actualValue", it.actualValue ?: JSONObject.NULL); put("description", it.description); put("planJson", it.planJson)
+                    },
+                )
+            }
         })
         return o.toString(2)
     }
@@ -82,6 +95,7 @@ object Backup {
                     lastNotifiedDifference = if (it.isNull("lastNotifiedDifference")) null else dec(it.getString("lastNotifiedDifference")),
                     approvedAt = date(it.getString("approvedAt")),
                     lastNotifiedFingerprint = if (it.isNull("lastNotifiedFingerprint")) null else it.optString("lastNotifiedFingerprint").ifBlank { null },
+                    planJson = it.optString("planJson", "[]").also { p -> PlanJson.decodeStrict(p) },
                 )
             }
             val locked = (o.optJSONArray("locked") ?: JSONArray()).let { a ->
@@ -102,7 +116,19 @@ object Backup {
                     ExcludedEntity(e.getString("offerId").also { id -> require(id.isNotBlank()) }, date(e.getString("excludedAt")))
                 }
             }
-            return UserData(settings, decision, locked, rejected, excluded)
+            val history = (o.optJSONArray("history") ?: JSONArray()).let { a ->
+                (0 until a.length()).map {
+                    val h = a.getJSONObject(it)
+                    HistoryEntity(
+                        status = h.getString("status").also { s -> require(s.isNotBlank()) }, archivedAt = date(h.getString("archivedAt")),
+                        capital = dec(h.getString("capital")), start = date(h.getString("start")), end = date(h.getString("end")),
+                        plannedValue = dec(h.getString("plannedValue")),
+                        actualValue = if (h.isNull("actualValue")) null else dec(h.getString("actualValue")),
+                        description = h.getString("description"), planJson = h.optString("planJson", "[]").also { p -> PlanJson.decodeStrict(p) },
+                    )
+                }
+            }
+            return UserData(settings, decision, locked, rejected, excluded, history)
         } catch (e: Exception) {
             throw IllegalArgumentException("Plik eksportu jest uszkodzony albo ma niepoprawne wartości. Nic nie zostało zmienione.")
         }

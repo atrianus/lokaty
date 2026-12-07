@@ -14,7 +14,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import pl.piggo.app.data.AppPrefs
 import pl.piggo.app.data.DecisionEntity
+import pl.piggo.app.data.HistoryEntity
 import pl.piggo.app.data.LockedEntity
+import pl.piggo.app.data.PlanJson
+import pl.piggo.app.data.PlanLeg
+import pl.piggo.app.data.lockKey
+import pl.piggo.app.data.planFrom
+import pl.lokaty.engine.PlanLifecycle
 import pl.piggo.app.data.RejectedEntity
 import pl.piggo.app.data.Repository
 import pl.piggo.app.data.SettingsEntity
@@ -54,6 +60,11 @@ data class UiState(
     val notice: String? = null,
     /** Opcje samej aplikacji (wprowadzenie, powiadomienia, sieć, motyw). */
     val prefs: UserPrefs = UserPrefs(),
+    /** Lokaty wybranej strategii ze szczegółami (panel „Strategia”); puste, gdy brak strategii albo zapis z dawnej wersji. */
+    val plan: List<PlanLeg> = emptyList(),
+    /** Klucze (oferta|start) lokat już zaznaczonych jako zawarte. */
+    val lockedKeys: Set<String> = emptySet(),
+    val history: List<HistoryEntity> = emptyList(),
 )
 
 class MainViewModel(app: Application) : AndroidViewModel(app) {
@@ -90,8 +101,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             val snapshot = loaded.snapshot
             val rejected = repo.rejected()
             val excluded = repo.excludedIds()
-            val decision = repo.decision()
             val today = LocalDate.now()
+            // Strategia zakończona ponad 30 dni temu przechodzi do historii (panel zostaje czysty).
+            repo.archiveIfExpired(today)
+            val decision = repo.decision()
             val base = repo.base(settings, repo.lockedLegs(), today)
             val result = repo.plan(snapshot, settings, base, rejected, excluded)
             var advice: String? = null
@@ -112,6 +125,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 loading = false, settings = settingsEntity, snapshot = snapshot, source = loaded.source,
                 snapshotNote = loaded.note, result = result, decision = decision, locked = base.locked,
                 breakOptions = breaks, holdValue = hold, advice = advice, adviceIsBetter = better, excluded = excluded,
+                plan = decision?.let { PlanJson.decode(it.planJson) } ?: emptyList(),
+                lockedKeys = repo.lockedLegs().map { lockKey(it.offerId, it.start) }.toSet(),
+                history = repo.history(),
             )
         }
         // Informacje jednorazowe i błąd formularza przeżywają przeliczenie.
@@ -130,12 +146,23 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             horizonEnd = today.plusMonths(st.settings.horizonMonths.toLong()).toString(),
             lastNotifiedDifference = null,
             approvedAt = today.toString(),
+            planJson = PlanJson.encode(planFrom(s, st.snapshot)),
         )
+    }
+
+    /** Zapisuje nową decyzję; poprzednia, jeśli to inna strategia (inny łańcuch ofert), ląduje w historii jako zastąpiona. */
+    private suspend fun replaceDecision(s: Strategy) {
+        val old = repo.decision()
+        val new = decisionOf(s)
+        if (old != null && !PlanLifecycle.isSameChain(old.description, new.description)) {
+            repo.archiveDecision(old, "Zastąpiona", LocalDate.now())
+        }
+        repo.saveDecision(new)
     }
 
     fun approve(s: Strategy) {
         viewModelScope.launch {
-            repo.saveDecision(decisionOf(s))
+            replaceDecision(s)
             compute(fetch = false)
         }
     }
@@ -150,13 +177,30 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     payout = leg.result.payout.toPlainString(), availableDate = leg.result.availableDate.toString(),
                 ),
             )
-            repo.saveDecision(decisionOf(s))
+            replaceDecision(s)
             compute(fetch = false)
+        }
+    }
+
+    /** Panel „Strategia”: zaznacza kolejną lokatę planu jako zawartą (wynik z planu, tak jak przy pierwszej lokacie). */
+    fun lockPlanLeg(p: PlanLeg) {
+        viewModelScope.launch {
+            if (repo.lockedLegs().none { lockKey(it.offerId, it.start) == p.key }) {
+                repo.addLocked(
+                    LockedEntity(
+                        offerId = p.offerId, start = p.start.toString(), amount = p.amount.toPlainString(),
+                        payout = p.payout.toPlainString(), availableDate = p.availableDate.toString(),
+                    ),
+                )
+            }
+            compute(fetch = false)
+            _state.update { it.copy(notice = "Zapisano jako zawartą. Przypomnę Ci przed końcem tej lokaty.") }
         }
     }
 
     fun resetDecision() {
         viewModelScope.launch {
+            repo.decision()?.let { repo.archiveDecision(it, "Anulowana", LocalDate.now()) }
             repo.clearDecisionAndLocked()
             compute(fetch = false)
         }
