@@ -20,6 +20,7 @@ object Notifier {
     const val CHANNEL = "strategie"
     private const val ID_STRATEGY = 1
     private const val ID_TEST = 2
+    const val ID_MATURITY = 3
 
     fun permissionGranted(context: Context): Boolean =
         Build.VERSION.SDK_INT < 33 ||
@@ -27,7 +28,7 @@ object Notifier {
 
     /** Zwraca true, jeśli powiadomienie zostało wysłane (false: brak zgody albo powiadomienia wyłączone w systemie). */
     @SuppressLint("MissingPermission") // zgoda sprawdzana w permissionGranted() powyżej
-    fun post(context: Context, title: String, text: String, test: Boolean = false): Boolean {
+    fun post(context: Context, title: String, text: String, test: Boolean = false, id: Int = ID_STRATEGY): Boolean {
         if (!permissionGranted(context)) return false
         val manager = NotificationManagerCompat.from(context)
         if (!manager.areNotificationsEnabled()) return false
@@ -46,7 +47,7 @@ object Notifier {
             .setContentIntent(open)
             .setAutoCancel(true)
             .build()
-        manager.notify(if (test) ID_TEST else ID_STRATEGY, n)
+        manager.notify(if (test) ID_TEST else id, n)
         return true
     }
 }

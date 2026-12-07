@@ -597,6 +597,20 @@ private fun OptionsTab(state: UiState, vm: MainViewModel) {
                     "Wyłącz, jeśli chcesz dostawać powiadomienia tylko o strategiach z jednej lokaty. Strategie z kilku lokat nadal zobaczysz w aplikacji.",
                     prefs.multiLegNotify, vm::setMultiLegNotify,
                 )
+                SwitchRow(
+                    "Przypominaj o końcu lokaty",
+                    "Dostaniesz powiadomienie, gdy zawarta lokata zaraz się kończy i gdy czas założyć kolejną. Dotyczy lokat zapisanych w aplikacji jako zawarte.",
+                    prefs.maturityReminders, vm::setMaturityReminders,
+                )
+                if (prefs.maturityReminders) {
+                    Text("Przypomnij z wyprzedzeniem:", style = MaterialTheme.typography.bodyMedium)
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        listOf(1 to "1 dzień", 3 to "3 dni", 7 to "7 dni").forEach { (days, label) ->
+                            RadioButton(selected = prefs.maturityDaysBefore == days, onClick = { vm.setMaturityDaysBefore(days) })
+                            Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.clickable { vm.setMaturityDaysBefore(days) }.padding(end = 8.dp))
+                        }
+                    }
+                }
                 var thr by remember(state.settings.thresholdPln) { mutableStateOf(state.settings.thresholdPln) }
                 OutlinedTextField(
                     thr, { thr = it }, label = { Text("Powiadom, gdy da się zyskać więcej o (zł)") }, singleLine = true,

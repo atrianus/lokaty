@@ -102,6 +102,17 @@ class PowiadomieniaOpcjeTest(unittest.TestCase):
         self.assertIn("Zapisz próg", scr)
 
 
+class PrzypomnieniaOLokatachTest(unittest.TestCase):
+    def test_przypomnienia_w_workerze_i_opcjach(self):
+        w = text("work/DailyCheckWorker.kt")
+        self.assertIn("Maturity.reminders", w)
+        self.assertIn("markReminderSent", w)
+        self.assertLess(w.index("remindAboutMaturity(repo"), w.index("repo.decision()"), "przypomnienia nie mogą zależeć od zatwierdzonej strategii")
+        self.assertIn("Przypominaj o końcu lokaty", text("ui/Screens.kt"))
+        self.assertIn("maturityDaysBefore", text("data/AppPrefs.kt"))
+        self.assertIn("ID_MATURITY", text("work/Notifier.kt"))
+
+
 class PodpisywanieTest(unittest.TestCase):
     ROOT = Path(__file__).resolve().parents[1]
 

@@ -243,6 +243,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setNotificationsEnabled(on: Boolean) = setPrefs(_state.value.prefs.copy(notificationsEnabled = on))
 
+    fun setMaturityReminders(on: Boolean) = setPrefs(_state.value.prefs.copy(maturityReminders = on))
+
+    fun setMaturityDaysBefore(days: Int) = setPrefs(_state.value.prefs.copy(maturityDaysBefore = days))
+
     fun setMultiLegNotify(on: Boolean) = setPrefs(_state.value.prefs.copy(multiLegNotify = on))
 
     fun setWifiOnly(on: Boolean) {

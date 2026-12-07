@@ -12,3 +12,9 @@ Zmiany: nazwa Piggo, nowa ikona i maskotka (moneta-świnka), jaśniejsza kolorow
 
 ## Uwaga: zmiana nazwy pakietu
 Od tej wersji aplikacja ma identyfikator `pl.piggo.app`, więc instaluje się jako **nowa, osobna aplikacja** obok starej „Lokaty". Stara wersja nie zaktualizuje się: odinstaluj ją (wcześniej Dane → Eksportuj, potem w Piggo Importuj). Instrukcja instalacji: docs/INSTALACJA-TESTERZY.md.
+
+## Przypomnienia o końcu lokaty (Opcje → Powiadomienia)
+- Włącznik „Przypominaj o końcu lokaty" i wybór wyprzedzenia: 1, 3 albo 7 dni (domyślnie 3).
+- Dotyczy lokat zapisanych w aplikacji jako zawarte. Pierwsze powiadomienie: „Lokata kończy się wkrótce"; drugie w dniu końca: „Lokata się skończyła: czas założyć kolejną". Każde idzie raz, razem w jednym powiadomieniu na dobę.
+- Cisza, gdy po lokacie zapisano już kolejną. Po 7 dniach od końca przypomnienia ustają.
+- Test: zapisz lokatę kończącą się za 2–3 dni i poczekaj na codzienne sprawdzenie (albo ustaw wyprzedzenie 7 dni).
