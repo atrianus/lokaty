@@ -27,3 +27,9 @@ Od tej wersji aplikacja ma identyfikator `pl.piggo.app`, więc instaluje się ja
 - Historia wchodzi do eksportu i importu danych (nowa wersja pliku 4; starsze pliki nadal się importują).
 - Stare zatwierdzone strategie (sprzed tej wersji) nie mają szczegółów: panel poprosi o ponowny wybór w Propozycjach.
 - Testuj: wybór strategii, zaznaczanie kolejnych lokat, zmianę strategii (powinna pojawić się w historii), czytelność instrukcji. Zakończenie + 30 dni możesz sprawdzić tylko zmieniając datę w telefonie.
+
+## Nowy wygląd (makiety) i maskotka
+- Paleta z makiet: miętowe tło, białe zaokrąglone karty, ciemna zieleń, kremowa karta celu, ciemnozielone plakietki z oprocentowaniem w ofertach, pola formularza z pogrubionymi etykietami nad polem.
+- Nagłówek ekranu głównego pokazuje nazwę celu wpisaną przez użytkownika („Cel: wakacje”); bez celu „Twoje oszczędności”. Cel ustawia się w wprowadzeniu i w zakładce Mój plan.
+- Maskotka Piggo na ekranie Propozycje i w panelu Strategia: **śpi** (z kalendarzem), gdy nie ma wybranej strategii albo brak internetu; **aktywna z roślinką z monet**, gdy strategia jest wybrana i oferty są świeże; aktywna podczas liczenia. Podpis pod maskotką mówi, dlaczego.
+- Test: włącz tryb samolotowy i otwórz aplikację (maskotka śpi z podpisem o braku internetu), potem wybierz strategię (roślinka), potem sprawdź tryb ciemny.

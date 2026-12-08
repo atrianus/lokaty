@@ -75,7 +75,7 @@ class ZasobyTest(unittest.TestCase):
         used = set()
         for f in KT.rglob("*.kt"):
             used |= set(re.findall(r"R\.drawable\.(\w+)", f.read_text(encoding="utf-8")))
-        existing = {p.stem for p in (APP / "res" / "drawable").glob("*.xml")}
+        existing = {p.stem for p in (APP / "res" / "drawable").glob("*.xml")} | {p.stem for p in (APP / "res" / "drawable-nodpi").glob("*.png")}
         self.assertEqual(used - existing, set(), "brakujące zasoby")
 
     def test_manifest_ma_uprawnienia_powiadomien_i_sieci(self):
@@ -85,7 +85,7 @@ class ZasobyTest(unittest.TestCase):
 
     def test_zakladki_i_ekran_szczegolow(self):
         s = text("ui/Screens.kt")
-        for label in ("Strategia", "Propozycje", "Oferty", "Plan", "Opcje"):
+        for label in ("Strategia", "Propozycje", "Oferty", "Mój plan", "Opcje"):
             self.assertIn(f'Text("{label}")', s)
         for old in ('Text("Ustawienia")', 'Text("Dane")', "Horyzont", "Próg powiadomienia"):
             self.assertNotIn(old, s)
@@ -112,6 +112,26 @@ class PrzypomnieniaOLokatachTest(unittest.TestCase):
         self.assertIn("maturityDaysBefore", text("data/AppPrefs.kt"))
         self.assertIn("ID_MATURITY", text("work/Notifier.kt"))
         self.assertIn("Piggo przypomni Ci", text("ui/Screens.kt"))
+
+
+class NowyWygladTest(unittest.TestCase):
+    RES = KT.parents[3] / "res"
+
+    def test_maskotki_i_nastroje(self):
+        for n in ("mascot_sleeping", "mascot_growth", "mascot_happy"):
+            self.assertTrue((self.RES / "drawable-nodpi" / f"{n}.png").exists(), n)
+        c = text("ui/Components.kt")
+        for needle in ("MascotModeler.mood", "R.drawable.mascot_sleeping", "R.drawable.mascot_growth", "Cel: $name", "RateBadge", "FormField"):
+            self.assertIn(needle, c)
+        self.assertIn("Mascot(state)", text("ui/Screens.kt"))
+        self.assertIn("Mascot(state)", text("ui/PanelScreen.kt"))
+
+    def test_paleta_z_makiety(self):
+        t = text("ui/Theme.kt")
+        for color in ("0xFF0F6B4F", "0xFFEEF7F2", "0xFFFFF4D6"):
+            self.assertIn(color, t)
+        self.assertIn("NavigationBarItemDefaults.colors", text("ui/Screens.kt"))
+        self.assertIn("RateBadge(", text("ui/OfferScreens.kt"))
 
 
 class PanelStrategiiTest(unittest.TestCase):
@@ -167,7 +187,7 @@ class WygladITozsamoscTest(unittest.TestCase):
         self.assertIn(">Piggo<", (self.RES / "values/strings.xml").read_text(encoding="utf-8"))
         self.assertTrue((self.RES / "drawable/ic_mascot.xml").exists())
         s = text("ui/Screens.kt")
-        self.assertIn("R.drawable.ic_mascot", s)
+        self.assertIn("R.drawable.mascot_happy", s)
         self.assertIn("Cześć, jestem Piggo!", s)
 
     def test_ikona_adaptacyjna_bez_odwolan_do_brakujacych_zasobow(self):
@@ -177,7 +197,7 @@ class WygladITozsamoscTest(unittest.TestCase):
 
     def test_cel_oszczedzania_w_interfejsie(self):
         s = text("ui/Screens.kt")
-        for needle in ("GoalCard(state)", "Na co oszczędzasz?", "Ile to kosztuje (zł)", "Ta strategia wystarcza na Twój cel."):
+        for needle in ("GoalCard(state)", "Na co oszczędzasz?", "Ile to kosztuje (zł)", "Twój cel"):
             self.assertIn(needle, s)
         v = text("ui/MainViewModel.kt")
         self.assertIn("goalName: String, goalAmount: String", v)
@@ -191,7 +211,7 @@ class WprowadzenieIOpcjeTest(unittest.TestCase):
         # przycisk jest nieaktywny, dopóki wszystkie trzy pola nie są wypełnione
         self.assertIn("enabled = ready", s)
         self.assertIn('if (initial) ""', s)
-        for label in ("Kwota do ulokowania (zł)", "Na ile miesięcy odkładasz pieniądze", "Powiadom mnie, gdy da się zyskać więcej o (zł)"):
+        for label in ("Kwota do ulokowania (zł)", "Na ile miesięcy odkładasz pieniądze", "Powiadom mnie, gdy zyskam więcej o (zł)"):
             self.assertIn(label, s)
 
     def test_opcje_zawieraja_dane_i_podstawowe_ustawienia(self):

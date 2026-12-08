@@ -11,21 +11,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import pl.piggo.app.data.ThemeMode
 
-private val Green = Color(0xFF08875D)
+private val Green = Color(0xFF0F6B4F)
 private val LightScheme = lightColorScheme(
     primary = Green,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFD1F6E5),
-    onPrimaryContainer = Color(0xFF002114),
-    secondaryContainer = Color(0xFFFFE9A8),
+    primaryContainer = Color(0xFFDDF0E6),
+    onPrimaryContainer = Color(0xFF0B4F3A),
+    secondaryContainer = Color(0xFFFFF4D6),
     onSecondaryContainer = Color(0xFF3A2A00),
     tertiary = Color(0xFF8A5A00),
-    tertiaryContainer = Color(0xFFFFE9B0),
-    onTertiaryContainer = Color(0xFF2B1800),
-    background = Color(0xFFF4FBF7),
+    tertiaryContainer = Color(0xFFFAEDCD),
+    onTertiaryContainer = Color(0xFF6B4500),
+    background = Color(0xFFEEF7F2),
+    onBackground = Color(0xFF10261E),
     surface = Color(0xFFFFFFFF),
-    surfaceVariant = Color(0xFFE8F5EE),
-    onSurfaceVariant = Color(0xFF404943),
+    onSurface = Color(0xFF10261E),
+    surfaceVariant = Color(0xFFFFFFFF),
+    onSurfaceVariant = Color(0xFF5B6B63),
     error = Color(0xFFB3261E),
 )
 private val DarkScheme = darkColorScheme(
@@ -55,7 +57,7 @@ fun PiggoTheme(mode: ThemeMode = ThemeMode.SYSTEM, content: @Composable () -> Un
     }
     MaterialTheme(
         colorScheme = if (dark) DarkScheme else LightScheme,
-        shapes = Shapes(small = RoundedCornerShape(12.dp), medium = RoundedCornerShape(20.dp), large = RoundedCornerShape(28.dp)),
+        shapes = Shapes(small = RoundedCornerShape(14.dp), medium = RoundedCornerShape(24.dp), large = RoundedCornerShape(32.dp)),
         content = content,
     )
 }

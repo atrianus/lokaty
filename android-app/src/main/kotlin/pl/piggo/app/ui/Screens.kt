@@ -39,6 +39,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedTextField
@@ -139,22 +141,27 @@ fun MainScreen(vm: MainViewModel = viewModel()) {
     // Dopóki nie wczytano danych, nie wiadomo, czy jest wybrana strategia: pokazujemy chwilowy ekran ładowania zamiast przeskoku.
     if (tabChoice < 0 && state.snapshot == null) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Image(painterResource(R.drawable.ic_mascot), contentDescription = null, modifier = Modifier.size(96.dp))
+            Image(painterResource(R.drawable.mascot_happy), contentDescription = null, modifier = Modifier.size(120.dp))
         }
         return
     }
+    val navColors = NavigationBarItemDefaults.colors(
+        selectedIconColor = MaterialTheme.colorScheme.primary, selectedTextColor = MaterialTheme.colorScheme.primary,
+        indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
+    )
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
             NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-                NavigationBarItem(selected = tab == TAB_PANEL, onClick = { go(TAB_PANEL) }, label = { Text("Strategia") },
+                NavigationBarItem(selected = tab == TAB_PANEL, onClick = { go(TAB_PANEL) }, label = { Text("Strategia") }, colors = navColors,
                     icon = { Icon(painterResource(R.drawable.ic_tab_panel), contentDescription = null) })
-                NavigationBarItem(selected = tab == TAB_PROPOSALS, onClick = { go(TAB_PROPOSALS) }, label = { Text("Propozycje") },
+                NavigationBarItem(selected = tab == TAB_PROPOSALS, onClick = { go(TAB_PROPOSALS) }, label = { Text("Propozycje") }, colors = navColors,
                     icon = { Icon(painterResource(R.drawable.ic_tab_strategies), contentDescription = null) })
-                NavigationBarItem(selected = tab == TAB_OFFERS, onClick = { go(TAB_OFFERS) }, label = { Text("Oferty") },
+                NavigationBarItem(selected = tab == TAB_OFFERS, onClick = { go(TAB_OFFERS) }, label = { Text("Oferty") }, colors = navColors,
                     icon = { Icon(painterResource(R.drawable.ic_tab_offers), contentDescription = null) })
-                NavigationBarItem(selected = tab == TAB_PLAN, onClick = { go(TAB_PLAN) }, label = { Text("Plan") },
+                NavigationBarItem(selected = tab == TAB_PLAN, onClick = { go(TAB_PLAN) }, label = { Text("Mój plan") }, colors = navColors,
                     icon = { Icon(painterResource(R.drawable.ic_tab_settings), contentDescription = null) })
-                NavigationBarItem(selected = tab == TAB_OPTIONS, onClick = { go(TAB_OPTIONS) }, label = { Text("Opcje") },
+                NavigationBarItem(selected = tab == TAB_OPTIONS, onClick = { go(TAB_OPTIONS) }, label = { Text("Opcje") }, colors = navColors,
                     icon = { Icon(painterResource(R.drawable.ic_tab_options), contentDescription = null) })
             }
         },
@@ -198,14 +205,13 @@ private fun StrategiesTab(state: UiState, names: Names, vm: MainViewModel, onCho
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Image(painterResource(R.drawable.ic_mascot), contentDescription = null, modifier = Modifier.size(52.dp))
-                Column {
-                    Text("Piggo", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-                    Text("Niech Twoje pieniądze pracują", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+            Column {
+                Text("Piggo", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text(goalTitle(state), style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+                Text("Niech Twoje pieniądze pracują", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
+        item { Mascot(state) }
         item { GoalCard(state) }
         if (state.source == SnapshotSource.SAMPLE) {
             item { InfoCard("Dane przykładowe: banki i oferty są wymyślone. Prawdziwe oferty pojawią się po uruchomieniu publikacji ofert.", warning = true) }
@@ -264,7 +270,7 @@ private fun StrategiesTab(state: UiState, names: Names, vm: MainViewModel, onCho
     }
 }
 
-/** Cel oszczędzania: pasek postępu liczony z kwoty i najlepszej strategii. Bez celu nic nie pokazuje. */
+/** Cel oszczędzania: kremowa karta z kwotą celu i paskiem postępu liczonym z najlepszej strategii. Bez celu nic nie pokazuje. */
 @Composable
 private fun GoalCard(state: UiState) {
     val goal = runCatching { BigDecimal(state.settings.goalAmount) }.getOrDefault(BigDecimal.ZERO)
@@ -274,19 +280,19 @@ private fun GoalCard(state: UiState) {
     val shown = best ?: capital
     val progress = shown.divide(goal, 4, java.math.RoundingMode.DOWN).toFloat().coerceIn(0f, 1f)
     val percent = shown.multiply(BigDecimal(100)).divide(goal, 0, java.math.RoundingMode.DOWN).toInt()
-    val name = state.settings.goalName.ifBlank { "Mój cel" }
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer, contentColor = MaterialTheme.colorScheme.onSecondaryContainer)) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Cel: $name", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("Twój cel", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.tertiary)
+            Text(money(goal), style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
             LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().height(12.dp), color = MaterialTheme.colorScheme.primary, trackColor = MaterialTheme.colorScheme.surface)
             Text(
                 if (best == null) "Masz ${money(capital)} z ${money(goal)} ($percent% celu)."
-                else "Po ${state.settings.horizonMonths} mies. z najlepszą strategią będziesz mieć ${money(best)}, czyli $percent% celu (${money(goal)}).",
+                else "Po ${state.settings.horizonMonths} mies. najlepsza strategia da ${money(best)}. To $percent% celu.",
                 style = MaterialTheme.typography.bodyMedium,
             )
-            if (best != null) {
+            if (best != null && best < goal) {
                 Text(
-                    if (best >= goal) "Ta strategia wystarcza na Twój cel." else "Brakuje jeszcze ${money(goal.subtract(best))}. Pomoże większa kwota albo dłuższy czas lokowania (zakładka Mój plan).",
+                    "Brakuje jeszcze ${money(goal.subtract(best))}. Pomoże większa kwota albo dłuższy czas lokowania (zakładka Mój plan).",
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
@@ -340,7 +346,7 @@ private fun StrategyCard(s: Strategy, state: UiState, names: Names, vm: MainView
                 Text("Wartość na końcu", Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 ConfidenceChip(s.confidence)
             }
-            Text(money(s.finalValue), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+            Text(money(s.finalValue), style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
             val lockedPart = s.lockedLegs.size
             Text(
                 "Zysk netto ${signedMoney(s.finalValue - (s.lockedLegs.firstOrNull()?.amount ?: capital))} · ${lockedPart + s.legs.size} " +
@@ -480,32 +486,18 @@ private fun PlanFields(state: UiState, initial: Boolean, buttonText: String, onS
     val decimal = KeyboardOptions(keyboardType = KeyboardType.Decimal)
     val ready = capital.isNotBlank() && months.isNotBlank() && threshold.isNotBlank()
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        OutlinedTextField(
-            capital, { capital = it }, label = { Text("Kwota do ulokowania (zł)") }, singleLine = true, keyboardOptions = decimal,
-            supportingText = { Text("Ile pieniędzy chcesz ulokować na lokatach. Od tej kwoty liczymy zysk.") },
-            modifier = Modifier.fillMaxWidth(),
+        FormField("Kwota do ulokowania (zł)", capital, { capital = it }, "Pieniądze, które chcesz ulokować na lokatach. Od tej kwoty liczymy zysk.", decimal)
+        FormField(
+            "Na ile miesięcy odkładasz pieniądze", months, { months = it }, "Po ilu miesiącach chcesz znów mieć je do dyspozycji. Dłuższe strategie pokażemy osobno.",
+            KeyboardOptions(keyboardType = KeyboardType.Number),
         )
-        OutlinedTextField(
-            months, { months = it }, label = { Text("Na ile miesięcy odkładasz pieniądze") }, singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            supportingText = { Text("Po ilu miesiącach chcesz znów mieć te pieniądze do dyspozycji. Strategie, które kończą się później, pokażemy osobno.") },
-            modifier = Modifier.fillMaxWidth(),
+        FormField(
+            "Powiadom mnie, gdy zyskam więcej o (zł)", threshold, { threshold = it },
+            "Aplikacja sprawdza oferty codziennie i wyśle powiadomienie, gdy znajdzie strategię lepszą o co najmniej tyle. Mniejsze różnice zobaczysz w aplikacji.", decimal,
         )
-        OutlinedTextField(
-            threshold, { threshold = it }, label = { Text("Powiadom mnie, gdy da się zyskać więcej o (zł)") }, singleLine = true, keyboardOptions = decimal,
-            supportingText = { Text("Aplikacja codziennie sprawdza oferty. Gdy znajdzie strategię lepszą od Twojej o co najmniej tyle złotych, wyśle powiadomienie. Mniejsze różnice zobaczysz w aplikacji, ale bez powiadomienia.") },
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Text("Cel oszczędzania (opcjonalnie)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-        OutlinedTextField(
-            goalName, { goalName = it.take(60) }, label = { Text("Na co oszczędzasz?") }, singleLine = true,
-            supportingText = { Text("Np. wakacje, laptop, kaucja za mieszkanie.") }, modifier = Modifier.fillMaxWidth(),
-        )
-        OutlinedTextField(
-            goalAmount, { goalAmount = it }, label = { Text("Ile to kosztuje (zł)") }, singleLine = true, keyboardOptions = decimal,
-            supportingText = { Text("Pokażemy pasek postępu: ile z celu da się uzbierać z najlepszą strategią. Zostaw puste, jeśli nie masz celu.") },
-            modifier = Modifier.fillMaxWidth(),
-        )
+        Text("Cel oszczędzania (opcjonalnie)", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        FormField("Na co oszczędzasz?", goalName, { goalName = it.take(60) }, "Np. wakacje, laptop, kaucja za mieszkanie.")
+        FormField("Ile to kosztuje (zł)", goalAmount, { goalAmount = it }, "Pokażemy pasek postępu. Zostaw puste, jeśli nie masz celu.", decimal)
         state.settingsError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
         Button(onClick = { onSubmit(capital, threshold, months, goalName, goalAmount) }, enabled = ready, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text(buttonText) }
     }
@@ -517,7 +509,7 @@ private fun OnboardingScreen(state: UiState, onDone: (String, String, String, St
         item { Spacer(Modifier.height(24.dp)) }
         item {
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                Image(painterResource(R.drawable.ic_mascot), contentDescription = null, modifier = Modifier.size(120.dp))
+                Image(painterResource(R.drawable.mascot_happy), contentDescription = null, modifier = Modifier.size(150.dp))
             }
         }
         item { Text("Cześć, jestem Piggo!", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold) }
@@ -615,6 +607,7 @@ private fun OptionsTab(state: UiState, vm: MainViewModel) {
                 OutlinedTextField(
                     thr, { thr = it }, label = { Text("Powiadom, gdy da się zyskać więcej o (zł)") }, singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp), colors = piggoFieldColors(),
                     supportingText = { Text("Różnice mniejsze niż ta kwota zobaczysz w aplikacji, ale bez powiadomienia.") },
                 )
                 Button(
@@ -626,7 +619,7 @@ private fun OptionsTab(state: UiState, vm: MainViewModel) {
                     "Oszczędza transfer danych w sieci komórkowej. Dotyczy sprawdzania w tle.",
                     prefs.wifiOnly, vm::setWifiOnly,
                 )
-                OutlinedButton(
+                FilledTonalButton(
                     onClick = {
                         val needsAsk = Build.VERSION.SDK_INT >= 33 &&
                             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED

@@ -60,14 +60,13 @@ internal fun StrategyPanelTab(state: UiState, names: Names, vm: MainViewModel, o
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Image(painterResource(R.drawable.ic_mascot), contentDescription = null, modifier = Modifier.size(52.dp))
-                Column {
-                    Text("Moja strategia", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-                    Text("Co robić krok po kroku", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+            Column {
+                Text("Piggo", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                Text("Moja strategia", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+                Text("Co robić krok po kroku", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
+        item { Mascot(state) }
         if (decision == null) {
             item {
                 InfoCard("Nie masz jeszcze wybranej strategii. Wybierz ją w zakładce Propozycje, a tutaj pojawi się plan z instrukcją zakładania lokat.")
@@ -130,7 +129,7 @@ private fun PanelSummary(plan: List<PlanLeg>, final: BigDecimal, state: UiState,
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("Wartość na końcu", style = MaterialTheme.typography.labelLarge)
-            Text(money(final), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+            Text(money(final), style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold)
             Text("Zysk netto ${signedMoney(profit)} z ${money(plan.first().amount)} (po 19% podatku, który potrąca bank)", style = MaterialTheme.typography.bodyMedium)
             Text("${date(start)} → ${date(end)} · ${plan.size} ${if (plan.size == 1) "lokata" else "lokaty"}", style = MaterialTheme.typography.bodyMedium)
             LinearProgressIndicator(

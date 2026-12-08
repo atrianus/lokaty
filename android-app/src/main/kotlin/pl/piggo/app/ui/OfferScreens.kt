@@ -21,6 +21,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
@@ -107,18 +108,24 @@ internal fun OffersTab(state: UiState, names: Names, onOpen: (String) -> Unit) {
                 colors = CardDefaults.cardColors(containerColor = scheme.surfaceVariant),
             ) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Row {
-                        Text(names.bank(o.id), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                        Text(percent(o.offer.rateAnnual), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = scheme.primary)
+                    Row(verticalAlignment = Alignment.Top) {
+                        Column(Modifier.weight(1f).padding(end = 10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(names.bank(o.id), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = scheme.onSurfaceVariant)
+                            Text(
+                                listOf(names.product(o.id), term(o.offer.termValue, o.offer.termUnit)).joinToString(" · "),
+                                style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+                            )
+                            Text("Kwota: ${amountText(o.offer)}", style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+                        }
+                        RateBadge(percent(o.offer.rateAnnual))
                     }
-                    Text(listOf(names.product(o.id), term(o.offer.termValue, o.offer.termUnit)).joinToString(" · "), style = MaterialTheme.typography.bodyMedium)
-                    Text("Kwota: ${amountText(o.offer)}", style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         if (isExcluded) Chip("wykluczona", scheme.errorContainer, scheme.onErrorContainer)
                         if (o.notes.any(::isEligibilityNote)) Chip("kwalifikowalność: sprawdź", scheme.tertiaryContainer, scheme.onTertiaryContainer)
                         o.labels.filter { it in setOf("new_customers_only", "new_funds_only", "account_required", "partial_data") }
-                            .forEach { Chip(labelText[it] ?: it, scheme.background, scheme.onSurfaceVariant) }
+                            .forEach { Chip(labelText[it] ?: it, scheme.background, scheme.primary) }
                     }
+                    Text("Zobacz warunki →", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = scheme.primary)
                 }
             }
         }
