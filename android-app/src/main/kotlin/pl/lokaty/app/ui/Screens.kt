@@ -67,11 +67,13 @@ import pl.lokaty.app.data.SnapshotSource
 import pl.lokaty.app.data.ThemeMode
 import pl.lokaty.engine.BreakOption
 import pl.lokaty.engine.Confidence
+import pl.lokaty.engine.Freshness
 import pl.lokaty.engine.LockedLeg
 import pl.lokaty.engine.OfferRef
 import pl.lokaty.engine.Snapshot
 import pl.lokaty.engine.Strategy
 import java.math.BigDecimal
+import java.time.LocalDate
 
 internal val labelText = mapOf(
     "new_customers_only" to "tylko nowi klienci",
@@ -312,6 +314,17 @@ private fun StrategyCard(s: Strategy, state: UiState, names: Names, vm: MainView
                 Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.tertiaryContainer, contentColor = MaterialTheme.colorScheme.onTertiaryContainer) {
                     Text(
                         "Kończy się później niż Twój czas lokowania o ${s.extraDays ?: "?"} dni; dodatkowy zysk względem najlepszej mieszczącej się w czasie: ${s.extraProfit?.let { signedMoney(it) } ?: "?"}.",
+                        Modifier.padding(10.dp), style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+            }
+            val stale = remember(state.snapshot, s.fingerprint) {
+                Freshness.staleOffers(state.snapshot?.offers ?: emptyList(), s.legs.map { it.offerId }, LocalDate.now())
+            }
+            if (stale.isNotEmpty()) {
+                Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.tertiaryContainer, contentColor = MaterialTheme.colorScheme.onTertiaryContainer) {
+                    Text(
+                        "Stawki nie były potwierdzane od ponad ${Freshness.STALE_DAYS} dni: ${stale.joinToString(", ") { names.bank(it.id) }}. Sprawdź je w banku przed założeniem lokaty.",
                         Modifier.padding(10.dp), style = MaterialTheme.typography.bodySmall,
                     )
                 }

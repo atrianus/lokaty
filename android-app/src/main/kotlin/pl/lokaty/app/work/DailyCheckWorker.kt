@@ -7,6 +7,7 @@ import pl.lokaty.app.data.AppPrefs
 import pl.lokaty.app.data.Repository
 import pl.lokaty.app.data.toSettings
 import pl.lokaty.app.ui.money
+import pl.lokaty.engine.Freshness
 
 /**
  * Codzienna kontrola w tle: najlepsza strategia z bieżących ofert (bez ofert wykluczonych ręcznie) kontra zatwierdzona decyzja.
@@ -27,11 +28,14 @@ class DailyCheckWorker(context: Context, params: WorkerParameters) : CoroutineWo
         val comparison = check.comparison
         val best = check.best
         if (check.notify && comparison != null && best != null) {
+            // Przed powiadomieniem: oferty, których stawki dawno nie potwierdzono, dostają prośbę o sprawdzenie w banku.
+            val stale = Freshness.staleOffers(snapshot.offers, best.legs.map { it.offerId }, java.time.LocalDate.now())
+            val staleNote = if (stale.isEmpty()) "" else " Stawki części ofert nie były potwierdzane od ponad ${Freshness.STALE_DAYS} dni, sprawdź je w banku."
             val posted = Notifier.post(
                 applicationContext,
                 "Jest lepsza strategia: ${money(comparison.difference)} więcej",
                 "Wartość na końcu: ${money(best.finalValue)} wobec ${money(java.math.BigDecimal(decision.finalValue))} w Twojej strategii. " +
-                    "Otwórz aplikację, żeby zobaczyć propozycję.",
+                    "Otwórz aplikację, żeby zobaczyć propozycję.$staleNote",
             )
             // Zapamiętujemy tylko wysłane powiadomienie: bez zgody systemowej spróbujemy ponownie następnego dnia.
             if (posted) {

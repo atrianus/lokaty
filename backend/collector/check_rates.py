@@ -77,6 +77,28 @@ def run(backend=BACKEND, state_dir=None):
     return results
 
 
+def confirm_fresh(backend, results, now):
+    """Potwierdzone stawki (ok) w ofertach zweryfikowanych: odświeża last_verified_at, ale tylko gdy strona źródłowa
+    została pobrana w TYM przebiegu (state/last_run.json). Zwraca identyfikatory odświeżonych ofert.
+    Dowód jest słaby (liczba jest na stronie), dlatego nie zmienia żadnej innej danej oferty."""
+    try:
+        fresh = set(json.loads((backend / "collector" / "state" / "last_run.json").read_text(encoding="utf-8"))["fresh"])
+    except (OSError, ValueError, KeyError):
+        return []
+    sources = json.loads((backend / "collector" / "sources.json").read_text(encoding="utf-8"))["sources"]
+    by_url = {s["url"]: s["id"] for s in sources}
+    ok = {oid for oid, ver, st, _ in results if st == "ok" and ver == "verified"}
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    done = []
+    for p in sorted((backend / "offers").glob("*.json")):
+        o = json.loads(p.read_text(encoding="utf-8"))
+        if o["offer_id"] in ok and by_url.get(o.get("source_url")) in fresh and o.get("last_verified_at") != stamp:
+            o["last_verified_at"] = stamp
+            p.write_text(json.dumps(o, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            done.append(o["offer_id"])
+    return done
+
+
 def report(results):
     order = {"missing": 0, "no_page": 1, "skipped": 2, "ok": 3}
     lines = ["# Kontrola stawek ofert", ""]
@@ -87,6 +109,8 @@ def report(results):
 
 def main():
     res = run()
+    from datetime import datetime, timezone
+    confirm_fresh(BACKEND, res, datetime.now(timezone.utc))
     text = report(res)
     (HERE / "rates-report.md").write_text(text, encoding="utf-8")
     print(text)

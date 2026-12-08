@@ -97,6 +97,12 @@ class WprowadzenieIOpcjeTest(unittest.TestCase):
                        "ThemeMode.DARK", "Eksportuj dane do pliku", "Usuń wszystkie moje dane", "Pokaż wprowadzenie jeszcze raz", "Wersja aplikacji"):
             self.assertIn(needle, s)
 
+    def test_ostrzezenie_o_nieswiezych_stawkach_w_aplikacji_i_powiadomieniu(self):
+        self.assertIn("Freshness.staleOffers(", text("ui/Screens.kt"))
+        w = text("work/DailyCheckWorker.kt")
+        self.assertIn("Freshness.staleOffers(", w)
+        self.assertIn("$staleNote", w)
+
     def test_wylaczone_powiadomienia_zatrzymuja_zadanie_w_tle(self):
         self.assertIn("notificationsEnabled) return Result.success()", text("work/DailyCheckWorker.kt"))
 
