@@ -155,3 +155,14 @@ Codzienny wykrywacz (`backend/collector/detect_changes.py`) liczy kolejne dni z 
 - `check_rates.confirm_fresh`: gdy stawka oferty jest na świeżo pobranej stronie banku, odświeża `last_verified_at` (słaby dowód, więc nic poza datą). Oferty bez wpisu w `sources.json` (np. Credit Agricole) starzeją się i trafiają do Issue po 7 dniach: trzeba je potwierdzić ręcznie.
 - Silnik: `Freshness` (próg 7 dni, wspólny z raportem; test pilnuje zgodności). Aplikacja: żółte ostrzeżenie na karcie strategii i zdanie w powiadomieniu, gdy oferta z planu jest nieświeża.
 - Nie zrobiono (świadomie): pobieranie stron banków z telefonu przed powiadomieniem (kruche, obciąża banki i telefon); zamiast tego ostrzeżenie o wieku danych.
+
+## 8h. Zabezpieczenia B, C, D, F (6.12.2026)
+- B: wykrywanie przebudowy strony (alert od razu, utrzymywany 3 dni). C: propozycja nowego adresu w Issue o adresach (nic nie podmienia się samo). D: weryfikacja krzyżowa napisana, ale wyłączona do czasu sprawdzenia warunków serwisów wtórnych (decyzja właściciela: `enabled` w `cross_sources.json`). F: `weekly-report.yml`, Issue „Lokaty: raport tygodniowy”, alarm przy braku przebiegu codziennej kontroli.
+- Dodane źródła do kontroli: Millennium (lokaty), Santander Consumer (internet, oddział), PKO lokata mobilna. Credit Agricole i Pekao (strona banku) nadal bez bezpośredniej kontroli.
+- Sprawdzenie Erste i BNP (6.12): stawki w ofertach zgodne ze stronami. Erste ma nową lokatę „dla Ciebie na powitanie” 6% (2% + 4% za 30 płatności w 3 mies., Konto Erste Platinum, tylko nowi klienci premium, do 15.12.2026): NIE dodano (stawka warunkowa, jak Velolokata dla aktywnych). BNP: „Konto Lokacyjne” 3,60% do 100 tys. zł do 29.01.2027 to konto, nie lokata (nie dodano); „Lokata na Nowe Środki” do 3% (stawka „do”) pominięta.
+
+## 8i. Wersja 0.5.0 „Piggo” (6.12.2026)
+- Decyzje właściciela: nazwa Piggo (wcześniej roboczo Lokatka), ikona i maskotka: moneta-świnka (wariant 4 z dziesięciu propozycji), styl świeży i kolorowy, motywacja: cel oszczędzania + maskotka.
+- Do zrobienia przed publikacją: sprawdzić dostępność nazwy w Google Play i znaki towarowe (UPRP/EUIPO); ikona 512×512 i grafika funkcji do sklepu (źródło: wektor `ic_mascot.xml` / `ic_launcher_foreground.xml`); ekran powitalny systemu na Androidzie 12+ używa ikony automatycznie.
+- Cel oszczędzania: `SettingsEntity.goalName/goalAmount` (Room v4, migracja 3→4), eksport w wersji 3. Pasek postępu liczy wartość końcową najlepszej strategii względem kwoty celu (bez dodatkowych założeń o przyszłych wpłatach).
+- Pakiet i klasy nadal nazywają się `pl.lokaty.app` (nazwa techniczna; zmiana nazwy pakietu po publikacji nie jest możliwa, więc zdecyduj przed pierwszą publikacją w Google Play).

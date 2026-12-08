@@ -48,6 +48,22 @@ def _norm(url):
     return (u.netloc.lower().removeprefix("www."), u.path.rstrip("/").lower())
 
 
+def structure_change(old, new):
+    """Czy strona wygląda na przebudowaną (a nie tylko zmienioną stawką)? Zwraca ("structure", opis) albo None.
+    Sygnały: rozmiar tekstu poza zakresem 0,5–2× poprzedniego, ponad połowa mniej znaków %, zniknięcie słowa „lokat”."""
+    if not old or len(old) < 200:
+        return None
+    lo, ln = len(old), len(new)
+    if ln < 0.5 * lo or ln > 2 * lo:
+        return "structure", f"rozmiar tekstu strony zmienił się z {lo} na {ln} znaków (przebudowa strony?)"
+    po, pn = old.count("%"), new.count("%")
+    if po >= 3 and pn < 0.5 * po:
+        return "structure", f"liczba oprocentowań na stronie spadła z {po} do {pn}"
+    if "lokat" in old.lower() and "lokat" not in new.lower():
+        return "structure", "ze strony zniknęło słowo „lokat” (inna podstrona lub przebudowa)"
+    return None
+
+
 def diagnose(source, error=None, text=None):
     """Czy adres strony przestał umożliwiać pobranie oferty? Zwraca (rodzaj, opis) albo None.
     Rodzaje: gone (404/410), moved (przekierowanie na inną ścieżkę), no_rates (brak znaku %), other (inne błędy)."""
@@ -78,7 +94,9 @@ def check_ex(source, state_dir, fetcher=fetch):
         text = html_to_text(fetcher(source["url"]))
     except Exception as e:  # jedna strona nie może zatrzymać reszty
         return "error", f"{type(e).__name__}: {e}", diagnose(source, error=e)
-    problem = diagnose(source, text=text)
+    path = state_dir / f"{source['id']}.txt"
+    old = path.read_text(encoding="utf-8") if path.exists() else None
+    problem = diagnose(source, text=text) or structure_change(old, text)
     st, d = _compare(source, state_dir, text)
     return st, d, problem
 
@@ -104,7 +122,8 @@ def run(sources, state_dir, fetcher=fetch):
 
 
 # ile kolejnych dni z problemem, zanim zgłosimy właścicielowi (pojedyncza awaria strony to nie zmiana adresu)
-THRESHOLD = {"gone": 2, "moved": 2, "no_rates": 2, "other": 3}
+THRESHOLD = {"gone": 2, "moved": 2, "no_rates": 2, "other": 3, "structure": 1}
+STRUCTURE_TTL = 3  # alert o przebudowie trzymamy tyle dni, mimo że porównanie z „wczoraj” już jest czyste
 
 
 def update_health(results, health_path, today):
@@ -119,9 +138,15 @@ def update_health(results, health_path, today):
         if r.get("problem"):
             kind, msg = r["problem"]
             h = {"fails": h.get("fails", 0) + 1, "since": h.get("since", today), "kind": kind, "detail": msg}
+            if kind == "structure":
+                h["ttl"] = STRUCTURE_TTL
             if h["fails"] >= THRESHOLD[kind]:
                 alerts.append({"id": r["id"], "bank_id": r["bank_id"], "url": r["url"], **h})
             health[r["id"]] = h
+        elif h.get("kind") == "structure" and h.get("ttl", 0) > 0:
+            h["ttl"] -= 1
+            health[r["id"]] = h
+            alerts.append({"id": r["id"], "bank_id": r["bank_id"], "url": r["url"], **h})
         else:
             health.pop(r["id"], None)
     ids = {r["id"] for r in results}
@@ -156,7 +181,23 @@ def main():
     results = run(sources, HERE / "state")
     (HERE / "report.md").write_text(report(results), encoding="utf-8")
     alerts = update_health(results, HERE / "state" / "source_health.json", datetime.now(timezone.utc).strftime("%Y-%m-%d"))
-    (HERE / "alerts.md").write_text(alerts_markdown(alerts), encoding="utf-8")
+    extra = ""
+    if alerts:
+        try:  # szukanie nowego adresu nigdy nie psuje przebiegu
+            import find_address
+            offers = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((HERE.parent / "offers").glob("*.json"))]
+            proposals = {}
+            for a in alerts:
+                mine = [o for o in offers if o["bank_id"] == a["bank_id"]]
+                moved = re.search(r"przekierowuje na (\S+)", a["detail"])
+                p = find_address.propose(a, mine, fetch, moved.group(1) if moved else None)
+                if p:
+                    p["known"] = len(mine)
+                proposals[a["id"]] = p
+            extra = find_address.proposals_markdown(alerts, proposals)
+        except Exception as e:
+            extra = f"\n(Szukanie nowego adresu nie powiodło się: {type(e).__name__}: {e})\n"
+    (HERE / "alerts.md").write_text(alerts_markdown(alerts) + extra if alerts else "", encoding="utf-8")
     # strony pobrane poprawnie w TYM przebiegu (synchronizacja ofert używa tylko takich)
     (HERE / "state" / "last_run.json").write_text(json.dumps({
         "run_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

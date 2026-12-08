@@ -18,7 +18,7 @@ data class UserData(
 object Backup {
     const val FORMAT = "lokaty-backup"
     /** Wersja 2 dodaje wykluczone oferty i odcisk powiadomionej strategii; wersja 1 nadal się importuje. */
-    const val VERSION = 2
+    const val VERSION = 3
 
     fun export(d: UserData): String {
         val o = JSONObject()
@@ -28,6 +28,7 @@ object Backup {
             put("thresholdPln", d.settings.thresholdPln); put("capital", d.settings.capital)
             put("horizonMonths", d.settings.horizonMonths); put("maxLegs", d.settings.maxLegs)
             put("maxShown", d.settings.maxShown); put("maxGapDays", d.settings.maxGapDays)
+            put("goalName", d.settings.goalName); put("goalAmount", d.settings.goalAmount)
         })
         d.decision?.let {
             o.put("decision", JSONObject().apply {
@@ -59,7 +60,7 @@ object Backup {
     /** Zwraca dane albo rzuca IllegalArgumentException z opisem po polsku. Nic nie zapisuje. */
     fun parse(text: String): UserData {
         val o = try { JSONObject(text) } catch (e: Exception) { throw IllegalArgumentException("To nie jest poprawny plik JSON.") }
-        if (o.optString("format") != FORMAT) throw IllegalArgumentException("To nie jest plik eksportu aplikacji Lokaty.")
+        if (o.optString("format") != FORMAT) throw IllegalArgumentException("To nie jest plik eksportu aplikacji Piggo.")
         if (o.optInt("version", -1) !in 1..VERSION) throw IllegalArgumentException("Nieobsługiwana wersja pliku eksportu.")
         try {
             val s = o.getJSONObject("settings")
@@ -69,8 +70,10 @@ object Backup {
                 maxLegs = s.getInt("maxLegs").also { require(it in 1..5) },
                 maxShown = s.getInt("maxShown").also { require(it in 1..20) },
                 maxGapDays = s.getInt("maxGapDays").also { require(it in 0..60) },
+                goalName = s.optString("goalName", "").take(60),
+                goalAmount = if (s.has("goalAmount")) dec(s.getString("goalAmount")) else "0.00",
             )
-            require(BigDecimal(settings.capital).signum() > 0 && BigDecimal(settings.thresholdPln).signum() >= 0)
+            require(BigDecimal(settings.capital).signum() > 0 && BigDecimal(settings.thresholdPln).signum() >= 0 && BigDecimal(settings.goalAmount).signum() >= 0)
             val decision = o.optJSONObject("decision")?.let {
                 DecisionEntity(
                     fingerprint = it.getString("fingerprint"), description = it.getString("description"),
