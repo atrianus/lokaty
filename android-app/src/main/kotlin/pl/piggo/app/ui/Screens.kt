@@ -121,18 +121,25 @@ internal const val TAB_OFFERS = 2
 internal const val TAB_PLAN = 3
 internal const val TAB_OPTIONS = 4
 
+
 @Composable
 fun MainScreen(vm: MainViewModel = viewModel()) {
     val state by vm.state.collectAsState()
+
     // -1: jeszcze nie wybrano. Ekran startowy to panel „Strategia”, gdy jest wybrana strategia, a inaczej propozycje.
     var tabChoice by remember { mutableIntStateOf(-1) }
     val tab = if (tabChoice >= 0) tabChoice else if (state.decision != null) TAB_PANEL else TAB_PROPOSALS
-    fun go(t: Int) { tabChoice = t; detailId = null }
+
+    // Najpierw deklarujemy stan szczegółów, a potem funkcję, która z niego korzysta.
     var detailId by remember { mutableStateOf<String?>(null) }
+    fun go(t: Int) { tabChoice = t; detailId = null }
+
     val names = remember(state.snapshot) { Names(state.snapshot) }
     val detail = detailId?.let { names.offer(it) }
+
     // Przycisk „wstecz” zamyka ekran szczegółów zamiast wychodzić z aplikacji.
     BackHandler(enabled = detail != null) { detailId = null }
+
     // Pierwsze uruchomienie: najpierw wprowadzenie i dane planu, dopiero potem aplikacja (ekran startowy: Strategie).
     if (!state.prefs.onboarded) {
         OnboardingScreen(state, vm::completeOnboarding)
