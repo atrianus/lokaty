@@ -1,4 +1,4 @@
-package pl.lokaty.app.data
+package pl.piggo.app.data
 
 import android.content.Context
 import pl.lokaty.engine.Advisor
@@ -10,6 +10,7 @@ import pl.lokaty.engine.Limits
 import pl.lokaty.engine.LockedLeg
 import pl.lokaty.engine.Optimizer
 import pl.lokaty.engine.OptimizerResult
+import pl.lokaty.engine.PlanLifecycle
 import pl.lokaty.engine.RejectedStrategy
 import pl.lokaty.engine.SavedDecision
 import pl.lokaty.engine.Snapshot
@@ -45,6 +46,32 @@ class Repository(private val context: Context) {
     suspend fun saveSettings(s: SettingsEntity) = dao.saveSettings(s)
     suspend fun decision(): DecisionEntity? = dao.decision()
     suspend fun saveDecision(d: DecisionEntity) = dao.saveDecision(d)
+    suspend fun history(): List<HistoryEntity> = dao.history()
+
+    /** Przenosi strategię do historii (z wypłatą ostatniej zawartej lokaty, jeśli jest zapisana). Decyzji nie kasuje. */
+    suspend fun archiveDecision(d: DecisionEntity, status: String, today: LocalDate) {
+        val plan = PlanJson.decode(d.planJson)
+        val locked = dao.lockedLegs()
+        val actual = plan.lastOrNull()?.let { last -> locked.firstOrNull { lockKey(it.offerId, it.start) == last.key }?.payout }
+        val end = PlanLifecycle.end(plan.map { it.availableDate }, LocalDate.parse(d.horizonEnd))
+        dao.addHistory(
+            HistoryEntity(
+                status = status, archivedAt = today.toString(), capital = d.capital, start = plan.minOfOrNull { it.start }?.toString() ?: d.start,
+                end = end.toString(), plannedValue = d.finalValue, actualValue = actual, description = d.description, planJson = d.planJson,
+            ),
+        )
+    }
+
+    /** Strategia, która skończyła się ponad 30 dni temu, trafia do historii. Zwraca true, jeśli coś przeniesiono. */
+    suspend fun archiveIfExpired(today: LocalDate): Boolean {
+        val d = dao.decision() ?: return false
+        val plan = PlanJson.decode(d.planJson)
+        val end = PlanLifecycle.end(plan.map { it.availableDate }, LocalDate.parse(d.horizonEnd))
+        if (!PlanLifecycle.shouldArchive(end, today)) return false
+        archiveDecision(d, "Zakończona", today)
+        dao.clearDecision()
+        return true
+    }
     suspend fun rejected(): List<RejectedEntity> = dao.rejected()
     suspend fun reject(r: RejectedEntity) = dao.reject(r)
     suspend fun lockedLegs(): List<LockedEntity> = dao.lockedLegs()
@@ -64,12 +91,12 @@ class Repository(private val context: Context) {
     /** Usuwa wszystko, co użytkownik wprowadził (ustawienia wracają do domyślnych). */
     suspend fun deleteAllUserData() = database.replaceAll(SettingsEntity(), null, emptyList(), emptyList(), emptyList())
 
-    suspend fun exportJson(): String = Backup.export(UserData(settings(), decision(), lockedLegs(), rejected(), dao.excluded()))
+    suspend fun exportJson(): String = Backup.export(UserData(settings(), decision(), lockedLegs(), rejected(), dao.excluded(), dao.history()))
 
     /** Import zastępuje wszystkie dane użytkownika. Rzuca IllegalArgumentException (bez zmian w bazie), gdy plik jest niepoprawny. */
     suspend fun importJson(text: String) {
         val d = Backup.parse(text)
-        database.replaceAll(d.settings, d.decision, d.locked, d.rejected, d.excluded)
+        database.replaceAll(d.settings, d.decision, d.locked, d.rejected, d.excluded, d.history)
     }
 
     /** Migawka z pamięci podręcznej lub przykładowa (bez sieci, szybko). */

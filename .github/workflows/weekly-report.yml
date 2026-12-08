@@ -1,0 +1,36 @@
+name: Raport tygodniowy
+
+# Osobny od codziennej kontroli, żeby zauważyć jej awarię (np. wygasły klucz, wyłączony harmonogram).
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Zbuduj raport
+        run: cd backend/collector && python weekly_report.py
+
+      - name: Zapisz raport w jednym otwartym Issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Lokaty: raport tygodniowy"
+          n=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ -n "$n" ]; then
+            gh issue edit "$n" --body-file backend/collector/weekly-report.md
+          else
+            gh issue create --title "$title" --body-file backend/collector/weekly-report.md
+          fi

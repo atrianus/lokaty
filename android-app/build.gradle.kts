@@ -6,15 +6,35 @@ plugins {
 }
 
 android {
-    namespace = "pl.lokaty.app"
+    namespace = "pl.piggo.app"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "pl.lokaty.app"
+        applicationId = "pl.piggo.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "0.4.0"
+        versionCode = 5
+        versionName = "0.5.0"
+    }
+
+    // Podpisywanie wersji do testów i publikacji stałym kluczem (dane z sekretów GitHuba, nigdy z repozytorium).
+    signingConfigs {
+        create("release") {
+            val keystore = System.getenv("PIGGO_KEYSTORE_FILE")
+            if (keystore != null) {
+                storeFile = file(keystore)
+                storePassword = System.getenv("PIGGO_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("PIGGO_KEY_ALIAS")
+                keyPassword = System.getenv("PIGGO_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            if (System.getenv("PIGGO_KEYSTORE_FILE") != null) signingConfig = signingConfigs.getByName("release")
+        }
     }
 
     buildFeatures {

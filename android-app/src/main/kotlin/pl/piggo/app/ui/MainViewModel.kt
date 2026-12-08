@@ -1,4 +1,4 @@
-package pl.lokaty.app.ui
+package pl.piggo.app.ui
 
 import android.app.Application
 import android.net.Uri
@@ -12,18 +12,24 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import pl.lokaty.app.data.AppPrefs
-import pl.lokaty.app.data.DecisionEntity
-import pl.lokaty.app.data.LockedEntity
-import pl.lokaty.app.data.RejectedEntity
-import pl.lokaty.app.data.Repository
-import pl.lokaty.app.data.SettingsEntity
-import pl.lokaty.app.data.ThemeMode
-import pl.lokaty.app.data.UserPrefs
-import pl.lokaty.app.data.SnapshotSource
-import pl.lokaty.app.data.toSettings
-import pl.lokaty.app.work.DailyCheckScheduler
-import pl.lokaty.app.work.Notifier
+import pl.piggo.app.data.AppPrefs
+import pl.piggo.app.data.DecisionEntity
+import pl.piggo.app.data.HistoryEntity
+import pl.piggo.app.data.LockedEntity
+import pl.piggo.app.data.PlanJson
+import pl.piggo.app.data.PlanLeg
+import pl.piggo.app.data.lockKey
+import pl.piggo.app.data.planFrom
+import pl.lokaty.engine.PlanLifecycle
+import pl.piggo.app.data.RejectedEntity
+import pl.piggo.app.data.Repository
+import pl.piggo.app.data.SettingsEntity
+import pl.piggo.app.data.ThemeMode
+import pl.piggo.app.data.UserPrefs
+import pl.piggo.app.data.SnapshotSource
+import pl.piggo.app.data.toSettings
+import pl.piggo.app.work.DailyCheckScheduler
+import pl.piggo.app.work.Notifier
 import pl.lokaty.engine.BreakOption
 import pl.lokaty.engine.LockedLeg
 import pl.lokaty.engine.OptimizerResult
@@ -54,6 +60,11 @@ data class UiState(
     val notice: String? = null,
     /** Opcje samej aplikacji (wprowadzenie, powiadomienia, sieć, motyw). */
     val prefs: UserPrefs = UserPrefs(),
+    /** Lokaty wybranej strategii ze szczegółami (panel „Strategia”); puste, gdy brak strategii albo zapis z dawnej wersji. */
+    val plan: List<PlanLeg> = emptyList(),
+    /** Klucze (oferta|start) lokat już zaznaczonych jako zawarte. */
+    val lockedKeys: Set<String> = emptySet(),
+    val history: List<HistoryEntity> = emptyList(),
 )
 
 class MainViewModel(app: Application) : AndroidViewModel(app) {
@@ -90,8 +101,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             val snapshot = loaded.snapshot
             val rejected = repo.rejected()
             val excluded = repo.excludedIds()
-            val decision = repo.decision()
             val today = LocalDate.now()
+            // Strategia zakończona ponad 30 dni temu przechodzi do historii (panel zostaje czysty).
+            repo.archiveIfExpired(today)
+            val decision = repo.decision()
             val base = repo.base(settings, repo.lockedLegs(), today)
             val result = repo.plan(snapshot, settings, base, rejected, excluded)
             var advice: String? = null
@@ -112,6 +125,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 loading = false, settings = settingsEntity, snapshot = snapshot, source = loaded.source,
                 snapshotNote = loaded.note, result = result, decision = decision, locked = base.locked,
                 breakOptions = breaks, holdValue = hold, advice = advice, adviceIsBetter = better, excluded = excluded,
+                plan = decision?.let { PlanJson.decode(it.planJson) } ?: emptyList(),
+                lockedKeys = repo.lockedLegs().map { lockKey(it.offerId, it.start) }.toSet(),
+                history = repo.history(),
             )
         }
         // Informacje jednorazowe i błąd formularza przeżywają przeliczenie.
@@ -130,12 +146,23 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             horizonEnd = today.plusMonths(st.settings.horizonMonths.toLong()).toString(),
             lastNotifiedDifference = null,
             approvedAt = today.toString(),
+            planJson = PlanJson.encode(planFrom(s, st.snapshot)),
         )
+    }
+
+    /** Zapisuje nową decyzję; poprzednia, jeśli to inna strategia (inny łańcuch ofert), ląduje w historii jako zastąpiona. */
+    private suspend fun replaceDecision(s: Strategy) {
+        val old = repo.decision()
+        val new = decisionOf(s)
+        if (old != null && !PlanLifecycle.isSameChain(old.description, new.description)) {
+            repo.archiveDecision(old, "Zastąpiona", LocalDate.now())
+        }
+        repo.saveDecision(new)
     }
 
     fun approve(s: Strategy) {
         viewModelScope.launch {
-            repo.saveDecision(decisionOf(s))
+            replaceDecision(s)
             compute(fetch = false)
         }
     }
@@ -150,13 +177,30 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     payout = leg.result.payout.toPlainString(), availableDate = leg.result.availableDate.toString(),
                 ),
             )
-            repo.saveDecision(decisionOf(s))
+            replaceDecision(s)
             compute(fetch = false)
+        }
+    }
+
+    /** Panel „Strategia”: zaznacza kolejną lokatę planu jako zawartą (wynik z planu, tak jak przy pierwszej lokacie). */
+    fun lockPlanLeg(p: PlanLeg) {
+        viewModelScope.launch {
+            if (repo.lockedLegs().none { lockKey(it.offerId, it.start) == p.key }) {
+                repo.addLocked(
+                    LockedEntity(
+                        offerId = p.offerId, start = p.start.toString(), amount = p.amount.toPlainString(),
+                        payout = p.payout.toPlainString(), availableDate = p.availableDate.toString(),
+                    ),
+                )
+            }
+            compute(fetch = false)
+            _state.update { it.copy(notice = "Zapisano jako zawartą. Przypomnę Ci przed końcem tej lokaty.") }
         }
     }
 
     fun resetDecision() {
         viewModelScope.launch {
+            repo.decision()?.let { repo.archiveDecision(it, "Anulowana", LocalDate.now()) }
             repo.clearDecisionAndLocked()
             compute(fetch = false)
         }
@@ -192,7 +236,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Zapisuje plan (kwota, czas lokowania, próg powiadomienia). Zwraca true, gdy dane były poprawne. */
-    private suspend fun trySaveSettings(capital: String, threshold: String, horizonMonths: String): Boolean {
+    private suspend fun trySaveSettings(capital: String, threshold: String, horizonMonths: String, goalName: String, goalAmount: String): Boolean {
         val cap = capital.replace(',', '.').trim().toBigDecimalOrNull()
         val th = threshold.replace(',', '.').trim().toBigDecimalOrNull()
         val months = horizonMonths.trim().toIntOrNull()
@@ -200,28 +244,35 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             _state.update { it.copy(settingsError = "Kwota do ulokowania musi być większa od zera, minimalny zysk nie może być ujemny, a czas lokowania to 1–120 miesięcy.") }
             return false
         }
+        val goal = if (goalAmount.isBlank()) java.math.BigDecimal.ZERO else goalAmount.replace(',', '.').trim().toBigDecimalOrNull()
+        if (goal == null || goal.signum() < 0) {
+            _state.update { it.copy(settingsError = "Kwota celu musi być liczbą większą od zera albo pusta (bez celu).") }
+            return false
+        }
         repo.saveSettings(
             repo.settings().copy(
                 capital = cap.setScale(2, RoundingMode.HALF_UP).toPlainString(),
                 thresholdPln = th.setScale(2, RoundingMode.HALF_UP).toPlainString(),
                 horizonMonths = months,
+                goalName = if (goal.signum() == 0) "" else goalName.trim().take(60),
+                goalAmount = goal.setScale(2, RoundingMode.HALF_UP).toPlainString(),
             ),
         )
         return true
     }
 
-    fun saveSettings(capital: String, threshold: String, horizonMonths: String) {
+    fun saveSettings(capital: String, threshold: String, horizonMonths: String, goalName: String, goalAmount: String) {
         viewModelScope.launch {
-            if (!trySaveSettings(capital, threshold, horizonMonths)) return@launch
+            if (!trySaveSettings(capital, threshold, horizonMonths, goalName, goalAmount)) return@launch
             compute(fetch = false)
             _state.update { it.copy(notice = "Plan zapisany.") }
         }
     }
 
     /** Koniec wprowadzenia: zapisuje plan i dopiero wtedy pokazuje aplikację (ekran startowy to Strategie). */
-    fun completeOnboarding(capital: String, threshold: String, horizonMonths: String) {
+    fun completeOnboarding(capital: String, threshold: String, horizonMonths: String, goalName: String, goalAmount: String) {
         viewModelScope.launch {
-            if (!trySaveSettings(capital, threshold, horizonMonths)) return@launch
+            if (!trySaveSettings(capital, threshold, horizonMonths, goalName, goalAmount)) return@launch
             setPrefs(_state.value.prefs.copy(onboarded = true))
             compute(fetch = false)
         }
@@ -235,6 +286,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun setNotificationsEnabled(on: Boolean) = setPrefs(_state.value.prefs.copy(notificationsEnabled = on))
+
+    fun setMaturityReminders(on: Boolean) = setPrefs(_state.value.prefs.copy(maturityReminders = on))
+
+    fun setMaturityDaysBefore(days: Int) = setPrefs(_state.value.prefs.copy(maturityDaysBefore = days))
+
+    fun setMultiLegNotify(on: Boolean) = setPrefs(_state.value.prefs.copy(multiLegNotify = on))
 
     fun setWifiOnly(on: Boolean) {
         setPrefs(_state.value.prefs.copy(wifiOnly = on))

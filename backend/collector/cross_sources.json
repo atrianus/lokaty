@@ -1,0 +1,9 @@
+{
+  "enabled": false,
+  "note": "Niezależne źródła wtórne (serwisy porównawcze) do krzyżowej weryfikacji stawek. Wyłączone, dopóki właściciel nie sprawdzi warunków korzystania z tych serwisów (zob. README kolektora). Zmiana na true włącza tygodniowe porównanie.",
+  "sources": [
+    {"id": "erste-rankomat", "bank_id": "erste-bank-polska", "url": "https://rankomat.pl/finanse/banki/erste/lokaty-oszczednosciowe/"},
+    {"id": "credit-agricole-moneteo", "bank_id": "credit-agricole", "url": "https://moneteo.com/credit-agricole-lokaty"},
+    {"id": "pekao-analizy", "bank_id": "pekao", "url": "https://www.analizy.pl/lokaty-i-konta-oszczednosciowe/BPEK013_42/lokata-standardowa-oferta-detaliczna"}
+  ]
+}

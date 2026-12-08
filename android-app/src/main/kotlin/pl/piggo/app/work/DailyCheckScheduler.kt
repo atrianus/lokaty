@@ -1,4 +1,4 @@
-package pl.lokaty.app.work
+package pl.piggo.app.work
 
 import android.content.Context
 import androidx.work.Constraints

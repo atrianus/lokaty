@@ -1,4 +1,4 @@
-package pl.lokaty.app.data
+package pl.piggo.app.data
 
 import org.json.JSONArray
 import org.json.JSONObject
@@ -12,13 +12,14 @@ data class UserData(
     val locked: List<LockedEntity>,
     val rejected: List<RejectedEntity>,
     val excluded: List<ExcludedEntity> = emptyList(),
+    val history: List<HistoryEntity> = emptyList(),
 )
 
 /** Eksport i import danych użytkownika jako JSON. Import jest „wszystko albo nic”: najpierw pełna walidacja, potem zamiana całości. */
 object Backup {
     const val FORMAT = "lokaty-backup"
-    /** Wersja 2 dodaje wykluczone oferty i odcisk powiadomionej strategii; wersja 1 nadal się importuje. */
-    const val VERSION = 2
+    /** Wersja 2 dodaje wykluczone oferty i odcisk powiadomionej strategii, 4: szczegóły lokat strategii i historię; starsze wersje nadal się importują. */
+    const val VERSION = 4
 
     fun export(d: UserData): String {
         val o = JSONObject()
@@ -28,6 +29,7 @@ object Backup {
             put("thresholdPln", d.settings.thresholdPln); put("capital", d.settings.capital)
             put("horizonMonths", d.settings.horizonMonths); put("maxLegs", d.settings.maxLegs)
             put("maxShown", d.settings.maxShown); put("maxGapDays", d.settings.maxGapDays)
+            put("goalName", d.settings.goalName); put("goalAmount", d.settings.goalAmount)
         })
         d.decision?.let {
             o.put("decision", JSONObject().apply {
@@ -35,6 +37,7 @@ object Backup {
                 put("capital", it.capital); put("start", it.start); put("horizonEnd", it.horizonEnd)
                 put("lastNotifiedDifference", it.lastNotifiedDifference ?: JSONObject.NULL); put("approvedAt", it.approvedAt)
                 put("lastNotifiedFingerprint", it.lastNotifiedFingerprint ?: JSONObject.NULL)
+                put("planJson", it.planJson)
             })
         }
         o.put("locked", JSONArray().apply {
@@ -53,13 +56,24 @@ object Backup {
         o.put("excluded", JSONArray().apply {
             d.excluded.forEach { put(JSONObject().apply { put("offerId", it.offerId); put("excludedAt", it.excludedAt) }) }
         })
+        o.put("history", JSONArray().apply {
+            d.history.forEach {
+                put(
+                    JSONObject().apply {
+                        put("status", it.status); put("archivedAt", it.archivedAt); put("capital", it.capital)
+                        put("start", it.start); put("end", it.end); put("plannedValue", it.plannedValue)
+                        put("actualValue", it.actualValue ?: JSONObject.NULL); put("description", it.description); put("planJson", it.planJson)
+                    },
+                )
+            }
+        })
         return o.toString(2)
     }
 
     /** Zwraca dane albo rzuca IllegalArgumentException z opisem po polsku. Nic nie zapisuje. */
     fun parse(text: String): UserData {
         val o = try { JSONObject(text) } catch (e: Exception) { throw IllegalArgumentException("To nie jest poprawny plik JSON.") }
-        if (o.optString("format") != FORMAT) throw IllegalArgumentException("To nie jest plik eksportu aplikacji Lokaty.")
+        if (o.optString("format") != FORMAT) throw IllegalArgumentException("To nie jest plik eksportu aplikacji Piggo.")
         if (o.optInt("version", -1) !in 1..VERSION) throw IllegalArgumentException("Nieobsługiwana wersja pliku eksportu.")
         try {
             val s = o.getJSONObject("settings")
@@ -69,8 +83,10 @@ object Backup {
                 maxLegs = s.getInt("maxLegs").also { require(it in 1..5) },
                 maxShown = s.getInt("maxShown").also { require(it in 1..20) },
                 maxGapDays = s.getInt("maxGapDays").also { require(it in 0..60) },
+                goalName = s.optString("goalName", "").take(60),
+                goalAmount = if (s.has("goalAmount")) dec(s.getString("goalAmount")) else "0.00",
             )
-            require(BigDecimal(settings.capital).signum() > 0 && BigDecimal(settings.thresholdPln).signum() >= 0)
+            require(BigDecimal(settings.capital).signum() > 0 && BigDecimal(settings.thresholdPln).signum() >= 0 && BigDecimal(settings.goalAmount).signum() >= 0)
             val decision = o.optJSONObject("decision")?.let {
                 DecisionEntity(
                     fingerprint = it.getString("fingerprint"), description = it.getString("description"),
@@ -79,6 +95,7 @@ object Backup {
                     lastNotifiedDifference = if (it.isNull("lastNotifiedDifference")) null else dec(it.getString("lastNotifiedDifference")),
                     approvedAt = date(it.getString("approvedAt")),
                     lastNotifiedFingerprint = if (it.isNull("lastNotifiedFingerprint")) null else it.optString("lastNotifiedFingerprint").ifBlank { null },
+                    planJson = it.optString("planJson", "[]").also { p -> PlanJson.decodeStrict(p) },
                 )
             }
             val locked = (o.optJSONArray("locked") ?: JSONArray()).let { a ->
@@ -99,7 +116,19 @@ object Backup {
                     ExcludedEntity(e.getString("offerId").also { id -> require(id.isNotBlank()) }, date(e.getString("excludedAt")))
                 }
             }
-            return UserData(settings, decision, locked, rejected, excluded)
+            val history = (o.optJSONArray("history") ?: JSONArray()).let { a ->
+                (0 until a.length()).map {
+                    val h = a.getJSONObject(it)
+                    HistoryEntity(
+                        status = h.getString("status").also { s -> require(s.isNotBlank()) }, archivedAt = date(h.getString("archivedAt")),
+                        capital = dec(h.getString("capital")), start = date(h.getString("start")), end = date(h.getString("end")),
+                        plannedValue = dec(h.getString("plannedValue")),
+                        actualValue = if (h.isNull("actualValue")) null else dec(h.getString("actualValue")),
+                        description = h.getString("description"), planJson = h.optString("planJson", "[]").also { p -> PlanJson.decodeStrict(p) },
+                    )
+                }
+            }
+            return UserData(settings, decision, locked, rejected, excluded, history)
         } catch (e: Exception) {
             throw IllegalArgumentException("Plik eksportu jest uszkodzony albo ma niepoprawne wartości. Nic nie zostało zmienione.")
         }

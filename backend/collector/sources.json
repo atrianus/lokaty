@@ -66,6 +66,26 @@
       "id": "pekao-lokuj-z-nami-7",
       "bank_id": "pekao",
       "url": "https://www.pekao.com.pl/klient-indywidualny/oszczedzam-i-inwestuje/lokuj-z-nami-7.html"
+    },
+    {
+      "id": "millennium-lokaty",
+      "bank_id": "millennium",
+      "url": "https://www.bankmillennium.pl/klienci-indywidualni/produkty-oszczednosciowe/lokaty"
+    },
+    {
+      "id": "santander-consumer-internet",
+      "bank_id": "santander-consumer-bank",
+      "url": "https://www.santanderconsumer.pl/oszczednosci/lokaty-przez-internet"
+    },
+    {
+      "id": "santander-consumer-oddzial",
+      "bank_id": "santander-consumer-bank",
+      "url": "https://www.santanderconsumer.pl/oszczednosci/lokaty-w-oddziale"
+    },
+    {
+      "id": "pko-bp-lokata-mobilna",
+      "bank_id": "pko-bp",
+      "url": "https://www.pkobp.pl/klienci-indywidualni/oszczednosci/lokaty/lokata-mobilna/"
     }
   ]
 }
