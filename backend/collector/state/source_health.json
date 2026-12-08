@@ -1,19 +1,19 @@
 {
   "ing-lokata-terminowa": {
     "detail": "za mało tekstu (strona wymaga skryptów lub zablokowała pobranie)",
-    "fails": 2,
+    "fails": 3,
     "kind": "other",
     "since": "2026-12-06"
   },
   "ing-oprocentowanie": {
     "detail": "za mało tekstu (strona wymaga skryptów lub zablokowała pobranie)",
-    "fails": 2,
+    "fails": 3,
     "kind": "other",
     "since": "2026-12-06"
   },
   "pko-bp-nowe-srodki": {
     "detail": "adres przekierowuje na https://www.pkobp.pl/klient-indywidualny/oszczedzanie-inwestycje/lokata-na-nowe-srodki",
-    "fails": 2,
+    "fails": 3,
     "kind": "moved",
     "since": "2026-12-06"
   }

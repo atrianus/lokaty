@@ -34,8 +34,8 @@
   },
   "availability_rule": "next_business_day",
   "source_url": "https://www.pkobp.pl/klienci-indywidualni/oszczednosci/lokaty/lokata-na-dzien-dobry-dla-nowych-klientow",
-  "retrieved_at": "2026-12-07T17:22:35Z",
-  "last_verified_at": "2026-12-07T17:22:35Z",
+  "retrieved_at": "2026-12-08T16:58:32Z",
+  "last_verified_at": "2026-12-08T16:58:32Z",
   "completeness": "partial",
   "missing": [
     "amount_max_new_funds_limit"

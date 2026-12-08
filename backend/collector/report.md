@@ -1,8 +1,8 @@
-# Raport zmian ofert (2026-12-07 17:22 UTC)
+# Raport zmian ofert (2026-12-08 16:58 UTC)
 
 - **changed** `pekao-standardowa` (pekao): a5912b195d2d
-- **changed** `erste-lokata-terminowa` (erste-bank-polska): 12131dc61a8b
-- **changed** `erste-oprocentowanie` (erste-bank-polska): 5c79ed19745f
+- **changed** `erste-lokata-terminowa` (erste-bank-polska): 43e77cbdfcba
+- **changed** `erste-oprocentowanie` (erste-bank-polska): f7fa476c46a3
 - **changed** `velobank-nowe-srodki` (velobank): cf02bfa4cf26
 - **error** `ing-lokata-terminowa` (ing-bsk): za mało tekstu (strona wymaga skryptów lub zablokowała pobranie)
 - **error** `ing-oprocentowanie` (ing-bsk): za mało tekstu (strona wymaga skryptów lub zablokowała pobranie)
