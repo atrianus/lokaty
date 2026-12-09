@@ -7,148 +7,194 @@
       "term_value": 2,
       "term_unit": "months",
       "rate_annual": "5",
+      "account_required": "unknown",
       "amount_min": "50",
       "amount_max": "2000",
-      "account_required": "unknown",
       "early_termination_interest": "lose_all",
-      "eligibility_summary": "dla dzieci od 0-17 lat w Erste online",
+      "eligibility_summary": "dla dzieci od 0-17 lat w Erste online; 1 lokata",
+      "evidence": {
+        "rate": "2 miesiące\n5%",
+        "term": "2 miesiące",
+        "amounts": "Kwota min. 50 zł. Kwota maks. 2000 zł",
+        "conditions": "(1 lokata dla dzieci od 0-17 lat w Erste online. Kwota min. 50 zł. Kwota maks. 2000 zł)",
+        "early_termination": "W przypadku zerwania lokaty obowiązuje stopa 0% - z wyjątkiem:"
+      },
       "new_customer_only": "unknown",
       "new_funds_only": "unknown",
       "one_time_only": "yes",
       "valid_from": null,
-      "valid_until": null,
-      "evidence": {
-        "rate": "Tabela oprocentowania Lokata dla inwestora Okres Oprocentowanie 2 miesiące 5%",
-        "term": "Lokata dla młodych (1 lokata dla dzieci od 0-17 lat w Erste online. Kwota min. 50 zł. Kwota maks. 2000 zł)",
-        "amounts": "Kwota min. 50 zł. Kwota maks. 2000 zł",
-        "conditions": "1 lokata dla dzieci od 0-17 lat w Erste online",
-        "early_termination": "W przypadku zerwania lokaty obowiązuje stopa 0% - z wyjątkiem:"
-      }
+      "valid_until": null
     },
     {
       "product_name": "Lokata z funduszem",
       "term_value": 3,
       "term_unit": "months",
       "rate_annual": "5.50",
+      "account_required": "unknown",
       "amount_min": null,
       "amount_max": "350000",
-      "account_required": "unknown",
       "early_termination_interest": "lose_all",
-      "eligibility_summary": "1 lokata; możliwa tylko przy spełnieniu warunków z Załącznika do Regulaminu kont dla klientów indywidualnych",
+      "eligibility_summary": "1 lokata, kwota max 350 000 zł; możesz mieć jedną taką lokatę jeśli spełnisz warunki opisane w Załączniku do Regulaminu kont dla klientów indywidualnych",
+      "evidence": {
+        "rate": "3 miesiące\n5,50%",
+        "term": "3 miesiące",
+        "amounts": "(1 lokata, kwota max 350 000 zł)",
+        "conditions": "Możesz mieć jedną taką lokatę jeśli spełnisz warunki opisane w Załączniku do Regulaminu kont dla klientów indywidualnych dla tej lokaty.",
+        "early_termination": "W przypadku zerwania lokaty obowiązuje stopa 0% - z wyjątkiem:"
+      },
       "new_customer_only": "unknown",
       "new_funds_only": "unknown",
       "one_time_only": "yes",
       "valid_from": null,
-      "valid_until": null,
-      "evidence": {
-        "rate": "Tabela oprocentowania Lokata dla inwestora Okres Oprocentowanie 3 miesiące 5,50%",
-        "term": "Lokata z funduszem (1 lokata, kwota max 350 000 zł)",
-        "amounts": "kwota max 350 000 zł",
-        "conditions": "Możesz mieć jedną taką lokatę jeśli spełnisz warunki opisane w Załączniku do Regulaminu kont dla klientów indywidualnych dla tej lokaty.",
-        "early_termination": "W przypadku zerwania lokaty obowiązuje stopa 0% - z wyjątkiem:"
-      }
+      "valid_until": null
     },
     {
       "product_name": "Lokata jesienna",
       "term_value": 3,
       "term_unit": "months",
       "rate_annual": "2.50",
+      "account_required": "unknown",
       "amount_min": "1000",
       "amount_max": "100000",
-      "account_required": "unknown",
       "early_termination_interest": "lose_all",
-      "eligibility_summary": "w aplikacji Erste i bankowości internetowej Erste, 1 lokata dla klienta",
+      "eligibility_summary": "w aplikacji Erste i bankowości internetowej Erste; 1 lokata dla klienta",
+      "evidence": {
+        "rate": "3 miesiące\n2,50%",
+        "term": "3 miesiące",
+        "amounts": "kwota min. 1 000 zł, kwota max. 100 000 zł",
+        "conditions": "Lokata jesienna w aplikacji Erste i bankowości internetowej Erste (1 lokata dla klienta, kwota min. 1 000 zł, kwota max. 100 000 zł).",
+        "early_termination": "W przypadku zerwania lokaty obowiązuje stopa 0% - z wyjątkiem:"
+      },
       "new_customer_only": "unknown",
       "new_funds_only": "unknown",
       "one_time_only": "yes",
       "valid_from": null,
-      "valid_until": null,
-      "evidence": {
-        "rate": "Tabela oprocentowania Lokata jesienna Okres Oprocentowanie 3 miesiące 2,50%",
-        "term": "Lokata jesienna w aplikacji Erste i bankowości internetowej Erste (1 lokata dla klienta, kwota min. 1 000 zł, kwota max. 100 000 zł).",
-        "amounts": "kwota min. 1 000 zł, kwota max. 100 000 zł",
-        "conditions": "1 lokata dla klienta",
-        "early_termination": "W przypadku zerwania lokaty obowiązuje stopa 0% - z wyjątkiem:"
-      }
+      "valid_until": null
     },
     {
       "product_name": "Lokata terminowa",
       "term_value": 3,
       "term_unit": "months",
       "rate_annual": "1.00",
+      "account_required": "unknown",
       "amount_min": "1000",
       "amount_max": "1000000",
-      "account_required": "unknown",
       "early_termination_interest": "lose_all",
-      "eligibility_summary": "w Erste online oraz w oddziałach; limit maks. w Erste online 1 mln zł, w placówce brak limitu wpłaty",
+      "eligibility_summary": "w Erste online oraz w oddziałach; kwota maks. w Erste online: 1 mln zł; w placówce: brak limitu wpłaty",
+      "evidence": {
+        "rate": "3 miesiące\n1,00%",
+        "term": "3 miesiące",
+        "amounts": "Kwota min. 1000 zł. Kwota maks. w Erste online: 1 mln zł; w placówce: brak limitu wpłaty",
+        "conditions": "Lokata terminowa w Erste online oraz w oddziałach.",
+        "early_termination": "W przypadku zerwania lokaty obowiązuje stopa 0% - z wyjątkiem:"
+      },
       "new_customer_only": "unknown",
       "new_funds_only": "unknown",
-      "one_time_only": "no",
+      "one_time_only": "unknown",
       "valid_from": null,
-      "valid_until": null,
-      "evidence": {
-        "rate": "Tabela oprocentowania Lokata terminowa Okres Oprocentowanie 3 miesiące 1,00%",
-        "term": "Lokata terminowa w Erste online oraz w oddziałach. Kwota min. 1000 zł. Kwota maks. w Erste online: 1 mln zł; w placówce: brak limitu wpłaty",
-        "amounts": "Kwota min. 1000 zł. Kwota maks. w Erste online: 1 mln zł",
-        "conditions": "Lokata terminowa w Erste online oraz w oddziałach",
-        "early_termination": "W przypadku zerwania lokaty obowiązuje stopa 0% - z wyjątkiem:"
-      }
+      "valid_until": null
     },
     {
       "product_name": "Lokata terminowa",
       "term_value": 6,
       "term_unit": "months",
       "rate_annual": "1.25",
+      "account_required": "unknown",
       "amount_min": "1000",
       "amount_max": "1000000",
-      "account_required": "unknown",
       "early_termination_interest": "lose_all",
-      "eligibility_summary": "w Erste online oraz w oddziałach; limit maks. w Erste online 1 mln zł, w placówce brak limitu wpłaty",
-      "new_customer_only": "unknown",
-      "new_funds_only": "unknown",
-      "one_time_only": "no",
-      "valid_from": null,
-      "valid_until": null,
+      "eligibility_summary": "w Erste online oraz w oddziałach; kwota maks. w Erste online: 1 mln zł; w placówce: brak limitu wpłaty",
       "evidence": {
-        "rate": "Tabela oprocentowania Lokata terminowa Okres Oprocentowanie 6 miesięcy 1,25%",
-        "term": "Lokata terminowa w Erste online oraz w oddziałach. Kwota min. 1000 zł. Kwota maks. w Erste online: 1 mln zł; w placówce: brak limitu wpłaty",
+        "rate": "6 miesięcy\n1,25%",
+        "term": "6 miesięcy",
         "amounts": "Kwota min. 1000 zł. Kwota maks. w Erste online: 1 mln zł; w placówce: brak limitu wpłaty",
-        "conditions": "Lokata terminowa w Erste online oraz w oddziałach",
+        "conditions": "Lokata terminowa w Erste online oraz w oddziałach.",
         "early_termination": "W przypadku zerwania lokaty obowiązuje stopa 0% - z wyjątkiem:"
       },
-      "unverified_quotes": [
-        "cytat „rate” nie jest dosłownym fragmentem strony"
-      ]
+      "new_customer_only": "unknown",
+      "new_funds_only": "unknown",
+      "one_time_only": "unknown",
+      "valid_from": null,
+      "valid_until": null
     },
     {
       "product_name": "Lokata terminowa",
       "term_value": 12,
       "term_unit": "months",
       "rate_annual": "1.50",
+      "account_required": "unknown",
       "amount_min": "1000",
       "amount_max": "1000000",
-      "account_required": "unknown",
       "early_termination_interest": "lose_all",
-      "eligibility_summary": "w Erste online oraz w oddziałach; limit maks. w Erste online 1 mln zł, w placówce brak limitu wpłaty",
-      "new_customer_only": "unknown",
-      "new_funds_only": "unknown",
-      "one_time_only": "no",
-      "valid_from": null,
-      "valid_until": null,
+      "eligibility_summary": "w Erste online oraz w oddziałach; kwota maks. w Erste online: 1 mln zł; w placówce: brak limitu wpłaty",
       "evidence": {
-        "rate": "Tabela oprocentowania Lokata terminowa Okres Oprocentowanie 12 miesięcy 1,50%",
-        "term": "Lokata terminowa w Erste online oraz w oddziałach. Kwota min. 1000 zł. Kwota maks. w Erste online: 1 mln zł; w placówce: brak limitu wpłaty",
+        "rate": "12 miesięcy\n1,50%",
+        "term": "12 miesięcy",
         "amounts": "Kwota min. 1000 zł. Kwota maks. w Erste online: 1 mln zł; w placówce: brak limitu wpłaty",
-        "conditions": "Lokata terminowa w Erste online oraz w oddziałach",
+        "conditions": "Lokata terminowa w Erste online oraz w oddziałach.",
         "early_termination": "W przypadku zerwania lokaty obowiązuje stopa 0% - z wyjątkiem:"
       },
+      "new_customer_only": "unknown",
+      "new_funds_only": "unknown",
+      "one_time_only": "unknown",
+      "valid_from": null,
+      "valid_until": null
+    },
+    {
+      "product_name": "Lokata terminowa walutowa USD",
+      "term_value": 6,
+      "term_unit": "months",
+      "rate_annual": "0.10",
+      "account_required": "unknown",
+      "amount_min": "1000 USD",
+      "amount_max": null,
+      "early_termination_interest": "unknown",
+      "eligibility_summary": "w Erste online oraz w oddziałach, kwota min. 1 000 USD",
+      "evidence": {
+        "rate": "6 miesięcy\nUSD\n0,10%",
+        "term": "6 miesięcy",
+        "amounts": "kwota min. 1 000 USD",
+        "conditions": "Lokata terminowa w Erste online oraz w oddziałach, kwota min. 1 000 USD",
+        "early_termination": "unknown"
+      },
+      "new_customer_only": "unknown",
+      "new_funds_only": "unknown",
+      "one_time_only": "unknown",
+      "valid_from": null,
+      "valid_until": null,
       "unverified_quotes": [
-        "cytat „rate” nie jest dosłownym fragmentem strony"
+        "cytat „early_termination” nie jest dosłownym fragmentem strony"
+      ]
+    },
+    {
+      "product_name": "Lokata terminowa walutowa USD",
+      "term_value": 12,
+      "term_unit": "months",
+      "rate_annual": "0.20",
+      "account_required": "unknown",
+      "amount_min": "1000 USD",
+      "amount_max": null,
+      "early_termination_interest": "unknown",
+      "eligibility_summary": "w Erste online oraz w oddziałach, kwota min. 1 000 USD",
+      "evidence": {
+        "rate": "12 miesięcy\nUSD\n0,20%",
+        "term": "12 miesięcy",
+        "amounts": "kwota min. 1 000 USD",
+        "conditions": "Lokata terminowa w Erste online oraz w oddziałach, kwota min. 1 000 USD",
+        "early_termination": "unknown"
+      },
+      "new_customer_only": "unknown",
+      "new_funds_only": "unknown",
+      "one_time_only": "unknown",
+      "valid_from": null,
+      "valid_until": null,
+      "unverified_quotes": [
+        "cytat „early_termination” nie jest dosłownym fragmentem strony"
       ]
     }
   ],
   "rejected": [],
   "conflicts": [],
-  "extracted_at": "2026-12-08T16:58:32Z",
+  "extracted_at": "2026-12-09T19:14:20Z",
   "model": "claude-haiku-5-5"
 }

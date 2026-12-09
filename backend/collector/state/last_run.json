@@ -1,16 +1,19 @@
 {
-  "run_at": "2026-12-08T16:58:31Z",
+  "run_at": "2026-12-09T19:14:20Z",
   "fresh": [
     "alior-nowe-srodki",
     "alior-oferta-lokat",
     "bnp-oszczednosci",
     "erste-lokata-terminowa",
     "erste-oprocentowanie",
-    "mbank-promo-3m",
+    "millennium-lokaty",
     "millennium-nowe-srodki",
     "pekao-lokuj-z-nami-7",
     "pekao-standardowa",
+    "pko-bp-lokata-mobilna",
     "pko-bp-nowe-srodki",
+    "santander-consumer-internet",
+    "santander-consumer-oddzial",
     "velobank-nowe-srodki"
   ]
 }

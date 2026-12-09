@@ -1,0 +1,125 @@
+{
+  "source_id": "santander-consumer-oddzial",
+  "source_url": "https://www.santanderconsumer.pl/oszczednosci/lokaty-w-oddziale",
+  "offers": [
+    {
+      "product_name": "Lokata Zysk+ Wzrost",
+      "term_value": 12,
+      "term_unit": "months",
+      "rate_annual": "3,80",
+      "amount_min": "1 000 zł",
+      "amount_max": null,
+      "account_required": "unknown",
+      "early_termination_interest": "lose_all",
+      "eligibility_summary": "Propozycja dotyczy nowych środków deponowanych ponad wolumen środków znajdujących się na należących do klienta rachunkach lokat terminowych w Santander Consumer Banku wg stanu na 09.11.2026 r.",
+      "new_customer_only": "unknown",
+      "new_funds_only": "yes",
+      "one_time_only": "unknown",
+      "valid_from": null,
+      "valid_until": null,
+      "evidence": {
+        "rate": "12 miesięcy 3.80%",
+        "term": "Wybrane oprocentowanie dla lokaty Zysk+Wzrost",
+        "amounts": "minimalna kwota: 1 000 zł",
+        "conditions": "Propozycja dotyczy nowych środków. … Oprocentowanie stałe w skali roku.",
+        "early_termination": "Jeśli zerwiesz lokatę Zysk+ i Zysk+ Wzrost przed terminem, oprocentowanie wyniesie 0% w skali roku."
+      }
+    },
+    {
+      "product_name": "Lokata Zysk+ Wzrost",
+      "term_value": 6,
+      "term_unit": "months",
+      "rate_annual": "3,60",
+      "amount_min": "1 000 zł",
+      "amount_max": null,
+      "account_required": "unknown",
+      "early_termination_interest": "lose_all",
+      "eligibility_summary": "Propozycja dotyczy nowych środków deponowanych ponad wolumen środków znajdujących się na należących do klienta rachunkach lokat terminowych w Santander Consumer Banku wg stanu na 09.11.2026 r.",
+      "new_customer_only": "unknown",
+      "new_funds_only": "yes",
+      "one_time_only": "unknown",
+      "valid_from": null,
+      "valid_until": null,
+      "evidence": {
+        "rate": "6 miesięcy 3.60%",
+        "term": "Wybrane oprocentowanie dla lokaty Zysk+Wzrost",
+        "amounts": "minimalna kwota: 1 000 zł",
+        "conditions": "Propozycja dotyczy nowych środków.",
+        "early_termination": "Jeśli zerwiesz lokatę Zysk+ i Zysk+ Wzrost przed terminem, oprocentowanie wyniesie 0% w skali roku."
+      }
+    },
+    {
+      "product_name": "Lokata Zysk+ Wzrost",
+      "term_value": 3,
+      "term_unit": "months",
+      "rate_annual": "3,20",
+      "amount_min": "1 000 zł",
+      "amount_max": null,
+      "account_required": "unknown",
+      "early_termination_interest": "lose_all",
+      "eligibility_summary": "Propozycja dotyczy nowych środków deponowanych ponad wolumen środków znajdujących się na należących do klienta rachunkach lokat terminowych w Santander Consumer Banku wg stanu na 09.11.2026 r.",
+      "new_customer_only": "unknown",
+      "new_funds_only": "yes",
+      "one_time_only": "unknown",
+      "valid_from": null,
+      "valid_until": null,
+      "evidence": {
+        "rate": "3 miesiące 3.20%",
+        "term": "Wybrane oprocentowanie dla lokaty Zysk+Wzrost",
+        "amounts": "minimalna kwota: 1 000 zł",
+        "conditions": "Propozycja dotyczy nowych środków.",
+        "early_termination": "Jeśli zerwiesz lokatę Zysk+ i Zysk+ Wzrost przed terminem, oprocentowanie wyniesie 0% w skali roku."
+      }
+    },
+    {
+      "product_name": "Lokata Zysk+",
+      "term_value": 1,
+      "term_unit": "months",
+      "rate_annual": "1,50",
+      "amount_min": "1 000 zł",
+      "amount_max": null,
+      "account_required": "unknown",
+      "early_termination_interest": "lose_all",
+      "eligibility_summary": "Duży wybór okresów lokacyjnych od 1 do 36 miesięcy; standardowe oprocentowanie w Tabeli oprocentowania.",
+      "new_customer_only": "unknown",
+      "new_funds_only": "unknown",
+      "one_time_only": "unknown",
+      "valid_from": null,
+      "valid_until": null,
+      "evidence": {
+        "rate": "Atrakcyjne oprocentowanie 1,50%",
+        "term": "Duży wybór okresów lokacyjnych od 1 do 36 miesięcy",
+        "amounts": "minimalna kwota: 1 000 zł",
+        "conditions": "Oprocentowanie lokaty Zysk+ – standardowej znajdziesz w Tabeli oprocentowania.",
+        "early_termination": "Jeśli zerwiesz lokatę Zysk+ i Zysk+ Wzrost przed terminem, oprocentowanie wyniesie 0% w skali roku."
+      }
+    },
+    {
+      "product_name": "Zysk+ Progresja",
+      "term_value": 12,
+      "term_unit": "months",
+      "rate_annual": "4,10",
+      "amount_min": "1 000 zł",
+      "amount_max": null,
+      "account_required": "unknown",
+      "early_termination_interest": "proportional",
+      "eligibility_summary": "Zawieranie umów lokat Zysk+ Progresja odbywa się wyłącznie w placówkach banku.",
+      "new_customer_only": "unknown",
+      "new_funds_only": "unknown",
+      "one_time_only": "unknown",
+      "valid_from": null,
+      "valid_until": null,
+      "evidence": {
+        "rate": "12 miesiąc 4.10%",
+        "term": "Okres trwania lokaty: 12 miesięcy",
+        "amounts": "Minimalna kwota: 1 000 zł",
+        "conditions": "Zawieranie umów lokat Zysk+ Progresja odbywa się wyłącznie w placówkach banku.",
+        "early_termination": "Gdy rozwiążesz umowę lokaty Zysk+ Progresja przed upływem okresu, na jaki została zawarta, zachowujesz prawo do odsetek naliczonych za każdy zakończony miesiąc trwania lokaty."
+      }
+    }
+  ],
+  "rejected": [],
+  "conflicts": [],
+  "extracted_at": "2026-12-09T19:14:20Z",
+  "model": "claude-haiku-5-5"
+}

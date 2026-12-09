@@ -161,10 +161,6 @@ Uruchomi się w nowym oknie
 Sprawdzam
 Oszczędności i inwestycje
 Oszczędności i inwestycje
-Jak zacząć inwestować
-Jak zacząć inwestować
-ABC inwestowania
-Wachlarz produktów oszczędnościowych i inwestycyjnych
 Lokaty
 Lokaty
 Lokata negocjowana
@@ -175,9 +171,7 @@ Lokata jesienna
 Konta oszczędnościowe
 Konta oszczędnościowe
 Konto Pro oszczędnościowe
-Nowość
 Konto Pro oszczędnościowe Erste Platinum
-Nowość
 Konto Multi oszczędnościowe
 Promocja
 Konto oszczędnościowe Erste Platinum
@@ -189,6 +183,10 @@ Dostępne od 2027 roku
 Fundusze inwestycyjne Erste
 Regularne inwestowanie
 Lokata z funduszem
+Jak zacząć inwestować
+Jak zacząć inwestować
+ABC inwestowania
+Wachlarz produktów oszczędnościowych i inwestycyjnych
 Produkty emerytalne
 Produkty emerytalne
 IKZE w Erste TFI
@@ -456,10 +454,6 @@ Uruchomi się w nowym oknie
 Sprawdzam
 Oszczędności i inwestycje
 Oszczędności i inwestycje
-Jak zacząć inwestować
-Jak zacząć inwestować
-ABC inwestowania
-Wachlarz produktów oszczędnościowych i inwestycyjnych
 Lokaty
 Lokaty
 Lokata negocjowana
@@ -470,9 +464,7 @@ Lokata jesienna
 Konta oszczędnościowe
 Konta oszczędnościowe
 Konto Pro oszczędnościowe
-Nowość
 Konto Pro oszczędnościowe Erste Platinum
-Nowość
 Konto Multi oszczędnościowe
 Promocja
 Konto oszczędnościowe Erste Platinum
@@ -484,6 +476,10 @@ Dostępne od 2027 roku
 Fundusze inwestycyjne Erste
 Regularne inwestowanie
 Lokata z funduszem
+Jak zacząć inwestować
+Jak zacząć inwestować
+ABC inwestowania
+Wachlarz produktów oszczędnościowych i inwestycyjnych
 Produkty emerytalne
 Produkty emerytalne
 IKZE w Erste TFI

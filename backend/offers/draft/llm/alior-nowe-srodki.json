@@ -3,71 +3,77 @@
   "source_url": "https://www.aliorbank.pl/klienci-indywidualni/oszczednosci/lokata-na-nowe-srodki.html",
   "offers": [
     {
-      "product_name": "Lokata na nowe środki – 92 dni",
+      "product_name": "Lokata na nowe środki",
       "term_value": 92,
       "term_unit": "days",
       "rate_annual": "3,6",
       "amount_min": "1 000 zł",
       "amount_max": "300 000 zł",
       "account_required": "unknown",
-      "new_customer_only": "unknown",
-      "new_funds_only": "yes",
-      "one_time_only": "unknown",
       "early_termination_interest": "lose_all",
-      "eligibility_summary": "Lokata dla nowych środków w PLN – nadwyżka ponad saldo na 20 listopada 2026 r.; maksymalna łączna kwota lokat na nowe środki otwartych od 25 listopada 2026 r. wynosi 300 000 zł.",
+      "eligibility_summary": "Dla Klientów deponujących nowe środki (nadwyżka ponad saldo na 20 listopada 2026 r.) w PLN; lokaty otwarte w Alior Online/Alior Mobile domyślnie odnawialne.",
       "evidence": {
-        "rate": "92 dni 3,6%",
+        "rate": "Oprocentowanie lokaty wynosi: 3,6% na 92 dni",
         "term": "92 dni",
         "amounts": "Minimalna kwota lokaty wynosi 1 000 zł. Maksymalna łączna kwota lokat na nowe środki otwartych od 25 listopada 2026 r., oddzielnie dla każdego z dostępnych okresów, wynosi 300 000 zł.",
         "conditions": "Lokata na nowe środki jest dostępna dla Klientów, którzy deponują nowe środki, rozumiane jako nadwyżkę środków pieniężnych ponad łączne saldo środków zgromadzonych na należących do Klienta rachunkach oszczędnościowo rozliczeniowych, rachunkach oszczędnościowych oraz lokatach terminowych prowadzonych w złotych w Alior Banku, według stanu na 20 listopada 2026 r.",
         "early_termination": "Likwidacja lokaty przed terminem jej zakończenia skutkuje zwrotem kapitału oraz utratą całości odsetek naliczonych w bieżącym okresie umownym."
-      }
+      },
+      "new_customer_only": "unknown",
+      "new_funds_only": "yes",
+      "one_time_only": "unknown",
+      "valid_from": null,
+      "valid_until": null
     },
     {
-      "product_name": "Lokata na nowe środki – 182 dni",
+      "product_name": "Lokata na nowe środki",
       "term_value": 182,
       "term_unit": "days",
       "rate_annual": "3,6",
       "amount_min": "1 000 zł",
       "amount_max": "300 000 zł",
       "account_required": "unknown",
-      "new_customer_only": "unknown",
-      "new_funds_only": "yes",
-      "one_time_only": "unknown",
       "early_termination_interest": "lose_all",
-      "eligibility_summary": "Lokata dla nowych środków w PLN – nadwyżka ponad saldo na 20 listopada 2026 r.; maksymalna łączna kwota lokat na nowe środki otwartych od 25 listopada 2026 r. wynosi 300 000 zł.",
+      "eligibility_summary": "Dla Klientów deponujących nowe środki (nadwyżka ponad saldo na 20 listopada 2026 r.) w PLN; lokaty otwarte w Alior Online/Alior Mobile domyślnie odnawialne.",
       "evidence": {
-        "rate": "182 dni 3,6%",
+        "rate": "Oprocentowanie lokaty wynosi: 3,6% na 92 dni; 3,6% na 182 dni oraz 3% na 365 dni.",
         "term": "182 dni",
         "amounts": "Minimalna kwota lokaty wynosi 1 000 zł. Maksymalna łączna kwota lokat na nowe środki otwartych od 25 listopada 2026 r., oddzielnie dla każdego z dostępnych okresów, wynosi 300 000 zł.",
         "conditions": "Lokata na nowe środki jest dostępna dla Klientów, którzy deponują nowe środki, rozumiane jako nadwyżkę środków pieniężnych ponad łączne saldo środków zgromadzonych na należących do Klienta rachunkach oszczędnościowo rozliczeniowych, rachunkach oszczędnościowych oraz lokatach terminowych prowadzonych w złotych w Alior Banku, według stanu na 20 listopada 2026 r.",
         "early_termination": "Likwidacja lokaty przed terminem jej zakończenia skutkuje zwrotem kapitału oraz utratą całości odsetek naliczonych w bieżącym okresie umownym."
-      }
+      },
+      "new_customer_only": "unknown",
+      "new_funds_only": "yes",
+      "one_time_only": "unknown",
+      "valid_from": null,
+      "valid_until": null
     },
     {
-      "product_name": "Lokata na nowe środki – 365 dni",
+      "product_name": "Lokata na nowe środki",
       "term_value": 365,
       "term_unit": "days",
       "rate_annual": "3",
       "amount_min": "1 000 zł",
       "amount_max": "300 000 zł",
       "account_required": "unknown",
-      "new_customer_only": "unknown",
-      "new_funds_only": "yes",
-      "one_time_only": "unknown",
       "early_termination_interest": "lose_all",
-      "eligibility_summary": "Lokata dla nowych środków w PLN – nadwyżka ponad saldo na 20 listopada 2026 r.; maksymalna łączna kwota lokat na nowe środki otwartych od 25 listopada 2026 r. wynosi 300 000 zł.",
+      "eligibility_summary": "Dla Klientów deponujących nowe środki (nadwyżka ponad saldo na 20 listopada 2026 r.) w PLN; lokaty otwarte w Alior Online/Alior Mobile domyślnie odnawialne.",
       "evidence": {
-        "rate": "365 dni 3%",
+        "rate": "3% na 365 dni",
         "term": "365 dni",
         "amounts": "Minimalna kwota lokaty wynosi 1 000 zł. Maksymalna łączna kwota lokat na nowe środki otwartych od 25 listopada 2026 r., oddzielnie dla każdego z dostępnych okresów, wynosi 300 000 zł.",
         "conditions": "Lokata na nowe środki jest dostępna dla Klientów, którzy deponują nowe środki, rozumiane jako nadwyżkę środków pieniężnych ponad łączne saldo środków zgromadzonych na należących do Klienta rachunkach oszczędnościowo rozliczeniowych, rachunkach oszczędnościowych oraz lokatach terminowych prowadzonych w złotych w Alior Banku, według stanu na 20 listopada 2026 r.",
         "early_termination": "Likwidacja lokaty przed terminem jej zakończenia skutkuje zwrotem kapitału oraz utratą całości odsetek naliczonych w bieżącym okresie umownym."
-      }
+      },
+      "new_customer_only": "unknown",
+      "new_funds_only": "yes",
+      "one_time_only": "unknown",
+      "valid_from": null,
+      "valid_until": null
     }
   ],
   "rejected": [],
   "conflicts": [],
-  "extracted_at": "2026-11-27T21:01:31Z",
+  "extracted_at": "2026-12-09T19:14:20Z",
   "model": "claude-haiku-5-5"
 }

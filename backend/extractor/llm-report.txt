@@ -1,2 +1,9 @@
 - erste-lokata-terminowa: ofert 3, odrzuconych 0, konfliktów 0
-- erste-oprocentowanie: ofert 6, odrzuconych 0, konfliktów 0
+- erste-oprocentowanie: ofert 8, odrzuconych 0, konfliktów 0
+- alior-oferta-lokat: ofert 6, odrzuconych 0, konfliktów 0
+- alior-nowe-srodki: ofert 3, odrzuconych 0, konfliktów 0
+- velobank-nowe-srodki: ofert 0, odrzuconych 3, konfliktów 0
+- millennium-lokaty: ofert 4, odrzuconych 0, konfliktów 0
+- santander-consumer-internet: ofert 4, odrzuconych 0, konfliktów 0
+- santander-consumer-oddzial: ofert 5, odrzuconych 0, konfliktów 0
+- pko-bp-lokata-mobilna: BŁĄD limit stron na przebieg, wróci następnego dnia

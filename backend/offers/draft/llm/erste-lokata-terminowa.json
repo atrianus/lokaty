@@ -9,24 +9,21 @@
       "rate_annual": "1,00",
       "account_required": "unknown",
       "amount_min": "1000 zł",
-      "amount_max": "1 mln zł (bankowość internetowa i aplikacja Erste; w placówce brak limitu wpłaty)",
+      "amount_max": "1 000 000 zł w bankowości internetowej i aplikacji Erste; w placówce brak limitu wpłaty",
       "early_termination_interest": "lose_all",
-      "eligibility_summary": "Lokata w złotówkach; kwota minimalna 1000 zł; lokata odnawia się automatycznie",
-      "evidence": {
-        "rate": "3 miesiące 1,00%",
-        "term": "Okres 3 miesiące",
-        "amounts": "Kwota minimalna 1000 zł. Kwota maksymalna w bankowości internetowej Erste i aplikacja Erste 1 mln zł; w placówce brak limitu wpłaty.",
-        "conditions": "Stawki oprocentowania podane są w skali rocznej.",
-        "early_termination": "Jeśli potrzebujesz wcześniej wypłacić pieniądze, możesz zakończyć lokatę, nie otrzymasz wtedy odsetek."
-      },
+      "eligibility_summary": null,
       "new_customer_only": "unknown",
       "new_funds_only": "unknown",
       "one_time_only": "unknown",
       "valid_from": null,
       "valid_until": null,
-      "unverified_quotes": [
-        "cytat „term” nie jest dosłownym fragmentem strony"
-      ]
+      "evidence": {
+        "rate": "3 miesiące 1,00%",
+        "term": "3 miesiące",
+        "amounts": "Kwota minimalna 1000 zł. Kwota maksymalna w bankowości internetowej Erste i aplikacja Erste 1 mln zł; w placówce brak limitu wpłaty.",
+        "conditions": "Stawki oprocentowania podane są w skali rocznej.",
+        "early_termination": "Jeśli potrzebujesz wcześniej wypłacić pieniądze, możesz zakończyć lokatę, nie otrzymasz wtedy odsetek."
+      }
     },
     {
       "product_name": "Lokata terminowa",
@@ -35,24 +32,21 @@
       "rate_annual": "1,25",
       "account_required": "unknown",
       "amount_min": "1000 zł",
-      "amount_max": "1 mln zł (bankowość internetowa i aplikacja Erste; w placówce brak limitu wpłaty)",
+      "amount_max": "1 000 000 zł w bankowości internetowej i aplikacji Erste; w placówce brak limitu wpłaty",
       "early_termination_interest": "lose_all",
-      "eligibility_summary": "Lokata w złotówkach; kwota minimalna 1000 zł; lokata odnawia się automatycznie",
-      "evidence": {
-        "rate": "6 miesięcy 1,25%",
-        "term": "Okres 6 miesięcy",
-        "amounts": "Kwota minimalna 1000 zł. Kwota maksymalna w bankowości internetowej Erste i aplikacja Erste 1 mln zł; w placówce brak limitu wpłaty.",
-        "conditions": "Stawki oprocentowania podane są w skali rocznej.",
-        "early_termination": "Jeśli potrzebujesz wcześniej wypłacić pieniądze, możesz zakończyć lokatę, nie otrzymasz wtedy odsetek."
-      },
+      "eligibility_summary": null,
       "new_customer_only": "unknown",
       "new_funds_only": "unknown",
       "one_time_only": "unknown",
       "valid_from": null,
       "valid_until": null,
-      "unverified_quotes": [
-        "cytat „term” nie jest dosłownym fragmentem strony"
-      ]
+      "evidence": {
+        "rate": "6 miesięcy 1,25%",
+        "term": "6 miesięcy",
+        "amounts": "Kwota minimalna 1000 zł. Kwota maksymalna w bankowości internetowej Erste i aplikacja Erste 1 mln zł; w placówce brak limitu wpłaty.",
+        "conditions": "Stawki oprocentowania podane są w skali rocznej.",
+        "early_termination": "Jeśli potrzebujesz wcześniej wypłacić pieniądze, możesz zakończyć lokatę, nie otrzymasz wtedy odsetek."
+      }
     },
     {
       "product_name": "Lokata terminowa",
@@ -61,28 +55,25 @@
       "rate_annual": "1,50",
       "account_required": "unknown",
       "amount_min": "1000 zł",
-      "amount_max": "1 mln zł (bankowość internetowa i aplikacja Erste; w placówce brak limitu wpłaty)",
+      "amount_max": "1 000 000 zł w bankowości internetowej i aplikacji Erste; w placówce brak limitu wpłaty",
       "early_termination_interest": "lose_all",
-      "eligibility_summary": "Lokata w złotówkach; kwota minimalna 1000 zł; lokata odnawia się automatycznie",
-      "evidence": {
-        "rate": "12 miesięcy 1,50%",
-        "term": "Okres 12 miesięcy",
-        "amounts": "Kwota minimalna 1000 zł. Kwota maksymalna w bankowości internetowej Erste i aplikacja Erste 1 mln zł; w placówce brak limitu wpłaty.",
-        "conditions": "Stawki oprocentowania podane są w skali rocznej.",
-        "early_termination": "Jeśli potrzebujesz wcześniej wypłacić pieniądze, możesz zakończyć lokatę, nie otrzymasz wtedy odsetek."
-      },
+      "eligibility_summary": null,
       "new_customer_only": "unknown",
       "new_funds_only": "unknown",
       "one_time_only": "unknown",
       "valid_from": null,
       "valid_until": null,
-      "unverified_quotes": [
-        "cytat „term” nie jest dosłownym fragmentem strony"
-      ]
+      "evidence": {
+        "rate": "12 miesięcy 1,50%",
+        "term": "12 miesięcy",
+        "amounts": "Kwota minimalna 1000 zł. Kwota maksymalna w bankowości internetowej Erste i aplikacja Erste 1 mln zł; w placówce brak limitu wpłaty.",
+        "conditions": "Stawki oprocentowania podane są w skali rocznej.",
+        "early_termination": "Jeśli potrzebujesz wcześniej wypłacić pieniądze, możesz zakończyć lokatę, nie otrzymasz wtedy odsetek."
+      }
     }
   ],
   "rejected": [],
   "conflicts": [],
-  "extracted_at": "2026-12-08T16:58:32Z",
+  "extracted_at": "2026-12-09T19:14:20Z",
   "model": "claude-haiku-5-5"
 }

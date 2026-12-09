@@ -1,0 +1,104 @@
+{
+  "source_id": "millennium-lokaty",
+  "source_url": "https://www.bankmillennium.pl/klienci-indywidualni/produkty-oszczednosciowe/lokaty",
+  "offers": [
+    {
+      "product_name": "Lokata na Nowe Środki",
+      "term_value": 3,
+      "term_unit": "months",
+      "rate_annual": "3,40",
+      "amount_min": "1000",
+      "amount_max": null,
+      "account_required": "unknown",
+      "early_termination_interest": "unknown",
+      "eligibility_summary": "Lokata na Nowe Środki",
+      "new_customer_only": "unknown",
+      "new_funds_only": "yes",
+      "one_time_only": "unknown",
+      "valid_from": null,
+      "valid_until": null,
+      "evidence": {
+        "rate": "Zysk w skali roku\n3,40%",
+        "term": "3 miesiące",
+        "amounts": "od 1000 zł",
+        "conditions": "Lokata na Nowe Środki. Więcej O: Lokacie na Nowe Środki."
+      },
+      "unverified_quotes": [
+        "cytat „conditions” nie jest dosłownym fragmentem strony"
+      ]
+    },
+    {
+      "product_name": "Lokata Mobilna",
+      "term_value": 3,
+      "term_unit": "months",
+      "rate_annual": "3,00",
+      "amount_min": "500",
+      "amount_max": "25000",
+      "account_required": "unknown",
+      "early_termination_interest": "unknown",
+      "eligibility_summary": "Lokata Mobilna",
+      "new_customer_only": "unknown",
+      "new_funds_only": "unknown",
+      "one_time_only": "unknown",
+      "valid_from": null,
+      "valid_until": null,
+      "evidence": {
+        "rate": "Zysk w skali roku\n3,00%",
+        "term": "3 miesiące",
+        "amounts": "od 500 do 25 000 zł",
+        "conditions": "Lokata Mobilna. Więcej O: Lokacie Mobilnej."
+      },
+      "unverified_quotes": [
+        "cytat „conditions” nie jest dosłownym fragmentem strony"
+      ]
+    },
+    {
+      "product_name": "Lokata Millenet w PLN",
+      "term_value": 366,
+      "term_unit": "days",
+      "rate_annual": "1,50",
+      "amount_min": "500",
+      "amount_max": null,
+      "account_required": "unknown",
+      "early_termination_interest": "unknown",
+      "eligibility_summary": null,
+      "new_customer_only": "unknown",
+      "new_funds_only": "unknown",
+      "one_time_only": "unknown",
+      "valid_from": null,
+      "valid_until": null,
+      "evidence": {
+        "rate": "Zysk w skali roku do\n1,50%",
+        "term": "od 1 do 366 dni",
+        "amounts": "od 500 zł",
+        "conditions": "Lokatę Millenet. Więcej O: Lokacie Millenet."
+      }
+    },
+    {
+      "product_name": "Lokata Millenet w walutach obcych",
+      "term_value": 366,
+      "term_unit": "days",
+      "rate_annual": "0,50",
+      "amount_min": "200",
+      "amount_max": null,
+      "account_required": "unknown",
+      "early_termination_interest": "unknown",
+      "eligibility_summary": "Waluty obce (EUR, USD, GBP)",
+      "new_customer_only": "unknown",
+      "new_funds_only": "unknown",
+      "one_time_only": "unknown",
+      "valid_from": null,
+      "valid_until": null,
+      "evidence": {
+        "rate": "Zysk w skali roku do\n0,50%",
+        "term": "od 16 do 366 dni",
+        "amounts": "od 200 EUR, USD, GBP",
+        "conditions": "Lokatę Millenet w walutach obcych."
+      }
+    }
+  ],
+  "rejected": [],
+  "conflicts": [],
+  "extracted_at": "2026-12-09T19:14:20Z",
+  "model": "claude-haiku-5-5"
+}

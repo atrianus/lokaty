@@ -1,19 +1,31 @@
 {
   "ing-lokata-terminowa": {
     "detail": "za mało tekstu (strona wymaga skryptów lub zablokowała pobranie)",
-    "fails": 3,
+    "fails": 4,
     "kind": "other",
     "since": "2026-12-06"
   },
   "ing-oprocentowanie": {
     "detail": "za mało tekstu (strona wymaga skryptów lub zablokowała pobranie)",
-    "fails": 3,
+    "fails": 4,
     "kind": "other",
     "since": "2026-12-06"
   },
+  "mbank-promo-3m": {
+    "detail": "HTTP 404: strona nie istnieje pod tym adresem",
+    "fails": 1,
+    "kind": "gone",
+    "since": "2026-12-09"
+  },
+  "pko-bp-lokata-mobilna": {
+    "detail": "adres przekierowuje na https://www.pkobp.pl/klient-indywidualny/oszczedzanie-inwestycje/lokata-mobilna",
+    "fails": 1,
+    "kind": "moved",
+    "since": "2026-12-09"
+  },
   "pko-bp-nowe-srodki": {
     "detail": "adres przekierowuje na https://www.pkobp.pl/klient-indywidualny/oszczedzanie-inwestycje/lokata-na-nowe-srodki",
-    "fails": 3,
+    "fails": 4,
     "kind": "moved",
     "since": "2026-12-06"
   }

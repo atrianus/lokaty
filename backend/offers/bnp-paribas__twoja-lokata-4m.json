@@ -35,7 +35,7 @@
   "availability_rule": "next_business_day",
   "source_url": "https://www.bnpparibas.pl/klienci-indywidualni/oszczednosci-i-inwestycje",
   "retrieved_at": "2026-11-27T21:01:31Z",
-  "last_verified_at": "2026-11-27T21:01:31Z",
+  "last_verified_at": "2026-12-09T19:14:20Z",
   "completeness": "partial",
   "missing": [
     "day_count_rule",
