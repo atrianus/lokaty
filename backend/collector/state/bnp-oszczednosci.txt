@@ -64,15 +64,13 @@ Weź kredyt
 Zaloguj się
 Menu główne
 Zaloguj
-Niedostępność aplikacji GOmobile i bankowości internetowej GOonline oraz płatności internetowych, BLIK, KIR
-W nocy z soboty na niedzielę (22.11.2026) będziemy prowadzić prace serwisowe z KIR S.A.
-- od godz. 00:00 do godz. 2:00 aplikacja GOmobile i bankowość internetowa GOonline będą niedostepne
-- od godz. 00:00 do godz. 05:00 nie będą działały: express elixir, płatności BLIK, płatności mobilne - parkingi i bilety, przelew na telefon, płatności online typu PaybyLink i PaybyNet, PayU Express, wnioski e-gov m.in. 800+.
+Niedostępność płatności Krajowej Izby Rozliczeniowej (KIR S.A.) w aplikacji GOmobile i GOonline
+W nocy z soboty na niedzielę (13.12.2026) będziemy prowadzić prace serwisowe z KIR S.A.
+od godz. 00:30 do godz. 04:30 nie będą działały express elixir i przelew na telefon.
 Przepraszamy za utrudnienia
-Unavailability of GOmobile application, GOonline banking and online, BLIK, KIR payments
-At night from Saturday till Sunday (22.11.2026), Bank and KIR S.A. will be conducting maintenance work:
-- from 12:00 am to 2:00 am GOmobile application and internet banking GOonline will be unavailable
-- from 00:00 am to 05:00 am Express Elixir, BLIK payments, mobile payments for tickets and parking, payments for phone, payments for phone, e-Payments PaybyLink, PaybyNET, PAYU Express, eGov forms like 800+ will be unavailable
+Unavailability of KIR payments in GOmobile application and GOonline banking
+At night from Saturday till Sunday (13.12.2026) KIR S.A. will be conducting maintenance work
+from 00:30 am to 04:30 am Express Elixir and payments for phone will be unavailable.
 We apologize for the inconvenience
 English version
 Wersja polska

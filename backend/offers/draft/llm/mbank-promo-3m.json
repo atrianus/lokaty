@@ -3,63 +3,62 @@
   "source_url": "https://www.mbank.pl/indywidualny/inwestycje-i-oszczednosci/lokaty/promocyjna-lokata-na-3msc/",
   "offers": [
     {
-      "product_name": "Promocyjna lokata na 3 miesiące (lokata na nowe środki) – z mKontem Intensive",
+      "product_name": "Promocyjna lokata na 3 miesiące (Lokuj z mBankiem – edycja 11) – z mKonto Intensive",
       "term_value": 3,
       "term_unit": "months",
-      "rate_annual": "3,40",
+      "rate_annual": "3,30",
       "amount_min": "1 000 PLN",
       "amount_max": "200 000 PLN",
       "account_required": "yes",
       "early_termination_interest": "bank_specific",
-      "eligibility_summary": "Posiadacz rachunku osobistego w mBanku, który przelewa lub wpłaca Nowe środki i złoży wniosek przed 08.12.2026 (lub do wyczerpania puli); promocyjne 3,40% dla posiadacza lub współposiadacza mKonta Intensive. Zerwanie przed terminem: 0,01% w skali roku.",
+      "eligibility_summary": "Dla posiadacza rachunku osobistego w mBanku, który jest posiadaczem lub współposiadaczem mKonta Intensive w chwili składania wniosku; wymagane Nowe środki; lokata na nowe środki; do przystąpienia do 19.01.2027 r. lub do wyczerpania puli.",
       "evidence": {
-        "rate": "promocyjne oprocentowanie 3,40% w skali roku jeśli masz mKonto Intensive",
+        "rate": "promocyjne oprocentowanie 3 ,30 % w skali roku jeśli masz mKonto Intensive",
         "term": "lokata na 3 miesiące",
         "amounts": "wystarczy już 1 000 zł … maksymalna kwota wszystkich lokat, które możesz założyć w ramach promocji: 200 000 złotych",
-        "conditions": "Jeśli masz konto indywidualne… Do promocji możesz przystąpić do 08.12.2026 r. lub do wyczerpania puli kwoty lokat promocyjnych.",
+        "conditions": "Jeśli spełnisz warunki promocji, oprocentowanie lokaty promocyjnej, którą założyłeś w ramach promocji, wyniesie: • 3,30% w skali roku - jeśli w chwili składania wniosku o lokatę promocyjną jesteś posiadaczem lub współposiadaczem mKonta Intensive",
         "early_termination": "Oprocentowanie nominalne przy zerwaniu lokat promocyjnych przed terminem: 0,01% w skali roku."
       },
-      "new_customer_only": "no",
+      "new_customer_only": "unknown",
       "new_funds_only": "yes",
-      "one_time_only": "no",
-      "valid_from": "2026-10-29",
-      "valid_until": "2026-12-08",
+      "one_time_only": "unknown",
+      "valid_from": "2026-12-10",
+      "valid_until": "2027-01-19",
       "unverified_quotes": [
         "cytat „rate” nie jest dosłownym fragmentem strony",
         "cytat „amounts” nie jest dosłownym fragmentem strony"
       ]
     },
     {
-      "product_name": "Promocyjna lokata na 3 miesiące (lokata na nowe środki) – bez mKonta Intensive",
+      "product_name": "Promocyjna lokata na 3 miesiące (Lokuj z mBankiem – edycja 11) – bez mKonta Intensive",
       "term_value": 3,
       "term_unit": "months",
-      "rate_annual": "3,00",
+      "rate_annual": "3,10",
       "amount_min": "1 000 PLN",
       "amount_max": "200 000 PLN",
       "account_required": "yes",
       "early_termination_interest": "bank_specific",
-      "eligibility_summary": "Posiadacz rachunku osobistego w mBanku, który przelewa lub wpłaca Nowe środki i złoży wniosek przed 08.12.2026 (lub do wyczerpania puli); oprocentowanie 3,00% dla osób bez mKonta Intensive. Zerwanie przed terminem: 0,01% w skali roku.",
+      "eligibility_summary": "Dla posiadacza rachunku osobistego w mBanku, który nie jest posiadaczem lub współposiadaczem mKonta Intensive w chwili składania wniosku; wymagane Nowe środki; do przystąpienia do 19.01.2027 r. lub do wyczerpania puli.",
       "evidence": {
-        "rate": "3,00% w skali roku jeśli masz inne konto (np. eKonto)",
+        "rate": "3 ,10 % w skali roku jeśli masz inne konto (np. eKonto)",
         "term": "lokata na 3 miesiące",
         "amounts": "wystarczy już 1 000 zł … maksymalna kwota wszystkich lokat, które możesz założyć w ramach promocji: 200 000 złotych",
-        "conditions": "Jeśli nie jesteś posiadaczem lub współposiadaczem mKonta Intensive… Do promocji możesz przystąpić do 08.12.2026 r. lub do wyczerpania puli kwoty lokat promocyjnych.",
+        "conditions": "3,10% w skali roku – jeśli w chwili składania wniosku o lokatę promocyjną nie jesteś posiadaczem lub współposiadaczem mKonta Intensive",
         "early_termination": "Oprocentowanie nominalne przy zerwaniu lokat promocyjnych przed terminem: 0,01% w skali roku."
       },
-      "new_customer_only": "no",
+      "new_customer_only": "unknown",
       "new_funds_only": "yes",
-      "one_time_only": "no",
-      "valid_from": "2026-10-29",
-      "valid_until": "2026-12-08",
+      "one_time_only": "unknown",
+      "valid_from": "2026-12-10",
+      "valid_until": "2027-01-19",
       "unverified_quotes": [
         "cytat „rate” nie jest dosłownym fragmentem strony",
-        "cytat „amounts” nie jest dosłownym fragmentem strony",
-        "cytat „conditions” nie jest dosłownym fragmentem strony"
+        "cytat „amounts” nie jest dosłownym fragmentem strony"
       ]
     }
   ],
   "rejected": [],
   "conflicts": [],
-  "extracted_at": "2026-12-02T00:06:36Z",
+  "extracted_at": "2026-12-10T21:09:09Z",
   "model": "claude-haiku-5-5"
 }

@@ -4,6 +4,7 @@ Nasza strona to erste.pl.
 Poprzedni adres santander.pl docelowo przestanie działać.
 Korzystaj z erste.pl.
 Rozumiem
+Nie połączysz się z nami na video ani na czacie. Mamy przewę techniczną. Przepraszamy za utrudnienia.
 Klient indywidualny
 Erste Platinum
 Private Banking
@@ -25,10 +26,6 @@ Aplikacja Erste
 Poznaj
  aplikację
 Konta bankowe
-Odliczaj z nami dni do Świąt
-Otwieraj okienka w naszym kalendarzu z rabatami
-Sprawdzam
-promocję
 Konta bankowe
 Konta bankowe
 Promocje
@@ -318,10 +315,6 @@ Uruchomi się w nowym oknie
 Wróć
 Szukaj na stronie
 Konta bankowe
-Odliczaj z nami dni do Świąt
-Otwieraj okienka w naszym kalendarzu z rabatami
-Sprawdzam
-promocję
 Konta bankowe
 Konta bankowe
 Promocje

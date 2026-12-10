@@ -5,93 +5,87 @@
   "rejected": [
     {
       "offer": {
-        "product_name": "Lokata na Nowe Środki (edycja 14/2026) - 2 miesiące",
+        "product_name": "Lokata na Nowe Środki (edycja 15/2026) - 2 miesiące",
         "term_value": 2,
         "term_unit": "months",
         "rate_annual": "3",
         "amount_min": "1 000 zł (bankowość internetowa, mobilna, infolinia, strona); 5 000 zł (placówki)",
         "amount_max": "190 000 zł",
-        "account_required": "unknown",
         "early_termination_interest": "unknown",
-        "eligibility_summary": "Nowe środki (nadwyżka ponad stan środków na koniec 9.11.2026 r.), zgody marketingowe, opłacenie lokaty w ciągu 7 dni; maksymalnie 3 lokaty promocyjne w każdym okresie lokowania.",
+        "eligibility_summary": "Nowe środki (nadwyżka ponad stan środków na koniec 7.12.2026 r.); wyrażenie zgód marketingowych; maks. 3 lokaty w okresie lokowania; opłata lokaty w ciągu 7 dni od złożenia wniosku",
         "new_customer_only": "unknown",
         "new_funds_only": "yes",
         "one_time_only": "unknown",
-        "valid_from": "2026-11-13",
-        "valid_until": "2026-12-09",
+        "account_required": "no",
+        "valid_from": "2026-12-10",
+        "valid_until": "2027-01-20",
         "evidence": {
-          "rate": "3% na 2 miesiące, 3,2% na 3 miesiące i 3,5% na 6 miesięcy",
+          "rate": "3% na 2 miesiące",
           "term": "Oprocentowanie w skali roku na 2 miesiące 3%",
-          "amounts": "Kwota maksymalna 190 000 zł. Kwota minimalna w naszych placówkach: 5 000 zł. Kwota minimalna w bankowości internetowej, mobilnej, przez infolinię lub naszą stronę internetową: 1 000 zł",
-          "conditions": "Aby skorzystać z promocji, wyraź zgody marketingowe. Nowe środki to nadwyżka środków pieniężnych ulokowanych przez Ciebie w dniu wpływu środków na lokatę, w stosunku do stanu środków pieniężnych na koniec 9.11.2026 r."
+          "amounts": "Kwota maksymalna 190 000 zł ... Kwota minimalna w naszych placówkach: 5 000 zł ... Kwota minimalna w bankowości internetowej, mobilnej, przez infolinię lub naszą stronę internetową: 1 000 zł",
+          "conditions": "Promocja „Lokata na Nowe Środki” (edycja 15/2026) trwa 10.12.2026 r. do 20.01.2027 r. ... Aby skorzystać z promocji, wyraź zgody marketingowe."
         }
       },
       "reasons": [
-        "kwoty amount_min=1 000 zł (bankowość internetowa, mobilna, infolinia, strona); 5 000 zł (placówki) nie ma na stronie",
-        "cytat „amounts” nie jest dosłownym fragmentem strony",
-        "cytat „conditions” nie jest dosłownym fragmentem strony"
+        "kwoty amount_min=1 000 zł (bankowość internetowa, mobilna, infolinia, strona); 5 000 zł (placówki) nie ma na stronie"
       ]
     },
     {
       "offer": {
-        "product_name": "Lokata na Nowe Środki (edycja 14/2026) - 3 miesiące",
+        "product_name": "Lokata na Nowe Środki (edycja 15/2026) - 3 miesiące",
         "term_value": 3,
         "term_unit": "months",
         "rate_annual": "3,2",
         "amount_min": "1 000 zł (bankowość internetowa, mobilna, infolinia, strona); 5 000 zł (placówki)",
         "amount_max": "190 000 zł",
-        "account_required": "unknown",
         "early_termination_interest": "unknown",
-        "eligibility_summary": "Nowe środki (nadwyżka ponad stan środków na koniec 9.11.2026 r.), zgody marketingowe, opłacenie lokaty w ciągu 7 dni; maksymalnie 3 lokaty promocyjne w każdym okresie lokowania.",
+        "eligibility_summary": "Nowe środki (nadwyżka ponad stan środków na koniec 7.12.2026 r.); wyrażenie zgód marketingowych; maks. 3 lokaty w okresie lokowania; opłata lokaty w ciągu 7 dni od złożenia wniosku",
         "new_customer_only": "unknown",
         "new_funds_only": "yes",
         "one_time_only": "unknown",
-        "valid_from": "2026-11-13",
-        "valid_until": "2026-12-09",
+        "account_required": "no",
+        "valid_from": "2026-12-10",
+        "valid_until": "2027-01-20",
         "evidence": {
           "rate": "3,2% na 3 miesiące",
           "term": "Oprocentowanie w skali roku na 3 miesiące 3,2%",
-          "amounts": "Kwota maksymalna 190 000 zł. Kwota minimalna w naszych placówkach: 5 000 zł. Kwota minimalna w bankowości internetowej, mobilnej, przez infolinię lub naszą stronę internetową: 1 000 zł",
-          "conditions": "Aby skorzystać z promocji, wyraź zgody marketingowe. Nowe środki to nadwyżka środków pieniężnych ulokowanych przez Ciebie w dniu wpływu środków na lokatę, w stosunku do stanu środków pieniężnych na koniec 9.11.2026 r."
+          "amounts": "Kwota maksymalna 190 000 zł ... Kwota minimalna w naszych placówkach: 5 000 zł ... Kwota minimalna w bankowości internetowej, mobilnej, przez infolinię lub naszą stronę internetową: 1 000 zł",
+          "conditions": "Promocja „Lokata na Nowe Środki” (edycja 15/2026) trwa 10.12.2026 r. do 20.01.2027 r. ... Aby skorzystać z promocji, wyraź zgody marketingowe."
         }
       },
       "reasons": [
-        "kwoty amount_min=1 000 zł (bankowość internetowa, mobilna, infolinia, strona); 5 000 zł (placówki) nie ma na stronie",
-        "cytat „amounts” nie jest dosłownym fragmentem strony",
-        "cytat „conditions” nie jest dosłownym fragmentem strony"
+        "kwoty amount_min=1 000 zł (bankowość internetowa, mobilna, infolinia, strona); 5 000 zł (placówki) nie ma na stronie"
       ]
     },
     {
       "offer": {
-        "product_name": "Lokata na Nowe Środki (edycja 14/2026) - 6 miesięcy",
+        "product_name": "Lokata na Nowe Środki (edycja 15/2026) - 6 miesięcy",
         "term_value": 6,
         "term_unit": "months",
         "rate_annual": "3,5",
         "amount_min": "1 000 zł (bankowość internetowa, mobilna, infolinia, strona); 5 000 zł (placówki)",
         "amount_max": "190 000 zł",
-        "account_required": "unknown",
         "early_termination_interest": "unknown",
-        "eligibility_summary": "Nowe środki (nadwyżka ponad stan środków na koniec 9.11.2026 r.), zgody marketingowe, opłacenie lokaty w ciągu 7 dni; maksymalnie 3 lokaty promocyjne w każdym okresie lokowania.",
+        "eligibility_summary": "Nowe środki (nadwyżka ponad stan środków na koniec 7.12.2026 r.); wyrażenie zgód marketingowych; maks. 3 lokaty w okresie lokowania; opłata lokaty w ciągu 7 dni od złożenia wniosku",
         "new_customer_only": "unknown",
         "new_funds_only": "yes",
         "one_time_only": "unknown",
-        "valid_from": "2026-11-13",
-        "valid_until": "2026-12-09",
+        "account_required": "no",
+        "valid_from": "2026-12-10",
+        "valid_until": "2027-01-20",
         "evidence": {
           "rate": "3,5% na 6 miesięcy",
           "term": "Oprocentowanie w skali roku na 6 miesięcy 3,5%",
-          "amounts": "Kwota maksymalna 190 000 zł. Kwota minimalna w naszych placówkach: 5 000 zł. Kwota minimalna w bankowości internetowej, mobilnej, przez infolinię lub naszą stronę internetową: 1 000 zł",
-          "conditions": "Aby skorzystać z promocji, wyraź zgody marketingowe. Nowe środki to nadwyżka środków pieniężnych ulokowanych przez Ciebie w dniu wpływu środków na lokatę, w stosunku do stanu środków pieniężnych na koniec 9.11.2026 r."
+          "amounts": "Kwota maksymalna 190 000 zł ... Kwota minimalna w naszych placówkach: 5 000 zł ... Kwota minimalna w bankowości internetowej, mobilnej, przez infolinię lub naszą stronę internetową: 1 000 zł",
+          "conditions": "Promocja „Lokata na Nowe Środki” (edycja 15/2026) trwa 10.12.2026 r. do 20.01.2027 r. ... Aby skorzystać z promocji, wyraź zgody marketingowe."
         }
       },
       "reasons": [
-        "kwoty amount_min=1 000 zł (bankowość internetowa, mobilna, infolinia, strona); 5 000 zł (placówki) nie ma na stronie",
-        "cytat „amounts” nie jest dosłownym fragmentem strony",
-        "cytat „conditions” nie jest dosłownym fragmentem strony"
+        "kwoty amount_min=1 000 zł (bankowość internetowa, mobilna, infolinia, strona); 5 000 zł (placówki) nie ma na stronie"
       ]
     }
   ],
   "conflicts": [],
-  "extracted_at": "2026-12-09T19:14:20Z",
+  "extracted_at": "2026-12-10T21:09:09Z",
   "model": "claude-haiku-5-5"
 }

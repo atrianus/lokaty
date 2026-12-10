@@ -1,0 +1,36 @@
+{
+  "source_id": "pko-bp-lokata-mobilna",
+  "source_url": "https://www.pkobp.pl/klienci-indywidualni/oszczednosci/lokaty/lokata-mobilna/",
+  "offers": [
+    {
+      "product_name": "Lokata mobilna",
+      "term_value": 3,
+      "term_unit": "months",
+      "rate_annual": "3",
+      "amount_min": "1 tys. zł",
+      "amount_max": "50 tys. zł",
+      "account_required": "unknown",
+      "early_termination_interest": "lose_all",
+      "new_customer_only": "unknown",
+      "new_funds_only": "unknown",
+      "one_time_only": "unknown",
+      "valid_from": null,
+      "valid_until": null,
+      "eligibility_summary": "Możesz mieć 1 aktywną lokatę; osoby, które mają konto wspólne, łącznie mogą mieć tylko 1 lokatę; lokata jest nieodnawialna",
+      "evidence": {
+        "rate": "Zyskaj 3% w skali roku na 3 mies.",
+        "term": "na 3 mies.",
+        "amounts": "Możesz wpłacić od 1 tys. do 50 tys. zł",
+        "conditions": "Możesz mieć 1 aktywną lokatę. Osoby, które mają konto wspólne, łącznie mogą mieć tylko 1 lokatę. Lokata jest nieodnawialna",
+        "early_termination": "Tak, ale wtedy otrzymasz wpłacone pieniądze bez odsetek."
+      },
+      "unverified_quotes": [
+        "cytat „conditions” nie jest dosłownym fragmentem strony"
+      ]
+    }
+  ],
+  "rejected": [],
+  "conflicts": [],
+  "extracted_at": "2026-12-10T21:09:09Z",
+  "model": "claude-haiku-5-5"
+}
