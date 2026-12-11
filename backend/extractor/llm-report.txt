@@ -1,6 +1,4 @@
 - erste-lokata-terminowa: ofert 3, odrzuconych 0, konfliktów 0
-- erste-oprocentowanie: ofert 6, odrzuconych 0, konfliktów 0
-- mbank-promo-3m: ofert 2, odrzuconych 0, konfliktów 0
-- bnp-oszczednosci: ofert 9, odrzuconych 0, konfliktów 0
-- velobank-nowe-srodki: ofert 0, odrzuconych 3, konfliktów 0
-- pko-bp-lokata-mobilna: ofert 1, odrzuconych 0, konfliktów 0
+- erste-oprocentowanie: ofert 7, odrzuconych 0, konfliktów 0
+- santander-consumer-internet: ofert 4, odrzuconych 0, konfliktów 0
+- santander-consumer-oddzial: ofert 3, odrzuconych 0, konfliktów 0

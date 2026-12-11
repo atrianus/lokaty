@@ -1,4 +1,4 @@
-# Synchronizacja ofert 2026-12-10 21:09 UTC
+# Synchronizacja ofert 2026-12-11 22:15 UTC
 
 ## WYMAGA PRZEGLĄDU
 - mbank/promo-3m-intensive: zmiana warunków (valid_from: 2026-10-29 -> 2026-12-10; valid_until: 2026-12-08 -> 2027-01-19); oferta bez zmian

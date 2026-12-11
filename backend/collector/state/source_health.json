@@ -1,25 +1,25 @@
 {
   "ing-lokata-terminowa": {
     "detail": "za mało tekstu (strona wymaga skryptów lub zablokowała pobranie)",
-    "fails": 5,
+    "fails": 6,
     "kind": "other",
     "since": "2026-12-06"
   },
   "ing-oprocentowanie": {
     "detail": "za mało tekstu (strona wymaga skryptów lub zablokowała pobranie)",
-    "fails": 5,
+    "fails": 6,
     "kind": "other",
     "since": "2026-12-06"
   },
   "pko-bp-lokata-mobilna": {
     "detail": "adres przekierowuje na https://www.pkobp.pl/klient-indywidualny/oszczedzanie-inwestycje/lokata-mobilna",
-    "fails": 2,
+    "fails": 3,
     "kind": "moved",
     "since": "2026-12-09"
   },
   "pko-bp-nowe-srodki": {
     "detail": "adres przekierowuje na https://www.pkobp.pl/klient-indywidualny/oszczedzanie-inwestycje/lokata-na-nowe-srodki",
-    "fails": 5,
+    "fails": 6,
     "kind": "moved",
     "since": "2026-12-06"
   }

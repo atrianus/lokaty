@@ -34,7 +34,7 @@
   "availability_rule": "next_business_day",
   "source_url": "https://www.erste.pl/przydatne-informacje/oprocentowanie",
   "retrieved_at": "2026-11-27T21:01:31Z",
-  "last_verified_at": "2026-12-10T21:09:09Z",
+  "last_verified_at": "2026-12-11T22:15:34Z",
   "completeness": "partial",
   "missing": [
     "day_count_rule",
