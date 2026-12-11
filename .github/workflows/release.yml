@@ -68,5 +68,10 @@ jobs:
           TAG: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
           cp android-app/build/outputs/apk/release/*.apk "Piggo-$TAG.apk"
-          gh release create "$TAG" "Piggo-$TAG.apk" --title "Piggo $TAG (wersja testowa)" --prerelease \
-            --notes "Wersja testowa dla testerów. Instrukcja instalacji: docs/INSTALACJA-TESTERZY.md" --target "${{ github.sha }}"
+          # Wydanie mogło już powstać ręcznie (Releases -> Draft a new release): wtedy tylko dołączamy plik.
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "Piggo-$TAG.apk" --clobber
+          else
+            gh release create "$TAG" "Piggo-$TAG.apk" --title "Piggo $TAG (wersja testowa)" --prerelease \
+              --notes "Wersja testowa dla testerów. Instrukcja instalacji: docs/INSTALACJA-TESTERZY.md" --target "${{ github.sha }}"
+          fi
