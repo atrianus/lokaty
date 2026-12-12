@@ -24,8 +24,8 @@
     "notes": [
       "Limit 3 lokat jednocześnie",
       "Wymagane nowe środki względem dnia odniesienia 12.11.2026",
-      "Stawka i daty porównane ze stroną banku 23.11.2026",
-      "actual/365 wg starszych regulaminów PKO; bieżącego regulaminu lokat nie udało się odczytać"
+      "Stawka i daty porównane ze stroną banku 12.12.2026; okres oferowania 15.11-14.12.2026, kolejna edycja po opublikowaniu nowego dnia odniesienia",
+      "actual/365 wg starszych regulaminów PKO; bieżącego regulaminu lokat nie udało się odczytać. Odsetki na koniec umowy, 19% podatku, zerwanie: wpłacona kwota bez odsetek"
     ]
   },
   "early_termination": {
@@ -33,9 +33,9 @@
     "interest_treatment": "lose_all"
   },
   "availability_rule": "next_business_day",
-  "source_url": "https://www.pkobp.pl/klienci-indywidualni/oszczednosci/lokaty/lokata-na-dzien-dobry-dla-nowych-klientow",
-  "retrieved_at": "2026-12-11T22:15:34Z",
-  "last_verified_at": "2026-12-11T22:15:34Z",
+  "source_url": "https://www.pkobp.pl/klient-indywidualny/oszczedzanie-inwestycje/lokata-na-nowe-srodki",
+  "retrieved_at": "2026-12-12T16:30:00Z",
+  "last_verified_at": "2026-12-12T16:30:00Z",
   "completeness": "partial",
   "missing": [
     "amount_max_new_funds_limit"

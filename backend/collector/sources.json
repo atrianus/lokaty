@@ -3,7 +3,7 @@
     {
       "id": "pko-bp-nowe-srodki",
       "bank_id": "pko-bp",
-      "url": "https://www.pkobp.pl/klienci-indywidualni/oszczednosci/lokaty/lokata-na-dzien-dobry-dla-nowych-klientow"
+      "url": "https://www.pkobp.pl/klient-indywidualny/oszczedzanie-inwestycje/lokata-na-nowe-srodki"
     },
     {
       "id": "pekao-standardowa",
@@ -85,7 +85,7 @@
     {
       "id": "pko-bp-lokata-mobilna",
       "bank_id": "pko-bp",
-      "url": "https://www.pkobp.pl/klienci-indywidualni/oszczednosci/lokaty/lokata-mobilna/"
+      "url": "https://www.pkobp.pl/klient-indywidualny/oszczedzanie-inwestycje/lokata-mobilna"
     }
   ]
 }

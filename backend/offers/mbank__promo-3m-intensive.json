@@ -8,26 +8,26 @@
     "unit": "months"
   },
   "interest_type": "at_maturity",
-  "rate_annual": "3.40",
+  "rate_annual": "3.30",
   "tax_timing": "at_end",
   "day_count_rule": "unknown",
   "rounding": {
     "source": "default",
     "mode": "half_up"
   },
-  "valid_from": "2026-10-29",
+  "valid_from": "2026-12-10",
   "conditions": {
     "new_customer_only": "no",
     "new_funds_only": "yes",
     "account_required": "yes",
     "one_time_only": "unknown",
     "notes": [
-      "Wymagane nowe środki względem stanu z 20.10.2026",
+      "Wymagane nowe środki; dzień badania salda: strona podaje 1.12.2026, regulamin 20.10.2026 (niespójne, sprawdź w banku)",
       "Zerwanie: oprocentowanie 0,01% zamiast promocyjnego",
       "Limit łączny lokat promocyjnych 200 000 zł",
-      "Pula promocji 2 mld zł, możliwe wcześniejsze wyczerpanie",
-      "Stawka 3,40% tylko dla posiadaczy mKonta Intensive",
-      "Stawka i daty porównane ze stroną banku 23.11.2026"
+      "Promocja „Lokuj z mBankiem – edycja 11”: przystąpienie do 19.01.2027 lub do wyczerpania puli",
+      "Stawka 3,30% tylko dla posiadaczy mKonta Intensive",
+      "Stawka i daty porównane ze stroną banku 12.12.2026"
     ]
   },
   "early_termination": {
@@ -36,14 +36,14 @@
   },
   "availability_rule": "next_business_day",
   "source_url": "https://www.mbank.pl/indywidualny/inwestycje-i-oszczednosci/lokaty/promocyjna-lokata-na-3msc/",
-  "retrieved_at": "2026-12-08T16:58:32Z",
-  "last_verified_at": "2026-12-08T16:58:32Z",
+  "retrieved_at": "2026-12-12T16:30:00Z",
+  "last_verified_at": "2026-12-12T16:30:00Z",
   "completeness": "partial",
   "missing": [
     "day_count_rule",
     "regulamin_promocji"
   ],
-  "valid_until": "2026-12-08",
+  "valid_until": "2027-01-19",
   "amount_min": "1000",
   "amount_max": "200000"
 }
