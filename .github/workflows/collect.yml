@@ -20,6 +20,13 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Przeglądarka dla stron renderowanych skryptami (tylko gdy są takie źródła)
+        run: |
+          if grep -q '"render": true' backend/collector/sources.json; then
+            pip install playwright
+            playwright install --with-deps chromium
+          fi
+
       - name: Pobierz strony i porównaj z poprzednim dniem
         run: python backend/collector/detect_changes.py
 
@@ -67,6 +74,11 @@ jobs:
               gh issue edit "$n" --body-file issue-body.md
             else
               gh issue create --title "$title" --body-file issue-body.md
+            fi
+          else
+            n=$(gh issue list --state open --search "\"Lokaty: oferty do przeglądu\" in:title" --json number --jq '.[0].number')
+            if [ -n "$n" ]; then
+              gh issue close "$n" --comment "Brak ofert wymagających przeglądu."
             fi
           fi
 
