@@ -36,7 +36,14 @@ def fetch_rendered(url, fetch_robots=None, final_url_sink=None):
         browser = p.chromium.launch()
         try:
             page = browser.new_context(user_agent=USER_AGENT, locale="pl-PL").new_page()
-            page.goto(url, wait_until="networkidle", timeout=45000)
+            # „networkidle” nigdy nie następuje na stronach z ciągłymi skryptami analitycznymi (ING: timeout),
+            # więc czekamy na samą treść, a potem krótko na doładowanie skryptami
+            page.goto(url, wait_until="domcontentloaded", timeout=60000)
+            try:
+                page.wait_for_load_state("load", timeout=20000)
+            except Exception:
+                pass
+            page.wait_for_timeout(4000)
             html = page.content()
             if final_url_sink is not None:
                 final_url_sink[url] = page.url
