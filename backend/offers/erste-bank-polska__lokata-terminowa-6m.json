@@ -35,7 +35,7 @@
   "availability_rule": "next_business_day",
   "source_url": "https://www.erste.pl/klient-indywidualny/oszczednosci-i-inwestycje/lokata-terminowa",
   "retrieved_at": "2026-11-27T21:01:31Z",
-  "last_verified_at": "2026-12-12T17:03:50Z",
+  "last_verified_at": "2026-12-12T17:10:41Z",
   "completeness": "partial",
   "missing": [
     "day_count_rule",

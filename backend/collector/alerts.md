@@ -3,8 +3,8 @@
 Poniższe strony przestały umożliwiać pobranie aktualnej oferty. Znajdź nowy adres strony z lokatami banku
 i podmień `url` w `backend/collector/sources.json` (oraz `source_url` w ofertach tego banku).
 
-- **ing-bsk** (`ing-lokata-terminowa`), od 2026-12-06, kolejny dzień z rzędu: 8. za mało tekstu (strona wymaga skryptów lub zablokowała pobranie). Adres: https://www.ing.pl/indywidualni/inwestycje-i-oszczednosci/lokata-terminowa
-- **ing-bsk** (`ing-oprocentowanie`), od 2026-12-06, kolejny dzień z rzędu: 8. za mało tekstu (strona wymaga skryptów lub zablokowała pobranie). Adres: https://www.ing.pl/indywidualni/tabele-i-regulaminy/oprocentowanie/rachunki-oszczednosciowe-lokaty
+- **ing-bsk** (`ing-lokata-terminowa`), od 2026-12-06, kolejny dzień z rzędu: 9. za mało tekstu (strona wymaga skryptów lub zablokowała pobranie). Adres: https://www.ing.pl/indywidualni/inwestycje-i-oszczednosci/lokata-terminowa
+- **ing-bsk** (`ing-oprocentowanie`), od 2026-12-06, kolejny dzień z rzędu: 9. za mało tekstu (strona wymaga skryptów lub zablokowała pobranie). Adres: https://www.ing.pl/indywidualni/tabele-i-regulaminy/oprocentowanie/rachunki-oszczednosciowe-lokaty
 
 ## Propozycje nowych adresów
 

@@ -1,11 +1,11 @@
-# Raport zmian ofert (2026-12-12 17:03 UTC)
+# Raport zmian ofert (2026-12-12 17:10 UTC)
 
 - **changed** `pekao-standardowa` (pekao): a5912b195d2d
 - **changed** `velobank-nowe-srodki` (velobank): f443ab595a28
 - **changed** `santander-consumer-internet` (santander-consumer-bank): be189e54b8b1
 - **changed** `santander-consumer-oddzial` (santander-consumer-bank): c5dde3c33d9d
-- **error** `ing-lokata-terminowa` (ing-bsk): za mało tekstu (strona wymaga skryptów lub zablokowała pobranie)
-- **error** `ing-oprocentowanie` (ing-bsk): za mało tekstu (strona wymaga skryptów lub zablokowała pobranie)
+- **error** `ing-lokata-terminowa` (ing-bsk): za mało tekstu (81 znaków: 'Request unsuccessful. Incapsula incident ID: 958000140238195003-96912067331490725'); strona wymaga skryptów lub zablokowała pobranie
+- **error** `ing-oprocentowanie` (ing-bsk): za mało tekstu (82 znaków: 'Request unsuccessful. Incapsula incident ID: 958000140238201413-175267925966324653'); strona wymaga skryptów lub zablokowała pobranie
 - **unchanged** `pko-bp-nowe-srodki` (pko-bp): 9a9c383a52ab
 - **unchanged** `erste-lokata-terminowa` (erste-bank-polska): 144284a5a0c8
 - **unchanged** `erste-oprocentowanie` (erste-bank-polska): 318f4c424970
