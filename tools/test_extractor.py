@@ -198,11 +198,11 @@ class LlmTest(unittest.TestCase):
         self.assertEqual(len(res["offers"]), 1)
 
     def test_dwie_oferty_na_ten_sam_termin_nie_daja_falszywego_konfliktu(self):
-        """Regresja z 27.11.2026: mBank ma 3,40% i 3,00% na 3 mies."""
+        """Regresja z 27.11.2026: mBank ma dwie stawki na ten sam termin (dziś 3,30% i 3,10% w edycji 11)."""
         text = page("mbank-promo-3m")
         mk = lambda r: {"product_name": "x", "term_value": 3, "term_unit": "months", "rate_annual": r,
-                        "evidence": {"rate": "3,40% w skali roku", "term": "3 miesiące"}}
-        res = llm_extract.process_page("mbank-promo-3m", {"url": "u"}, text, [mk("3,40"), mk("3,00")])
+                        "evidence": {"rate": "3,30% w skali roku", "term": "3 miesiące"}}
+        res = llm_extract.process_page("mbank-promo-3m", {"url": "u"}, text, [mk("3,30"), mk("3,10")])
         self.assertEqual(res["conflicts"], [])
 
     def test_stawka_modelu_inna_niz_u_parsera_to_konflikt(self):

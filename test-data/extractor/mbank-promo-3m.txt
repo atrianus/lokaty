@@ -12,7 +12,7 @@ Inwestycje i oszczędności
 Lokaty
 promocyjna lokata na 3msc
 promocja
-lokata na nowe środki do 3,4%
+lokata na nowe środki do 3,3%
 Oszczędzaj na różne przyszłości.
 załóż lokatę
 wypełniając wniosek w serwisie transakcyjnym
@@ -30,14 +30,14 @@ dokumenty
 promocyjne oprocentowanie
 3
 ,
-40
+30
 %
 w skali roku
 jeśli masz mKonto
 Intensive
 3
 ,
-00
+10
 %
 w skali roku
 jeśli masz inne konto (np. eKonto)
@@ -63,7 +63,7 @@ Brak maksymalnej liczby lokat
 maksymalna kwota wszystkich lokat, które możesz założyć w ramach promocji: 200 000 złotych. W ramach promocji możesz założyć tyle lokat, ile chcesz, o ile nie przekroczysz powyższej kwoty maksymalnej.
 czym są nowe środki
 Nowe środki, które możesz przeznaczyć na założenie lokaty to różnica między sumą Twoich pieniędzy w dniu, w którym zakładasz lokatę, a sumą Twoich pieniędzy w dniu sprawdzania salda czyli
-20.10.2026
+1.12.2026
 r.
 Zobacz na przykładzie jak to działa:
 1
@@ -151,7 +151,7 @@ Wzór umowy o prowadzenie bankowych rachunków dla osób fizycznych
 Regulamin otwierania i prowadzenia rachunków terminowych lokat oszczędnościowych dla osób fizycznych w ramach bankowości detalicznej mBanku S.A.
 pokaż więcej
 Po kliknięciu treść rozwinie się powyżej
-Regulamin promocji „Lokuj z mBankiem – edycja 10” obowiązuje od 29.10.2026 r. i nie dłużej niż do 15.03.2027 r.
+Regulamin promocji „Lokuj z mBankiem – edycja 11” obowiązuje od 10.12.2026 r. i nie dłużej niż do 26.04.2027 r.
 to może Cię zainteresować
 promocja
 premium
@@ -160,16 +160,22 @@ Intensive
 nawet
 1000 zł
 i
-5,5%
+6%
 w skali roku na oszczędnościach do 200 000 zł
 platynowa
 karta wielowalutowa
-Visa
-Świat
-Intensive
+mBank Świat
 sprawdź
 informacje o koncie
 Intensive
+nota prawna
+promocja
+Lokata z funduszem
+do 7,2%
+na lokacie z funduszem
+połącz atrakcyjne oprocentowanie lokaty na 12 miesięcy z możliwościami inwestycji
+sprawdź
+informacje o lokacie z funduszem
 nota prawna
 eKonto oszczędnościowe
 wygodna forma oszczędzania na co dzień
@@ -177,14 +183,14 @@ oprocentowanie do 0,1%
 sprawdź
 informacje o koncie oszczędnościowym
 nota prawna
-To nie jest oferta. Promocja „Lokuj z mBankiem – edycja 10” trwa od 29.10.2026 r. do dnia zakończenia ostatniej lokaty założonej w ramach promocji, nie dłużej niż do 15.03.2027 r. Do promocji możesz przystąpić do 08.12.2026 r. lub do wyczerpania puli kwoty lokat promocyjnych. Aby skorzystać z promocji spełnij te warunki: 1. Jesteś klientem mBanku 2. Przelejesz lub wpłacisz do mBanku Nowe środki, które mają być przeznaczone na założenie lokaty promocyjnej 3. Złożysz promocyjny wniosek o lokatę promocyjną. 4. Zaakceptujesz treść Regulaminu na wniosku o lokatę promocyjną. Nowe środki to różnica pomiędzy kwotami A i B, gdzie A - to suma Twoich pieniędzy w dniu, w którym składasz wniosek o lokatę promocyjną B - to suma Twoich pieniędzy w dniu 20.10.2026 r. W kwotach A i B uwzględniamy pieniądze w złotych polskich na rachunkach osobistych, oszczędnościowych i lokatach. Informację o kwocie nowych środków, sprawdzisz na wniosku o lokatę promocyjną. Każda otwarta lokata promocyjna zmniejsza kwotę Nowych środków. Lokatę promocyjną może otworzyć tylko Posiadacz rachunku osobistego czyli rachunku oszczędnościowo-rozliczeniowego w mBanku, dla osób fizycznych, na którym przede wszystkim przechowuje pieniądze i z którego zleca swoje płatności. Jeśli spełnisz warunki promocji, oprocentowanie lokaty promocyjnej, którą założyłeś w ramach promocji, wyniesie: • 3,40% w skali roku - jeśli w chwili składania wniosku o lokatę promocyjną jesteś posiadaczem lub współposiadaczem mKonta
+To nie jest oferta. Promocja „Lokuj z mBankiem – edycja 11” trwa od 10.12.2026 r. do dnia zakończenia ostatniej lokaty założonej w ramach promocji, nie dłużej niż do 26.10.2027 r. Do promocji możesz przystąpić do 19.01.2027 r. lub do wyczerpania puli kwoty lokat promocyjnych. Aby skorzystać z promocji spełnij te warunki: 1. Jesteś klientem mBanku 2. Przelejesz lub wpłacisz do mBanku Nowe środki, które mają być przeznaczone na założenie lokaty promocyjnej 3. Złożysz promocyjny wniosek o lokatę promocyjną. 4. Zaakceptujesz treść Regulaminu na wniosku o lokatę promocyjną. Nowe środki to różnica pomiędzy kwotami A i B, gdzie A - to suma Twoich pieniędzy w dniu, w którym składasz wniosek o lokatę promocyjną B - to suma Twoich pieniędzy w dniu 20.10.2026 r. W kwotach A i B uwzględniamy pieniądze w złotych polskich na rachunkach osobistych, oszczędnościowych i lokatach. Informację o kwocie nowych środków, sprawdzisz na wniosku o lokatę promocyjną. Każda otwarta lokata promocyjna zmniejsza kwotę Nowych środków. Lokatę promocyjną może otworzyć tylko Posiadacz rachunku osobistego czyli rachunku oszczędnościowo-rozliczeniowego w mBanku, dla osób fizycznych, na którym przede wszystkim przechowuje pieniądze i z którego zleca swoje płatności. Jeśli spełnisz warunki promocji, oprocentowanie lokaty promocyjnej, którą założyłeś w ramach promocji, wyniesie: • 3,30% w skali roku - jeśli w chwili składania wniosku o lokatę promocyjną jesteś posiadaczem lub współposiadaczem mKonta
 Intensive
-, 3,00% w skali roku – jeśli w chwili składania wniosku o lokatę promocyjną nie jesteś posiadaczem lub współposiadaczem mKonta
+, 3,10% w skali roku – jeśli w chwili składania wniosku o lokatę promocyjną nie jesteś posiadaczem lub współposiadaczem mKonta
 Intensive
 . Aby otrzymać promocyjne oprocentowanie, załóż 3 miesięczną lokatę promocyjną w polskich złotych na minimalną kwotę jednej lokaty 1 000 PLN. Maksymalna kwota wszystkich lokat promocyjnych, które możesz założyć w ramach promocji: 200 000 PLN. Jeśli masz konto indywidualne, to możesz wykorzystać cały limit kwoty maksymalnej. Jeśli masz konto wspólne, to limit kwoty maksymalnej jest wspólny dla wszystkich współposiadaczy wspólnego rachunku osobistego o konkretnym numerze. W ramach promocji możesz założyć tyle lokat promocyjnych, ile chcesz, o ile nie przekroczysz kwoty maksymalnej. Oprocentowanie nominalne przy zerwaniu lokat promocyjnych przed terminem: 0,01% w skali roku. Lokata promocyjna może zostać otwarta wyłącznie w okresie trwania promocji. Kwota lokat promocyjnych dostępnych w ramach promocji jest ograniczona i wynosi łącznie 2 mld PLN dla wszystkich Uczestników promocji. Gdy kwota lokat promocyjnych dostępnych w ramach promocji osiągnie poziom niższy niż 50 mln PLN oraz ulegnie wyczerpaniu, przekażemy o tym informację na stronie:
 www.mbank.pl/indywidualny/inwestycje-i-oszczednosci/lokaty/promocyjna-lokata-na-3msc/
 .
-Jeśli otworzysz lokatę promocyjną w dniu publikacji informacji o wyczerpaniu puli lokat promocyjnych na stronie internetowej, lokata będzie uruchomiona na warunkach promocyjnych, a ten dzień będzie ostatnim dniem obowiązywania promocji. Szczegółowe warunki uczestnictwa w promocji oraz warunki otrzymania nagrody opisaliśmy w Regulaminie promocji „Lokuj z mBankiem – edycja 10” zamieszczonym na stronie:
+Jeśli otworzysz lokatę promocyjną w dniu publikacji informacji o wyczerpaniu puli lokat promocyjnych na stronie internetowej, lokata będzie uruchomiona na warunkach promocyjnych, a ten dzień będzie ostatnim dniem obowiązywania promocji. Szczegółowe warunki uczestnictwa w promocji oraz warunki otrzymania nagrody opisaliśmy w Regulaminie promocji „Lokuj z mBankiem – edycja 11” zamieszczonym na stronie:
 https://www.mbank.pl/indywidualny/inwestycje-i-oszczednosci/lokaty/promocyjna-lokata-na-3msc/
 i
 https://www.mbank.pl/pomoc/dokumenty/oferta-indywidualna/promocje/
