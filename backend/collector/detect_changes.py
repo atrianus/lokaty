@@ -107,7 +107,7 @@ def check_ex(source, state_dir, fetcher=fetch):
 def _compare(source, state_dir, text):
     path = state_dir / f"{source['id']}.txt"
     if len(text) < 200:
-        return "error", "za mało tekstu (strona wymaga skryptów lub zablokowała pobranie)"
+        return "error", f"za mało tekstu ({len(text)} znaków: {text[:150]!r}); strona wymaga skryptów lub zablokowała pobranie"
     old = path.read_text(encoding="utf-8") if path.exists() else None
     path.write_text(text, encoding="utf-8")
     if old is None:
