@@ -68,6 +68,11 @@ jobs:
             else
               gh issue create --title "$title" --body-file issue-body.md
             fi
+          else
+            n=$(gh issue list --state open --search "\"Lokaty: oferty do przeglądu\" in:title" --json number --jq '.[0].number')
+            if [ -n "$n" ]; then
+              gh issue close "$n" --comment "Brak ofert wymagających przeglądu."
+            fi
           fi
 
       - name: Zgłoś właścicielowi zmianę adresu strony banku (Issue)

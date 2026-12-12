@@ -23,16 +23,6 @@
       "url": "https://www.erste.pl/przydatne-informacje/oprocentowanie"
     },
     {
-      "id": "ing-lokata-terminowa",
-      "bank_id": "ing-bsk",
-      "url": "https://www.ing.pl/indywidualni/inwestycje-i-oszczednosci/lokata-terminowa"
-    },
-    {
-      "id": "ing-oprocentowanie",
-      "bank_id": "ing-bsk",
-      "url": "https://www.ing.pl/indywidualni/tabele-i-regulaminy/oprocentowanie/rachunki-oszczednosciowe-lokaty"
-    },
-    {
       "id": "mbank-promo-3m",
       "bank_id": "mbank",
       "url": "https://www.mbank.pl/indywidualny/inwestycje-i-oszczednosci/lokaty/promocyjna-lokata-na-3msc/"
