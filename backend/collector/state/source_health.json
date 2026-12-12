@@ -1,26 +1,14 @@
 {
   "ing-lokata-terminowa": {
-    "detail": "za mało tekstu (strona wymaga skryptów lub zablokowała pobranie)",
-    "fails": 6,
+    "detail": "TimeoutError: Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://www.ing.pl/indywidualni/inwestycje-i-oszczednosci/lokata-terminowa\", waiting until \"networkidle\"\n",
+    "fails": 7,
     "kind": "other",
     "since": "2026-12-06"
   },
   "ing-oprocentowanie": {
-    "detail": "za mało tekstu (strona wymaga skryptów lub zablokowała pobranie)",
-    "fails": 6,
+    "detail": "TimeoutError: Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://www.ing.pl/indywidualni/tabele-i-regulaminy/oprocentowanie/rachunki-oszczednosciowe-lokaty\", waiting until \"networkidle\"\n",
+    "fails": 7,
     "kind": "other",
-    "since": "2026-12-06"
-  },
-  "pko-bp-lokata-mobilna": {
-    "detail": "adres przekierowuje na https://www.pkobp.pl/klient-indywidualny/oszczedzanie-inwestycje/lokata-mobilna",
-    "fails": 3,
-    "kind": "moved",
-    "since": "2026-12-09"
-  },
-  "pko-bp-nowe-srodki": {
-    "detail": "adres przekierowuje na https://www.pkobp.pl/klient-indywidualny/oszczedzanie-inwestycje/lokata-na-nowe-srodki",
-    "fails": 6,
-    "kind": "moved",
     "since": "2026-12-06"
   }
 }

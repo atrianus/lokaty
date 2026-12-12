@@ -35,8 +35,8 @@
   },
   "availability_rule": "next_business_day",
   "source_url": "https://www.aliorbank.pl/klienci-indywidualni/oszczednosci/lokata-na-nowe-srodki.html",
-  "retrieved_at": "2026-12-11T22:15:34Z",
-  "last_verified_at": "2026-12-11T22:15:34Z",
+  "retrieved_at": "2026-12-12T16:51:17Z",
+  "last_verified_at": "2026-12-12T16:51:17Z",
   "completeness": "partial",
   "missing": [
     "day_count_rule",

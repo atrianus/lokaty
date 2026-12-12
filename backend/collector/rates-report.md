@@ -1,7 +1,5 @@
 # Kontrola stawek ofert
 
-- **missing** `mbank/promo-3m-intensive` (verified): stawki 3.40% nie ma na stronie; na stronie: 0,01%, 0,1%, 3,10%, 3,3%, 6%, 7,2%, 10%, 30%
-- **missing** `mbank/promo-3m-standard` (verified): stawki 3.00% nie ma na stronie; na stronie: 0,01%, 0,1%, 3,10%, 3,3%, 6%, 7,2%, 10%, 30%
 - **missing** `mbank/promocyjna-3m-inne-konto` (draft): stawki 3.00% nie ma na stronie; na stronie: 0,01%, 0,1%, 3,10%, 3,3%, 6%, 7,2%, 10%, 30%
 - **missing** `mbank/promocyjna-3m-mkonto-intensive` (draft): stawki 3.40% nie ma na stronie; na stronie: 0,01%, 0,1%, 3,10%, 3,3%, 6%, 7,2%, 10%, 30%
 - **no_page** `credit-agricole/nowe-pieniadze-180d` (verified): brak zapisanej strony źródłowej
@@ -28,6 +26,8 @@
 - **ok** `erste-bank-polska/lokata-terminowa-3m` (verified): stawka 1.00% jest na stronie
 - **ok** `erste-bank-polska/lokata-terminowa-6m` (verified): stawka 1.25% jest na stronie
 - **ok** `erste-bank-polska/lokata-z-funduszem-3m` (verified): stawka 5.50% jest na stronie
+- **ok** `mbank/promo-3m-intensive` (verified): stawka 3.30% jest na stronie
+- **ok** `mbank/promo-3m-standard` (verified): stawka 3.10% jest na stronie
 - **ok** `millennium/lokata-mobilna-3m` (verified): stawka 3.00% jest na stronie
 - **ok** `millennium/lokata-na-nowe-srodki-3m` (verified): stawka 3.40% jest na stronie
 - **ok** `pekao/lokuj-z-nami-7` (verified): stawka 4.20% jest na stronie

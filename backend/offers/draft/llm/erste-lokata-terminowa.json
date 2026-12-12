@@ -9,7 +9,7 @@
       "rate_annual": "1,00",
       "account_required": "unknown",
       "amount_min": "1000 zł",
-      "amount_max": "1 mln zł",
+      "amount_max": "1 mln zł (bankowość internetowa i aplikacja Erste; w placówce brak limitu wpłaty)",
       "early_termination_interest": "lose_all",
       "eligibility_summary": null,
       "new_customer_only": "unknown",
@@ -19,14 +19,11 @@
       "valid_until": null,
       "evidence": {
         "rate": "3 miesiące 1,00%",
-        "term": "Okres 3 miesiące",
+        "term": "Wybierasz czas trwania lokaty na 3, 6, 12 miesięcy",
         "amounts": "Kwota minimalna 1000 zł. Kwota maksymalna w bankowości internetowej Erste i aplikacja Erste 1 mln zł; w placówce brak limitu wpłaty.",
-        "conditions": "Stawki oprocentowania podane są w skali rocznej.",
-        "early_termination": "Jeśli potrzebujesz wcześniej wypłacić pieniądze, możesz zakończyć lokatę, nie otrzymasz wtedy odsetek."
-      },
-      "unverified_quotes": [
-        "cytat „term” nie jest dosłownym fragmentem strony"
-      ]
+        "early_termination": "Jeśli potrzebujesz wcześniej wypłacić pieniądze, możesz zakończyć lokatę, nie otrzymasz wtedy odsetek.",
+        "conditions": "Stawki oprocentowania podane są w skali rocznej."
+      }
     },
     {
       "product_name": "Lokata terminowa",
@@ -35,7 +32,7 @@
       "rate_annual": "1,25",
       "account_required": "unknown",
       "amount_min": "1000 zł",
-      "amount_max": "1 mln zł",
+      "amount_max": "1 mln zł (bankowość internetowa i aplikacja Erste; w placówce brak limitu wpłaty)",
       "early_termination_interest": "lose_all",
       "eligibility_summary": null,
       "new_customer_only": "unknown",
@@ -45,14 +42,11 @@
       "valid_until": null,
       "evidence": {
         "rate": "6 miesięcy 1,25%",
-        "term": "Okres 6 miesięcy",
+        "term": "Wybierasz czas trwania lokaty na 3, 6, 12 miesięcy",
         "amounts": "Kwota minimalna 1000 zł. Kwota maksymalna w bankowości internetowej Erste i aplikacja Erste 1 mln zł; w placówce brak limitu wpłaty.",
-        "conditions": "Stawki oprocentowania podane są w skali rocznej.",
-        "early_termination": "Jeśli potrzebujesz wcześniej wypłacić pieniądze, możesz zakończyć lokatę, nie otrzymasz wtedy odsetek."
-      },
-      "unverified_quotes": [
-        "cytat „term” nie jest dosłownym fragmentem strony"
-      ]
+        "early_termination": "Jeśli potrzebujesz wcześniej wypłacić pieniądze, możesz zakończyć lokatę, nie otrzymasz wtedy odsetek.",
+        "conditions": "Stawki oprocentowania podane są w skali rocznej."
+      }
     },
     {
       "product_name": "Lokata terminowa",
@@ -61,7 +55,7 @@
       "rate_annual": "1,50",
       "account_required": "unknown",
       "amount_min": "1000 zł",
-      "amount_max": "1 mln zł",
+      "amount_max": "1 mln zł (bankowość internetowa i aplikacja Erste; w placówce brak limitu wpłaty)",
       "early_termination_interest": "lose_all",
       "eligibility_summary": null,
       "new_customer_only": "unknown",
@@ -71,18 +65,15 @@
       "valid_until": null,
       "evidence": {
         "rate": "12 miesięcy 1,50%",
-        "term": "Okres 12 miesięcy",
+        "term": "Wybierasz czas trwania lokaty na 3, 6, 12 miesięcy",
         "amounts": "Kwota minimalna 1000 zł. Kwota maksymalna w bankowości internetowej Erste i aplikacja Erste 1 mln zł; w placówce brak limitu wpłaty.",
-        "conditions": "Stawki oprocentowania podane są w skali rocznej.",
-        "early_termination": "Jeśli potrzebujesz wcześniej wypłacić pieniądze, możesz zakończyć lokatę, nie otrzymasz wtedy odsetek."
-      },
-      "unverified_quotes": [
-        "cytat „term” nie jest dosłownym fragmentem strony"
-      ]
+        "early_termination": "Jeśli potrzebujesz wcześniej wypłacić pieniądze, możesz zakończyć lokatę, nie otrzymasz wtedy odsetek.",
+        "conditions": "Stawki oprocentowania podane są w skali rocznej."
+      }
     }
   ],
   "rejected": [],
   "conflicts": [],
-  "extracted_at": "2026-12-11T22:15:34Z",
+  "extracted_at": "2026-12-12T16:51:17Z",
   "model": "claude-haiku-5-5"
 }
