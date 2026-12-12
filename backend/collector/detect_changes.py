@@ -90,6 +90,9 @@ def check(source, state_dir, fetcher=fetch):
 def check_ex(source, state_dir, fetcher=fetch):
     """Jak check, plus trzeci element: diagnoza problemu z adresem (diagnose) albo None."""
     FINAL_URL.pop(source["url"], None)
+    if source.get("render") and fetcher is fetch:  # strona renderowana skryptami: przeglądarka (render_fetch.py)
+        import render_fetch
+        fetcher = lambda url: render_fetch.fetch_rendered(url, final_url_sink=FINAL_URL)
     try:
         text = html_to_text(fetcher(source["url"]))
     except Exception as e:  # jedna strona nie może zatrzymać reszty
