@@ -34,7 +34,7 @@
   "availability_rule": "next_business_day",
   "source_url": "https://www.bankmillennium.pl/klienci-indywidualni/produkty-oszczednosciowe/lokaty",
   "retrieved_at": "2026-12-05T14:30:00Z",
-  "last_verified_at": "2026-12-12T16:51:17Z",
+  "last_verified_at": "2026-12-12T17:03:50Z",
   "completeness": "partial",
   "missing": [
     "valid_until",

@@ -1,13 +1,13 @@
 {
   "ing-lokata-terminowa": {
-    "detail": "TimeoutError: Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://www.ing.pl/indywidualni/inwestycje-i-oszczednosci/lokata-terminowa\", waiting until \"networkidle\"\n",
-    "fails": 7,
+    "detail": "za mało tekstu (strona wymaga skryptów lub zablokowała pobranie)",
+    "fails": 8,
     "kind": "other",
     "since": "2026-12-06"
   },
   "ing-oprocentowanie": {
-    "detail": "TimeoutError: Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://www.ing.pl/indywidualni/tabele-i-regulaminy/oprocentowanie/rachunki-oszczednosciowe-lokaty\", waiting until \"networkidle\"\n",
-    "fails": 7,
+    "detail": "za mało tekstu (strona wymaga skryptów lub zablokowała pobranie)",
+    "fails": 8,
     "kind": "other",
     "since": "2026-12-06"
   }
