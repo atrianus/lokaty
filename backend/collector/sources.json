@@ -76,19 +76,6 @@
       "id": "pko-bp-lokata-mobilna",
       "bank_id": "pko-bp",
       "url": "https://www.pkobp.pl/klient-indywidualny/oszczedzanie-inwestycje/lokata-mobilna"
-    },
-    {
-      "id": "ing-lokata-terminowa",
-      "bank_id": "ing-bsk",
-      "url": "https://www.ing.pl/indywidualni/inwestycje-i-oszczednosci/lokata-terminowa",
-      "render": true,
-      "note": "strona renderowana skryptami; pobierana przeglądarką, o ile robots.txt pozwala"
-    },
-    {
-      "id": "ing-oprocentowanie",
-      "bank_id": "ing-bsk",
-      "url": "https://www.ing.pl/indywidualni/tabele-i-regulaminy/oprocentowanie/rachunki-oszczednosciowe-lokaty",
-      "render": true
     }
   ]
 }
