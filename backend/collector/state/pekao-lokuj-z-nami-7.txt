@@ -247,12 +247,12 @@ Konto walutowe
 Kantor Pekao24
 Inwestycje
 Pokaż Inwestycje
+OKI
 Lokata do 6,0% z Funduszem
 Lokata inwestująca
 Świat Inwestycji Premium II
 Fundusze Pekao TFI
 Usługi maklerskie
-Program Akumulacji Kapitału PRO
 Rachunki i karty
 Pokaż Rachunki i karty
 Konto Private Banking
@@ -476,12 +476,12 @@ Oferta walutowa
 Konto walutowe
 Kantor Pekao24
 Inwestycje
+OKI
 Lokata do 6,0% z Funduszem
 Lokata inwestująca
 Świat Inwestycji Premium II
 Fundusze Pekao TFI
 Usługi maklerskie
-Program Akumulacji Kapitału PRO
 Kontakt z nami
 Bankowość Prywatna
 Rachunki i karty
