@@ -215,6 +215,19 @@ Sprawdź
 Twoja Lokata na nowe środki: /klienci-indywidualni/oszczednosci-i-inwestycje/lokata-twoja
 Załóź lokatę
 Twoja Lokata na nowe środki: https://goonline.bnpparibas.pl/#!/login
+1%
+Lokata GOmobile
+1%
+w skali roku na 5 miesięcy do 50 000 zł.
+Sprawdź
+Lokata GOmobile: /klienci-indywidualni/oszczednosci-i-inwestycje/lokata-gomobile
+POBIERZ APLIKACJĘ
+Lokata GOmobile: https://play.google.com/store/apps/details?id=com.finanteq.finance.bgz&pli=1
+Dostępny w:
+Sprawdź
+Lokata GOmobile: /klienci-indywidualni/oszczednosci-i-inwestycje/lokata-gomobile
+POBIERZ APLIKACJĘ
+Lokata GOmobile: https://play.google.com/store/apps/details?id=com.finanteq.finance.bgz&pli=1
 do
 3%
 Lokata na Nowe Środki
@@ -250,19 +263,6 @@ Sprawdź
 Lokata Dynamiczny Zysk: /klienci-indywidualni/oszczednosci-i-inwestycje/lokata-progresywna
 POBIERZ APLIKACJĘ
 Lokata Dynamiczny Zysk: https://play.google.com/store/apps/details?id=com.finanteq.finance.bgz&pli=1
-1,25%
-Lokata GOmobile
-1,25%
-w skali roku na 5 miesięcy do 50 000 zł.
-Sprawdź
-Lokata GOmobile: /klienci-indywidualni/oszczednosci-i-inwestycje/lokata-gomobile
-POBIERZ APLIKACJĘ
-Lokata GOmobile: https://play.google.com/store/apps/details?id=com.finanteq.finance.bgz&pli=1
-Dostępny w:
-Sprawdź
-Lokata GOmobile: /klienci-indywidualni/oszczednosci-i-inwestycje/lokata-gomobile
-POBIERZ APLIKACJĘ
-Lokata GOmobile: https://play.google.com/store/apps/details?id=com.finanteq.finance.bgz&pli=1
 Lokata standardowa walutowa w USD
 0,01%
 w skali roku na 3, 6 lub 12 miesięcy od 1 000 USD.

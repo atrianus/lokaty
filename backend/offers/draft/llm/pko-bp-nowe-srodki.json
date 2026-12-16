@@ -1,6 +1,6 @@
 {
   "source_id": "pko-bp-nowe-srodki",
-  "source_url": "https://www.pkobp.pl/klienci-indywidualni/oszczednosci/lokaty/lokata-na-dzien-dobry-dla-nowych-klientow",
+  "source_url": "https://www.pkobp.pl/klient-indywidualny/oszczedzanie-inwestycje/lokata-na-nowe-srodki",
   "offers": [
     {
       "product_name": "Lokata na nowe środki",
@@ -9,19 +9,19 @@
       "rate_annual": "3,3",
       "amount_min": "1 tys. zł",
       "amount_max": "250 tys. zł",
-      "account_required": "unknown",
+      "account_required": "yes",
       "early_termination_interest": "lose_all",
-      "eligibility_summary": "Lokata dla nowych środków; możesz mieć 3 takie lokaty równocześnie; lokatę otworzysz tylko ze swojego konta; nie możesz wypłacać pieniędzy z lokaty, a zerwanie lokaty oznacza brak odsetek.",
       "new_customer_only": "unknown",
       "new_funds_only": "yes",
       "one_time_only": "unknown",
-      "valid_from": "2026-11-15",
-      "valid_until": "2026-12-14",
+      "valid_from": "2026-12-15",
+      "valid_until": "2027-01-14",
+      "eligibility_summary": "Lokatę otworzysz tylko ze swojego konta; możesz mieć 3 aktywne lokaty jednocześnie; kwota ograniczona limitem nowych środków.",
       "evidence": {
         "rate": "3,3% w skali roku na 3 mies.",
         "term": "na 3 mies. lub",
         "amounts": "Na każdą lokatę wpłacisz od 1 tys. zł do maks. 250 tys. zł – do limitu nowych środków",
-        "conditions": "Możesz mieć 3 takie lokaty równocześnie. Masz stałe oprocentowanie w okresie umownym",
+        "conditions": "Zaloguj się i otwórz / Nie masz u nas konta? / Okres oferowania 15.12.2026-14.01.2027 r.",
         "early_termination": "Tak, ale wtedy otrzymasz wpłacone pieniądze bez odsetek."
       },
       "unverified_quotes": [
@@ -35,19 +35,19 @@
       "rate_annual": "3,4",
       "amount_min": "1 tys. zł",
       "amount_max": "250 tys. zł",
-      "account_required": "unknown",
+      "account_required": "yes",
       "early_termination_interest": "lose_all",
-      "eligibility_summary": "Lokata dla nowych środków; możesz mieć 3 takie lokaty równocześnie; lokatę otworzysz tylko ze swojego konta; nie możesz wypłacać pieniędzy z lokaty, a zerwanie lokaty oznacza brak odsetek.",
       "new_customer_only": "unknown",
       "new_funds_only": "yes",
       "one_time_only": "unknown",
-      "valid_from": "2026-11-15",
-      "valid_until": "2026-12-14",
+      "valid_from": "2026-12-15",
+      "valid_until": "2027-01-14",
+      "eligibility_summary": "Lokatę otworzysz tylko ze swojego konta; możesz mieć 3 aktywne lokaty jednocześnie; kwota ograniczona limitem nowych środków.",
       "evidence": {
         "rate": "3,4% w skali roku na 6 mies.",
         "term": "na 6 mies.",
         "amounts": "Na każdą lokatę wpłacisz od 1 tys. zł do maks. 250 tys. zł – do limitu nowych środków",
-        "conditions": "Możesz mieć 3 takie lokaty równocześnie. Masz stałe oprocentowanie w okresie umownym",
+        "conditions": "Okres oferowania 15.12.2026-14.01.2027 r. / Lokatę otworzysz tylko ze swojego konta",
         "early_termination": "Tak, ale wtedy otrzymasz wpłacone pieniądze bez odsetek."
       },
       "unverified_quotes": [
@@ -57,6 +57,6 @@
   ],
   "rejected": [],
   "conflicts": [],
-  "extracted_at": "2026-11-27T21:01:31Z",
+  "extracted_at": "2026-12-16T01:27:47Z",
   "model": "claude-haiku-5-5"
 }
