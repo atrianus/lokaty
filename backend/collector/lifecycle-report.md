@@ -1,4 +1,4 @@
-# Cykl życia ofert (2026-12-16)
+# Cykl życia ofert (2026-12-17)
 
 Aplikacja ostrzega użytkowników o ofertach niepotwierdzanych dłużej niż 7 dni. Poniższe wymagają Twojej uwagi.
 
@@ -9,17 +9,17 @@ Aplikacja ostrzega użytkowników o ofertach niepotwierdzanych dłużej niż 7 d
 
 ## Oferty z nieświeżą weryfikacją (14)
 
-- `credit-agricole/nowe-pieniadze-180d`: stawka nie była potwierdzana od 11 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.credit-agricole.pl/klienci-indywidualni/oszczednosci
-- `credit-agricole/nowe-pieniadze-1r`: stawka nie była potwierdzana od 11 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.credit-agricole.pl/klienci-indywidualni/oszczednosci
-- `credit-agricole/nowe-pieniadze-90d`: stawka nie była potwierdzana od 11 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.credit-agricole.pl/klienci-indywidualni/oszczednosci
-- `credit-agricole/prime-180d`: stawka nie była potwierdzana od 11 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.credit-agricole.pl/klienci-indywidualni/oszczednosci
-- `credit-agricole/prime-1r`: stawka nie była potwierdzana od 11 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.credit-agricole.pl/klienci-indywidualni/oszczednosci
-- `credit-agricole/prime-90d`: stawka nie była potwierdzana od 11 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.credit-agricole.pl/klienci-indywidualni/oszczednosci
-- `ing-bsk/plus-12m`: stawka nie była potwierdzana od 11 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.ing.pl/indywidualni/inwestycje-i-oszczednosci/lokata-terminowa
-- `ing-bsk/plus-6m`: stawka nie była potwierdzana od 11 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.ing.pl/indywidualni/inwestycje-i-oszczednosci/lokata-terminowa
-- `ing-bsk/terminowa-12m`: stawka nie była potwierdzana od 11 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.ing.pl/indywidualni/inwestycje-i-oszczednosci/lokata-terminowa
-- `ing-bsk/terminowa-3m`: stawka nie była potwierdzana od 11 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.ing.pl/indywidualni/inwestycje-i-oszczednosci/lokata-terminowa
-- `ing-bsk/terminowa-6m`: stawka nie była potwierdzana od 11 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.ing.pl/indywidualni/inwestycje-i-oszczednosci/lokata-terminowa
-- `pekao/standardowa-12m`: stawka nie była potwierdzana od 21 dni (ostatnio 2026-11-25); sprawdź stronę banku. https://www.pekao.com.pl/klient-indywidualny/oszczedzam-i-inwestuje/lokata-standardowa.html
-- `pekao/standardowa-3m`: stawka nie była potwierdzana od 21 dni (ostatnio 2026-11-25); sprawdź stronę banku. https://www.pekao.com.pl/klient-indywidualny/oszczedzam-i-inwestuje/lokata-standardowa.html
-- `pekao/standardowa-6m`: stawka nie była potwierdzana od 21 dni (ostatnio 2026-11-25); sprawdź stronę banku. https://www.pekao.com.pl/klient-indywidualny/oszczedzam-i-inwestuje/lokata-standardowa.html
+- `credit-agricole/nowe-pieniadze-180d`: stawka nie była potwierdzana od 12 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.credit-agricole.pl/klienci-indywidualni/oszczednosci
+- `credit-agricole/nowe-pieniadze-1r`: stawka nie była potwierdzana od 12 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.credit-agricole.pl/klienci-indywidualni/oszczednosci
+- `credit-agricole/nowe-pieniadze-90d`: stawka nie była potwierdzana od 12 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.credit-agricole.pl/klienci-indywidualni/oszczednosci
+- `credit-agricole/prime-180d`: stawka nie była potwierdzana od 12 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.credit-agricole.pl/klienci-indywidualni/oszczednosci
+- `credit-agricole/prime-1r`: stawka nie była potwierdzana od 12 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.credit-agricole.pl/klienci-indywidualni/oszczednosci
+- `credit-agricole/prime-90d`: stawka nie była potwierdzana od 12 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.credit-agricole.pl/klienci-indywidualni/oszczednosci
+- `ing-bsk/plus-12m`: stawka nie była potwierdzana od 12 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.ing.pl/indywidualni/inwestycje-i-oszczednosci/lokata-terminowa
+- `ing-bsk/plus-6m`: stawka nie była potwierdzana od 12 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.ing.pl/indywidualni/inwestycje-i-oszczednosci/lokata-terminowa
+- `ing-bsk/terminowa-12m`: stawka nie była potwierdzana od 12 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.ing.pl/indywidualni/inwestycje-i-oszczednosci/lokata-terminowa
+- `ing-bsk/terminowa-3m`: stawka nie była potwierdzana od 12 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.ing.pl/indywidualni/inwestycje-i-oszczednosci/lokata-terminowa
+- `ing-bsk/terminowa-6m`: stawka nie była potwierdzana od 12 dni (ostatnio 2026-12-05); sprawdź stronę banku. https://www.ing.pl/indywidualni/inwestycje-i-oszczednosci/lokata-terminowa
+- `pekao/standardowa-12m`: stawka nie była potwierdzana od 22 dni (ostatnio 2026-11-25); sprawdź stronę banku. https://www.pekao.com.pl/klient-indywidualny/oszczedzam-i-inwestuje/lokata-standardowa.html
+- `pekao/standardowa-3m`: stawka nie była potwierdzana od 22 dni (ostatnio 2026-11-25); sprawdź stronę banku. https://www.pekao.com.pl/klient-indywidualny/oszczedzam-i-inwestuje/lokata-standardowa.html
+- `pekao/standardowa-6m`: stawka nie była potwierdzana od 22 dni (ostatnio 2026-11-25); sprawdź stronę banku. https://www.pekao.com.pl/klient-indywidualny/oszczedzam-i-inwestuje/lokata-standardowa.html
