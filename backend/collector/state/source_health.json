@@ -1,13 +1,13 @@
 {
   "ing-lokata-terminowa": {
     "detail": "za mało tekstu (strona wymaga skryptów lub zablokowała pobranie)",
-    "fails": 15,
+    "fails": 16,
     "kind": "other",
     "since": "2026-12-06"
   },
   "ing-oprocentowanie": {
     "detail": "za mało tekstu (strona wymaga skryptów lub zablokowała pobranie)",
-    "fails": 15,
+    "fails": 16,
     "kind": "other",
     "since": "2026-12-06"
   }

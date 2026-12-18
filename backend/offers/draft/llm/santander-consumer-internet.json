@@ -3,7 +3,7 @@
   "source_url": "https://www.santanderconsumer.pl/oszczednosci/lokaty-przez-internet",
   "offers": [
     {
-      "product_name": "Lokata przez internet – Online Nowe Środki (3 miesiące)",
+      "product_name": "Lokata przez internet – Online Nowe Środki",
       "term_value": 3,
       "term_unit": "months",
       "rate_annual": "3,30",
@@ -11,21 +11,21 @@
       "amount_max": "400000",
       "account_required": "unknown",
       "early_termination_interest": "unknown",
-      "eligibility_summary": "Warunkiem otrzymania jest udzielenie wszystkich zgód marketingowych; dotyczy nowych środków deponowanych ponad wolumen środków na lokatach terminowych w Santander Consumer Banku.",
+      "eligibility_summary": "Warunkiem otrzymania jest udzielenie wszystkich zgód marketingowych; propozycja dotyczy nowych środków deponowanych ponad wolumen środków na rachunkach lokat terminowych w Santander Consumer Banku.",
       "new_customer_only": "unknown",
       "new_funds_only": "yes",
       "one_time_only": "unknown",
       "valid_from": null,
       "valid_until": null,
       "evidence": {
-        "rate": "3 miesiące 3,30%",
+        "rate": "3 miesiące\n3,30%",
         "term": "3 miesiące",
-        "amounts": "Minimalna kwota lokaty: 1 000 zł. Maksymalna kwota lokaty: 400 000 zł.",
+        "amounts": "Minimalna kwota lokaty: 1 000 zł.\nMaksymalna kwota lokaty: 400 000 zł.",
         "conditions": "Warunkiem otrzymania jest udzielenie wszystkich zgód marketingowych. Propozycja dotyczy nowych środków deponowanych ponad wolumen środków znajdujących się na należących do klienta rachunkach lokat terminowych"
       }
     },
     {
-      "product_name": "Lokata przez internet – Online Nowe Środki (4 miesiące)",
+      "product_name": "Lokata przez internet – Online Nowe Środki",
       "term_value": 4,
       "term_unit": "months",
       "rate_annual": "3,50",
@@ -33,21 +33,21 @@
       "amount_max": "400000",
       "account_required": "unknown",
       "early_termination_interest": "unknown",
-      "eligibility_summary": "Warunkiem otrzymania jest udzielenie wszystkich zgód marketingowych; dotyczy nowych środków deponowanych ponad wolumen środków na lokatach terminowych w Santander Consumer Banku.",
+      "eligibility_summary": "Warunkiem otrzymania jest udzielenie wszystkich zgód marketingowych; propozycja dotyczy nowych środków deponowanych ponad wolumen środków na rachunkach lokat terminowych w Santander Consumer Banku.",
       "new_customer_only": "unknown",
       "new_funds_only": "yes",
       "one_time_only": "unknown",
       "valid_from": null,
       "valid_until": null,
       "evidence": {
-        "rate": "4 miesiące 3,50%",
+        "rate": "4 miesiące\n3,50%",
         "term": "4 miesiące",
-        "amounts": "Minimalna kwota lokaty: 1 000 zł. Maksymalna kwota lokaty: 400 000 zł.",
-        "conditions": "Warunkiem otrzymania jest udzielenie wszystkich zgód marketingowych. Propozycja dotyczy nowych środków deponowanych ponad wolumen środków znajdujących się na należących do klienta rachunkach lokat terminowych"
+        "amounts": "Minimalna kwota lokaty: 1 000 zł.\nMaksymalna kwota lokaty: 400 000 zł.",
+        "conditions": "Warunkiem otrzymania jest udzielenie wszystkich zgód marketingowych."
       }
     },
     {
-      "product_name": "Lokata przez internet – Online Nowe Środki (6 miesięcy)",
+      "product_name": "Lokata przez internet – Online Nowe Środki",
       "term_value": 6,
       "term_unit": "months",
       "rate_annual": "3,70",
@@ -55,21 +55,21 @@
       "amount_max": "400000",
       "account_required": "unknown",
       "early_termination_interest": "unknown",
-      "eligibility_summary": "Warunkiem otrzymania jest udzielenie wszystkich zgód marketingowych; dotyczy nowych środków deponowanych ponad wolumen środków na lokatach terminowych w Santander Consumer Banku.",
+      "eligibility_summary": "Warunkiem otrzymania jest udzielenie wszystkich zgód marketingowych; propozycja dotyczy nowych środków deponowanych ponad wolumen środków na rachunkach lokat terminowych w Santander Consumer Banku.",
       "new_customer_only": "unknown",
       "new_funds_only": "yes",
       "one_time_only": "unknown",
       "valid_from": null,
       "valid_until": null,
       "evidence": {
-        "rate": "6 miesięcy 3,70%",
+        "rate": "6 miesięcy\n3,70%",
         "term": "6 miesięcy",
-        "amounts": "Minimalna kwota lokaty: 1 000 zł. Maksymalna kwota lokaty: 400 000 zł.",
-        "conditions": "Warunkiem otrzymania jest udzielenie wszystkich zgód marketingowych. Propozycja dotyczy nowych środków deponowanych ponad wolumen środków znajdujących się na należących do klienta rachunkach lokat terminowych"
+        "amounts": "Minimalna kwota lokaty: 1 000 zł.\nMaksymalna kwota lokaty: 400 000 zł.",
+        "conditions": "Warunkiem otrzymania jest udzielenie wszystkich zgód marketingowych."
       }
     },
     {
-      "product_name": "Lokata przez internet – Online Nowe Środki (12 miesięcy)",
+      "product_name": "Lokata przez internet – Online Nowe Środki",
       "term_value": 12,
       "term_unit": "months",
       "rate_annual": "4,00",
@@ -77,22 +77,22 @@
       "amount_max": "400000",
       "account_required": "unknown",
       "early_termination_interest": "unknown",
-      "eligibility_summary": "Warunkiem otrzymania jest udzielenie wszystkich zgód marketingowych; dotyczy nowych środków deponowanych ponad wolumen środków na lokatach terminowych w Santander Consumer Banku.",
+      "eligibility_summary": "Warunkiem otrzymania jest udzielenie wszystkich zgód marketingowych; propozycja dotyczy nowych środków deponowanych ponad wolumen środków na rachunkach lokat terminowych w Santander Consumer Banku.",
       "new_customer_only": "unknown",
       "new_funds_only": "yes",
       "one_time_only": "unknown",
       "valid_from": null,
       "valid_until": null,
       "evidence": {
-        "rate": "12 miesięcy 4,00%",
+        "rate": "12 miesięcy\n4,00%",
         "term": "12 miesięcy",
-        "amounts": "Minimalna kwota lokaty: 1 000 zł. Maksymalna kwota lokaty: 400 000 zł.",
-        "conditions": "Warunkiem otrzymania jest udzielenie wszystkich zgód marketingowych. Propozycja dotyczy nowych środków deponowanych ponad wolumen środków znajdujących się na należących do klienta rachunkach lokat terminowych"
+        "amounts": "Minimalna kwota lokaty: 1 000 zł.\nMaksymalna kwota lokaty: 400 000 zł.",
+        "conditions": "Warunkiem otrzymania jest udzielenie wszystkich zgód marketingowych."
       }
     }
   ],
   "rejected": [],
   "conflicts": [],
-  "extracted_at": "2026-12-17T11:50:24Z",
+  "extracted_at": "2026-12-18T11:31:02Z",
   "model": "claude-haiku-5-5"
 }
