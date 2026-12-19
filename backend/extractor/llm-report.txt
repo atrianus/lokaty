@@ -1,3 +1,2 @@
-- millennium-nowe-srodki: ofert 0, odrzuconych 1, konfliktów 0
-- santander-consumer-internet: ofert 4, odrzuconych 0, konfliktów 0
-- santander-consumer-oddzial: ofert 3, odrzuconych 0, konfliktów 0
+- erste-lokata-terminowa: ofert 3, odrzuconych 0, konfliktów 0
+- erste-oprocentowanie: ofert 8, odrzuconych 0, konfliktów 0

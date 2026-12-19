@@ -88,7 +88,7 @@ Kredyty i pożyczki hipoteczne
 Porównaj produkty kredytowe
 Karty
 Zyskaj do 600 zł w promocji karty kredytowej Visa Bonus
-RRSO 17,96%
+RRSO 17,92%
 Sprawdzam
 informację o promocji karty kredytowej
 Karty i płatności
@@ -382,7 +382,7 @@ Kredyty i pożyczki hipoteczne
 Porównaj produkty kredytowe
 Karty
 Zyskaj do 600 zł w promocji karty kredytowej Visa Bonus
-RRSO 17,96%
+RRSO 17,92%
 Sprawdzam
 informację o promocji karty kredytowej
 Karty i płatności
@@ -810,7 +810,7 @@ stopa referencyjna NBP powiększona o 10,67 p.p.
 RRSO - rzeczywista roczna stopa oprocentowania wyliczona zgodnie z ustawą o kredycie konsumenckim z dnia 12 maja 2011 r. (Dz.U. 2018.993 t.j. z dnia 2018.05.24).
 Dla oferty limitu kredytowego w koncie udzielonego za pośrednictwem usług bankowości internetowej Erste/aplikacji Erste Rzeczywista Roczna Stopa Oprocentowania (RRSO) wynosi 15,42%, całkowita kwota kredytu 7300,00 zł, całkowita kwota do zapłaty 8352,66 zł, oprocentowanie zmienne 14,42% w skali roku, całkowity koszt kredytu 1052,66 zł (w tym: prowizja 0,00 zł, odsetki 1052,66 zł) okres kredytowania 12 miesięcy, przez cały okres kredytowania limit jest w pełni wykorzystany, spłata odsetek – miesięcznie w wysokości 89,41 zł, spłata kapitału jednorazowo na koniec okresu kredytowania w wysokości – 7300,00 zł. Kalkulacja na dzień 10.09.2026 r.
 Karty kredytowe: oprocentowanie limitu kredytowego
-wysokość oprocentowania na dzień 4.12.2025 r.
+wysokość oprocentowania na dzień 18.12.2026 r.
 Tabela oprocentowania. Karty kredytowe: oprocentowanie limitu kredytowego
 Karta
 Oprocentowanie zmienne
@@ -822,21 +822,21 @@ RRSO
 Visa Platinum
 14,50%
 3)
-20,75%
+20,54%
 World Mastercard
 14,50%
 4)
-17,91%
+18,27%
 Visa Silver
 „Akcja Pajacyk”
 14,50%
-19,78%
+20,79%
 Visa Bonus
 14,50%
-17,96%
+17,92%
 Mastercard World Elite
 9,49%
-13,47%
+13,28%
 Mastercard Silver
 (Karta wycofana z oferty)
 14,50%
@@ -844,7 +844,7 @@ Karta Kredytowa 123
 (Karta wycofana z oferty)
 14,50%
 -
-Stawki oprocentowania podane są w skali rocznej. Obowiązuje od dnia 5.03.2026 r.
+Stawki oprocentowania podane są w skali rocznej. Obowiązuje od dnia 18.12.2026 r.
 1)
 Oprocentowanie zmienne, równe stopie odsetek maksymalnych wskazanych w art. 359 § 2¹ kodeksu cywilnego, tj. dwukrotność sumy stopy referencyjnej NBP i 3,5 punktu procentowego.
 2 )
@@ -870,15 +870,15 @@ World
 5)
 RRSO – rzeczywista roczna stopa oprocentowania wyliczona zgodnie z Ustawą o kredycie konsumenckim z dnia 12 maja 2011 r. (Dz. U. Nr 126 z 2011 r., poz. 715).
 Wyliczenie rzeczywistej rocznej stopy oprocentowania zostało przeprowadzone przy następujących założeniach:
-limit kredytowy: 3 100,00 PLN dla kart
+limit kredytowy: 2 500,00 PLN dla kart
 Visa Silver
-„Akcja Pajacyk”, 12 900,00 PLN dla kart
+„Akcja Pajacyk”, 11 200,00 PLN dla kart
 World Mastercard
-, 14 100,00 PLN dla kart
+, 14 700,00 PLN dla kart
 Visa Platinum
-, 65 600,00 PLN dla kart
+, 69 500,00 PLN dla kart
 Mastercard World Elite
-, 6 500,00 PLN dla kart
+, 6 600,00 PLN dla kart
 Visa Bonus
 ,
 limit kredytowy zostaje wykorzystany w całości poprzez dokonanie jednej transakcji bezgotówkowej w dniu zawarcia umowy,
