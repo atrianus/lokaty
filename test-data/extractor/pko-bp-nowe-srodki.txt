@@ -61,16 +61,16 @@ Twoich pieniędzy
 -
 10 000,00 zł
 suma Twoich pieniędzy
-12.11.2026 r.
+11.12.2026 r.
 =
 5 000,00 zł
 nowe środki w okresie oferowania
-15.11-14.12.2026 r.
+15.12.2026-14.01.2027 r.
 Aktualny dzień odniesienia i okres oferowania
-Dzień odniesienia 12.11.2026 r.
-Okres oferowania 15.11-14.12.2026 r.
+Dzień odniesienia 11.12.2026 r.
+Okres oferowania 15.12.2026-14.01.2027 r.
 Więcej informacji
-Przykład: Otwierasz lokatę w okresie 15.11.-14.12.2026 r. Aby poznać sumę nowych środków, porównamy sumę Twoich pieniędzy z dnia, w którym otwierasz lokatę do sumy Twoich pieniędzy z dnia 12.11.2026 r. Kwotę, na którą możesz otworzyć lokatę, pokażemy Ci w trakcie jej otwierania.
+Przykład: Otwierasz lokatę w okresie 15.12.2026-14.01.2027 r. Aby poznać sumę nowych środków, porównamy sumę Twoich pieniędzy z dnia, w którym otwierasz lokatę do sumy Twoich pieniędzy z dnia 11.12.2026 r. Kwotę, na którą możesz otworzyć lokatę, pokażemy Ci w trakcie jej otwierania.
 Jak otworzyć lokatę?
 Przez internet
 W oddziale
@@ -153,6 +153,7 @@ O banku i grupie
 Placówki i bankomaty
 Relacje inwestorskie
 Biuro prasowe
+Local content
 Dostępność
 Kariera
 Umów spotkanie

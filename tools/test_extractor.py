@@ -120,7 +120,7 @@ class SyncTest(unittest.TestCase):
         self.assertEqual(self.offer("alior/nowe-srodki-92d"), before)
 
     def test_zmiana_dat_okresu_to_przeglad(self):
-        self.edit_page("pko-bp-nowe-srodki", "Okres oferowania 15.11-14.12.2026", "Okres oferowania 15.12-14.01.2027")
+        self.edit_page("pko-bp-nowe-srodki", "Okres oferowania 15.12.2026-14.01.2027", "Okres oferowania 15.01.2027-14.02.2027")
         r = self.sync()
         self.assertTrue(any("valid_until" in x for x in r["review"]))
 

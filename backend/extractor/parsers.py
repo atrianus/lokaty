@@ -54,7 +54,7 @@ def pko_bp_nowe_srodki(text):
     t = norm(text)
     pairs = re.findall(r"(\d+(?:,\d+)?)\s*%\s*w skali roku\s*na\s*(\d+)\s*mies", t)
     amt = re.search(r"od\s*(\d+)\s*tys\. zł\s*do\s*maks\.\s*(\d+)\s*tys\. zł", t)
-    per = re.search(r"Okres oferowania\s*(\d{2})\.(\d{2})-(\d{2})\.(\d{2})\.(\d{4})", t)
+    per = re.search(r"Okres oferowania\s*(\d{2})\.(\d{2})(?:\.\d{4})?\s*-\s*(\d{2})\.(\d{2})\.(\d{4})", t)
     valid_from = valid_until = None
     if per:
         d1, m1, d2, m2, y = map(int, per.groups())
