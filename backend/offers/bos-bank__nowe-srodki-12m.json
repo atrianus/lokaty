@@ -1,0 +1,47 @@
+{
+  "offer_id": "bos-bank/nowe-srodki-12m",
+  "bank_id": "bos-bank",
+  "product_name": "Lokata na Nowe Środki 12 mies.",
+  "verification": "verified",
+  "term": {
+    "value": 12,
+    "unit": "months"
+  },
+  "interest_type": "at_maturity",
+  "rate_annual": "3.60",
+  "tax_timing": "at_end",
+  "day_count_rule": "unknown",
+  "rounding": {
+    "source": "default",
+    "mode": "half_up"
+  },
+  "valid_from": "2026-12-01",
+  "conditions": {
+    "new_customer_only": "no",
+    "new_funds_only": "yes",
+    "account_required": "yes",
+    "one_time_only": "no",
+    "notes": [
+      "Kwalifikowalność: sprawdź. Nowe środki względem dnia bazowego 16.11.2026 (saldo PLN na kontach i lokatach w BOŚ, bez lokat na nowe środki)",
+      "Lokata w BOŚBank24; klient spoza BOŚ zakłada najpierw Konto oszczędnościowe (0 zł)",
+      "Strona podaje niejednoznaczne okresy obowiązywania; przyjęto regulamin „od 1.12.2026 do 15.01.2027”, sprawdź w banku",
+      "Stawki z tekstu strony (tabela na stronie jest obrazem), odczyt 20.12.2026",
+      "Zerwanie: utrata odsetek, kapitał zwrócony w całości. Oprocentowanie stałe"
+    ]
+  },
+  "early_termination": {
+    "allowed": "yes",
+    "interest_treatment": "lose_all"
+  },
+  "availability_rule": "next_business_day",
+  "source_url": "https://www.bosbank.pl/klient-indywidualny/oszczednosci/lokaty/lokata-na-nowe-srodki2",
+  "retrieved_at": "2026-12-20T10:40:00Z",
+  "last_verified_at": "2026-12-20T10:40:00Z",
+  "completeness": "partial",
+  "missing": [
+    "day_count_rule",
+    "amount_max_new_funds_limit"
+  ],
+  "amount_min": "1000",
+  "valid_until": "2027-01-15"
+}

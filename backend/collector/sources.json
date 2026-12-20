@@ -83,6 +83,21 @@
       "url": "https://www.pekao.com.pl/klient-indywidualny/oszczedzam-i-inwestuje/lokata-standardowa.html",
       "role": "signal",
       "note": "strona banku podaje tylko „do 2,0%”; tabela stawek (PDF) zablokowana przez robots.txt. Sygnał zmiany, stawki 3/6/12 mies. potwierdza się ręcznie z tabeli"
+    },
+    {
+      "id": "bos-nowe-srodki",
+      "bank_id": "bos-bank",
+      "url": "https://www.bosbank.pl/klient-indywidualny/oszczednosci/lokaty/lokata-na-nowe-srodki2"
+    },
+    {
+      "id": "toyota-lokata-plus",
+      "bank_id": "toyota-bank",
+      "url": "https://www.toyotabank.pl/lokata-plus"
+    },
+    {
+      "id": "pocztowy-lokaty-terminowe",
+      "bank_id": "bank-pocztowy",
+      "url": "https://www.pocztowy.pl/indywidualni/inwestycje-i-oszczednosci/lokaty-terminowe"
     }
   ]
 }
