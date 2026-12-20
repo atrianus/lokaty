@@ -261,11 +261,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         return true
     }
 
-    fun saveSettings(capital: String, threshold: String, horizonMonths: String, goalName: String, goalAmount: String) {
+    /** Zapisuje plan i przelicza strategie. [onSaved] wywoływane tylko po udanym zapisie (np. przejście do strategii). */
+    fun saveSettings(capital: String, threshold: String, horizonMonths: String, goalName: String, goalAmount: String, onSaved: () -> Unit = {}) {
         viewModelScope.launch {
             if (!trySaveSettings(capital, threshold, horizonMonths, goalName, goalAmount)) return@launch
             compute(fetch = false)
-            _state.update { it.copy(notice = "Plan zapisany.") }
+            _state.update { it.copy(notice = "Plan zapisany. Strategie przeliczone.") }
+            onSaved()
         }
     }
 
