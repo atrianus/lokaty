@@ -76,6 +76,21 @@
       "id": "pko-bp-lokata-mobilna",
       "bank_id": "pko-bp",
       "url": "https://www.pkobp.pl/klient-indywidualny/oszczedzanie-inwestycje/lokata-mobilna"
+    },
+    {
+      "id": "bos-nowe-srodki",
+      "bank_id": "bos-bank",
+      "url": "https://www.bosbank.pl/klient-indywidualny/oszczednosci/lokaty/lokata-na-nowe-srodki2"
+    },
+    {
+      "id": "toyota-lokata-plus",
+      "bank_id": "toyota-bank",
+      "url": "https://www.toyotabank.pl/lokata-plus"
+    },
+    {
+      "id": "pocztowy-lokaty-terminowe",
+      "bank_id": "bank-pocztowy",
+      "url": "https://www.pocztowy.pl/indywidualni/inwestycje-i-oszczednosci/lokaty-terminowe"
     }
   ]
 }

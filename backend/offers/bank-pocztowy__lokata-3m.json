@@ -1,0 +1,42 @@
+{
+  "offer_id": "bank-pocztowy/lokata-3m",
+  "bank_id": "bank-pocztowy",
+  "product_name": "Lokata 3 mies.",
+  "verification": "verified",
+  "term": {
+    "value": 3,
+    "unit": "months"
+  },
+  "interest_type": "at_maturity",
+  "rate_annual": "2.25",
+  "tax_timing": "at_end",
+  "day_count_rule": "unknown",
+  "rounding": {
+    "source": "default",
+    "mode": "half_up"
+  },
+  "valid_from": "2026-12-20",
+  "conditions": {
+    "new_customer_only": "no",
+    "new_funds_only": "no",
+    "account_required": "yes",
+    "one_time_only": "no",
+    "notes": [
+      "Kwalifikowalność: sprawdź. Dla posiadaczy rachunku w Banku Pocztowym; stawka z Pocztowy24 i aplikacji (w placówkach niższa)",
+      "Odsetki za faktyczną liczbę dni, rok 365 dni; zerwanie: brak odsetek. Oprocentowanie stałe. Odczyt 20.12.2026"
+    ]
+  },
+  "early_termination": {
+    "allowed": "yes",
+    "interest_treatment": "lose_all"
+  },
+  "availability_rule": "next_business_day",
+  "source_url": "https://www.pocztowy.pl/indywidualni/inwestycje-i-oszczednosci/lokaty-terminowe",
+  "retrieved_at": "2026-12-20T10:40:00Z",
+  "last_verified_at": "2026-12-20T10:40:00Z",
+  "completeness": "partial",
+  "missing": [
+    "day_count_rule"
+  ],
+  "amount_min": "500"
+}

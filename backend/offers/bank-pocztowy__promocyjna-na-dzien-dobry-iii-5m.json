@@ -1,0 +1,45 @@
+{
+  "offer_id": "bank-pocztowy/promocyjna-na-dzien-dobry-iii-5m",
+  "bank_id": "bank-pocztowy",
+  "product_name": "Promocyjna Lokata na dzień dobry III 5 mies.",
+  "verification": "verified",
+  "term": {
+    "value": 5,
+    "unit": "months"
+  },
+  "interest_type": "at_maturity",
+  "rate_annual": "6.00",
+  "tax_timing": "at_end",
+  "day_count_rule": "unknown",
+  "rounding": {
+    "source": "default",
+    "mode": "half_up"
+  },
+  "valid_from": "2026-12-14",
+  "conditions": {
+    "new_customer_only": "yes",
+    "new_funds_only": "no",
+    "account_required": "yes",
+    "one_time_only": "yes",
+    "notes": [
+      "Kwalifikowalność: sprawdź. Dla nowych klientów, którzy w okresie 14.12.2026–31.01.2027 założą rachunek ROR",
+      "Zgody marketingowe niecofnięte do rozliczenia, e-mail i telefon; jedna lokata promocyjna na klienta (na koncie wspólnym jedna)",
+      "Lokata nieodnawialna; kapitał z odsetkami na rachunek osobisty. Zerwanie lub rozwiązanie umowy rachunku: utrata odsetek. Oprocentowanie stałe. Odczyt 20.12.2026"
+    ]
+  },
+  "early_termination": {
+    "allowed": "yes",
+    "interest_treatment": "lose_all"
+  },
+  "availability_rule": "next_business_day",
+  "source_url": "https://www.pocztowy.pl/indywidualni/inwestycje-i-oszczednosci/lokaty-terminowe",
+  "retrieved_at": "2026-12-20T10:40:00Z",
+  "last_verified_at": "2026-12-20T10:40:00Z",
+  "completeness": "partial",
+  "missing": [
+    "day_count_rule"
+  ],
+  "amount_min": "500",
+  "amount_max": "50000",
+  "valid_until": "2027-01-31"
+}

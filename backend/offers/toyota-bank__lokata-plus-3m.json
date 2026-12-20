@@ -1,0 +1,46 @@
+{
+  "offer_id": "toyota-bank/lokata-plus-3m",
+  "bank_id": "toyota-bank",
+  "product_name": "Lokata Plus 3 mies.",
+  "verification": "verified",
+  "term": {
+    "value": 3,
+    "unit": "months"
+  },
+  "interest_type": "at_maturity",
+  "rate_annual": "4.30",
+  "tax_timing": "at_end",
+  "day_count_rule": "unknown",
+  "rounding": {
+    "source": "default",
+    "mode": "half_up"
+  },
+  "valid_from": "2026-12-20",
+  "conditions": {
+    "new_customer_only": "no",
+    "new_funds_only": "no",
+    "account_required": "yes",
+    "one_time_only": "no",
+    "notes": [
+      "Kwalifikowalność: sprawdź. Lokata dostępna dla posiadaczy dowolnego konta w Toyota Bank",
+      "Wpłata od 2 do 100 tys. zł; do 10 lokat Plus jednocześnie; wniosek online, potwierdzenie w aplikacji, rachunek lokaty aktywny 21 dni",
+      "Strona nie podaje terminu promocji ani sposobu wypłaty odsetek (dopisywane codziennie); tabela oprocentowania nie została odczytana",
+      "Zerwanie: brak odsetek lub 0,1 należnych odsetek wg strony. Oprocentowanie stałe. Odczyt 20.12.2026"
+    ]
+  },
+  "early_termination": {
+    "allowed": "yes",
+    "interest_treatment": "bank_specific"
+  },
+  "availability_rule": "next_business_day",
+  "source_url": "https://www.toyotabank.pl/lokata-plus",
+  "retrieved_at": "2026-12-20T10:40:00Z",
+  "last_verified_at": "2026-12-20T10:40:00Z",
+  "completeness": "partial",
+  "missing": [
+    "day_count_rule",
+    "interest_payment_timing"
+  ],
+  "amount_min": "2000",
+  "amount_max": "100000"
+}

@@ -54,6 +54,21 @@
       "bank_id": "santander-consumer-bank",
       "name": "Santander Consumer Bank",
       "bfg_covered": "yes"
+    },
+    {
+      "bank_id": "bos-bank",
+      "name": "BOŚ Bank",
+      "bfg_covered": "yes"
+    },
+    {
+      "bank_id": "toyota-bank",
+      "name": "Toyota Bank Polska",
+      "bfg_covered": "yes"
+    },
+    {
+      "bank_id": "bank-pocztowy",
+      "name": "Bank Pocztowy",
+      "bfg_covered": "yes"
     }
   ]
 }
