@@ -15,7 +15,7 @@
     "source": "default",
     "mode": "half_up"
   },
-  "valid_from": "2026-11-15",
+  "valid_from": "2026-12-15",
   "conditions": {
     "new_customer_only": "no",
     "new_funds_only": "yes",
@@ -23,8 +23,8 @@
     "one_time_only": "no",
     "notes": [
       "Limit 3 lokat jednocześnie",
-      "Wymagane nowe środki względem dnia odniesienia 12.11.2026",
-      "Stawka i daty porównane ze stroną banku 12.12.2026; okres oferowania 15.11-14.12.2026, kolejna edycja po opublikowaniu nowego dnia odniesienia",
+      "Wymagane nowe środki względem dnia odniesienia 11.12.2026",
+      "Stawka i daty porównane ze stroną banku 20.12.2026; okres oferowania 15.12.2026–14.01.2027, kolejna edycja po opublikowaniu nowego dnia odniesienia",
       "actual/365 wg starszych regulaminów PKO; bieżącego regulaminu lokat nie udało się odczytać. Odsetki na koniec umowy, 19% podatku, zerwanie: wpłacona kwota bez odsetek"
     ]
   },
@@ -34,13 +34,13 @@
   },
   "availability_rule": "next_business_day",
   "source_url": "https://www.pkobp.pl/klient-indywidualny/oszczedzanie-inwestycje/lokata-na-nowe-srodki",
-  "retrieved_at": "2026-12-20T10:59:41Z",
-  "last_verified_at": "2026-12-20T10:59:41Z",
+  "retrieved_at": "2026-12-20T14:40:00Z",
+  "last_verified_at": "2026-12-20T14:40:00Z",
   "completeness": "partial",
   "missing": [
     "amount_max_new_funds_limit"
   ],
-  "valid_until": "2026-12-14",
+  "valid_until": "2027-01-14",
   "amount_min": "1000",
   "amount_max": "250000"
 }

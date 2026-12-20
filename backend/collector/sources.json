@@ -76,6 +76,13 @@
       "id": "pko-bp-lokata-mobilna",
       "bank_id": "pko-bp",
       "url": "https://www.pkobp.pl/klient-indywidualny/oszczedzanie-inwestycje/lokata-mobilna"
+    },
+    {
+      "id": "pekao-lokata-standardowa",
+      "bank_id": "pekao",
+      "url": "https://www.pekao.com.pl/klient-indywidualny/oszczedzam-i-inwestuje/lokata-standardowa.html",
+      "role": "signal",
+      "note": "strona banku podaje tylko „do 2,0%”; tabela stawek (PDF) zablokowana przez robots.txt. Sygnał zmiany, stawki 3/6/12 mies. potwierdza się ręcznie z tabeli"
     }
   ]
 }
