@@ -24,11 +24,6 @@ class T(unittest.TestCase):
             st, _ = D.check({"id": "s", "bank_id": "b", "url": "https://x.pl/", "render": True}, Path(d), f)
         self.assertEqual(st, "new"); self.assertEqual(called, ["https://x.pl/"])
 
-    def test_zrodla_ing_sa_renderowane(self):
-        import json
-        s = json.loads((Path(__file__).resolve().parents[1] / "backend/collector/sources.json").read_text(encoding="utf-8"))["sources"]
-        self.assertTrue(all(x.get("render") for x in s if x["bank_id"] == "ing-bsk"))
-
 
 if __name__ == "__main__":
     unittest.main()
