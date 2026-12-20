@@ -185,7 +185,7 @@ fun MainScreen(vm: MainViewModel = viewModel()) {
                     TAB_PANEL -> StrategyPanelTab(state, names, vm, onFindStrategy = { go(TAB_PROPOSALS) }) { id -> if (names.offer(id) != null) detailId = id }
                     TAB_PROPOSALS -> StrategiesTab(state, names, vm, onChosen = { go(TAB_PANEL) }, onShowPanel = { go(TAB_PANEL) }) { id -> if (names.offer(id) != null) detailId = id }
                     TAB_OFFERS -> OffersTab(state, names) { id -> if (names.offer(id) != null) detailId = id }
-                    TAB_PLAN -> PlanTab(state, vm::saveSettings)
+                    TAB_PLAN -> PlanTab(state) { a, b, c, d, e -> vm.saveSettings(a, b, c, d, e) { go(TAB_PROPOSALS) } }  // po udanym zapisie przenosimy do przeliczonych strategii
                     else -> OptionsTab(state, vm)
                 }
             }
