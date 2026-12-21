@@ -1,0 +1,125 @@
+{
+  "source_id": "pocztowy-lokaty-terminowe",
+  "source_url": "https://www.pocztowy.pl/indywidualni/inwestycje-i-oszczednosci/lokaty-terminowe",
+  "offers": [
+    {
+      "product_name": "Promocyjna Lokata na dzień dobry III",
+      "term_value": 5,
+      "term_unit": "months",
+      "rate_annual": "6,00",
+      "amount_min": "500",
+      "amount_max": "50000",
+      "early_termination_interest": "lose_all",
+      "account_required": "yes",
+      "new_customer_only": "yes",
+      "new_funds_only": "unknown",
+      "one_time_only": "yes",
+      "valid_from": null,
+      "valid_until": "2027-01-31",
+      "eligibility_summary": "Dostępna dla nowych Klientów, którzy w okresie od 14.12.2026 r. do 31.01.2027 r. otworzą konto w Banku Pocztowym; wymaga założenia ROR w okresie promocji oraz zgód marketingowych; jeden na klienta.",
+      "evidence": {
+        "rate": "Wysokość oprocentowania\n6,00%",
+        "term": "Termin lokaty\n5 miesięcy",
+        "amounts": "na lokatę można wpłacić od 500 zł do 50 000 zł",
+        "conditions": "Klient może założyć tylko jedną Lokatę Promocyjną. … lokata dostępna jest wyłącznie dla osób, które w okresie trwania promocji założą rachunek oszczędnościowo-rozliczeniowy (ROR) w Banku Pocztowym S.A.",
+        "early_termination": "Likwidacja lokaty lub rozwiązanie umowy rachunku bankowego, w ramach której ta lokata była dostępna przed upływem terminu, na który lokata została ustanowiona, powoduje utratę prawa do odsetek."
+      }
+    },
+    {
+      "product_name": "Lokata 12 miesięczna (bankowość elektroniczna i mobilna Pocztowy)",
+      "term_value": 12,
+      "term_unit": "months",
+      "rate_annual": "2,50",
+      "amount_min": "500",
+      "amount_max": null,
+      "early_termination_interest": "lose_all",
+      "account_required": "yes",
+      "new_customer_only": "unknown",
+      "new_funds_only": "unknown",
+      "one_time_only": "unknown",
+      "valid_from": null,
+      "valid_until": null,
+      "eligibility_summary": "Lokata otwarta w bankowości elektronicznej Pocztowy24 i mobilnej Pocztowy; wymaga rachunku w Banku Pocztowym. Dla lokat w placówkach stawka 2,25%.",
+      "evidence": {
+        "rate": "Wysokość oprocentowania w skali roku dla lokat otwartych w bankowości elektronicznej Pocztowy24 i mobilnej Pocztowy\n2,50%",
+        "term": "Termin lokaty\n12 miesięcy",
+        "amounts": "Minimalna kwota lokaty wynosi 500 zł.",
+        "conditions": "Lokaty są dostępne tylko dla osób, które posiadają rachunek bankowy w Banku Pocztowym S.A.",
+        "early_termination": "Likwidacja lokat lub rozwiązanie rachunku bankowego w ramach której te lokaty były dostępne przed upływem terminu, na który zostały ustanowione powoduje utratę prawa do odsetek."
+      }
+    },
+    {
+      "product_name": "Lokata 12 miesięczna (placówki Banku i Poczty Polskiej)",
+      "term_value": 12,
+      "term_unit": "months",
+      "rate_annual": "2,25",
+      "amount_min": "500",
+      "amount_max": null,
+      "early_termination_interest": "lose_all",
+      "account_required": "yes",
+      "new_customer_only": "unknown",
+      "new_funds_only": "unknown",
+      "one_time_only": "unknown",
+      "valid_from": null,
+      "valid_until": null,
+      "eligibility_summary": "Lokata otwarta w sieci placówek Banku i Poczty Polskiej; wymaga rachunku w Banku Pocztowym.",
+      "evidence": {
+        "rate": "Wysokość oprocentowania w skali roku dla lokat otwartych w sieci placówek Banku i Poczty Polskiej\n2,25%",
+        "term": "Termin lokaty\n12 miesięcy",
+        "amounts": "Minimalna kwota lokaty wynosi 500 zł.",
+        "conditions": "Lokaty są dostępne tylko dla osób, które posiadają rachunek bankowy w Banku Pocztowym S.A.",
+        "early_termination": "Jeżeli przed upływem terminu, na jaki została zawarta lokata, zlikwidujesz ją lub zostanie ona zerwana w wyniku postępowania egzekucyjnego, odsetki nie zostaną naliczone."
+      }
+    },
+    {
+      "product_name": "Lokata 3 miesięczna (bankowość elektroniczna i mobilna Pocztowy)",
+      "term_value": 3,
+      "term_unit": "months",
+      "rate_annual": "2,25",
+      "amount_min": "500",
+      "amount_max": null,
+      "early_termination_interest": "lose_all",
+      "account_required": "yes",
+      "new_customer_only": "unknown",
+      "new_funds_only": "unknown",
+      "one_time_only": "unknown",
+      "valid_from": null,
+      "valid_until": null,
+      "eligibility_summary": "Lokata otwarta w bankowości elektronicznej Pocztowy24 i mobilnej Pocztowy; wymaga rachunku w Banku Pocztowym. Dla lokat w placówkach stawka 2,00%.",
+      "evidence": {
+        "rate": "Wysokość oprocentowania w skali roku dla lokat otwartych w bankowości elektronicznej Pocztowy24 i mobilnej Pocztowy\n2,25%",
+        "term": "Termin lokaty\n3 miesiące",
+        "amounts": "Minimalna kwota lokaty wynosi 500 zł.",
+        "conditions": "Lokaty są dostępne tylko dla osób, które posiadają rachunek bankowy w Banku Pocztowym S.A.",
+        "early_termination": "Likwidacja lokat lub rozwiązanie rachunku bankowego w ramach której te lokaty były dostępne przed upływem terminu, na który zostały ustanowione powoduje utratę prawa do odsetek."
+      }
+    },
+    {
+      "product_name": "Lokata 3 miesięczna (placówki Banku i Poczty Polskiej)",
+      "term_value": 3,
+      "term_unit": "months",
+      "rate_annual": "2,00",
+      "amount_min": "500",
+      "amount_max": null,
+      "early_termination_interest": "lose_all",
+      "account_required": "yes",
+      "new_customer_only": "unknown",
+      "new_funds_only": "unknown",
+      "one_time_only": "unknown",
+      "valid_from": null,
+      "valid_until": null,
+      "eligibility_summary": "Lokata otwarta w sieci placówek Banku i Poczty Polskiej; wymaga rachunku w Banku Pocztowym.",
+      "evidence": {
+        "rate": "Wysokość oprocentowania w skali roku dla lokat otwartych w sieci placówek Banku i Poczty Polskiej\n2,00%",
+        "term": "Termin lokaty\n3 miesiące",
+        "amounts": "Minimalna kwota lokaty wynosi 500 zł.",
+        "conditions": "Lokaty są dostępne tylko dla osób, które posiadają rachunek bankowy w Banku Pocztowym S.A.",
+        "early_termination": "Jeżeli przed upływem terminu, na jaki została zawarta lokata, zlikwidujesz ją lub zostanie ona zerwana w wyniku postępowania egzekucyjnego, odsetki nie zostaną naliczone."
+      }
+    }
+  ],
+  "rejected": [],
+  "conflicts": [],
+  "extracted_at": "2026-12-21T13:23:07Z",
+  "model": "claude-haiku-5-5"
+}

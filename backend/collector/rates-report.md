@@ -2,6 +2,10 @@
 
 - **missing** `mbank/promocyjna-3m-inne-konto` (draft): stawki 3.00% nie ma na stronie; na stronie: 0,01%, 0,1%, 3,10%, 3,3%, 6%, 7,2%, 10%, 30%
 - **missing** `mbank/promocyjna-3m-mkonto-intensive` (draft): stawki 3.40% nie ma na stronie; na stronie: 0,01%, 0,1%, 3,10%, 3,3%, 6%, 7,2%, 10%, 30%
+- **no_page** `bos-bank/nowe-srodki-12m` (verified): brak zapisanej strony źródłowej
+- **no_page** `bos-bank/nowe-srodki-1m` (verified): brak zapisanej strony źródłowej
+- **no_page** `bos-bank/nowe-srodki-3m` (verified): brak zapisanej strony źródłowej
+- **no_page** `bos-bank/nowe-srodki-6m` (verified): brak zapisanej strony źródłowej
 - **no_page** `credit-agricole/nowe-pieniadze-180d` (verified): brak zapisanej strony źródłowej
 - **no_page** `credit-agricole/nowe-pieniadze-1r` (verified): brak zapisanej strony źródłowej
 - **no_page** `credit-agricole/nowe-pieniadze-90d` (verified): brak zapisanej strony źródłowej
@@ -13,12 +17,12 @@
 - **no_page** `ing-bsk/terminowa-12m` (verified): brak zapisanej strony źródłowej
 - **no_page** `ing-bsk/terminowa-3m` (verified): brak zapisanej strony źródłowej
 - **no_page** `ing-bsk/terminowa-6m` (verified): brak zapisanej strony źródłowej
-- **no_page** `pekao/standardowa-12m` (verified): brak zapisanej strony źródłowej
-- **no_page** `pekao/standardowa-3m` (verified): brak zapisanej strony źródłowej
-- **no_page** `pekao/standardowa-6m` (verified): brak zapisanej strony źródłowej
 - **ok** `alior/nowe-srodki-182d` (verified): stawka 3.60% jest na stronie
 - **ok** `alior/nowe-srodki-365d` (verified): stawka 3.00% jest na stronie
 - **ok** `alior/nowe-srodki-92d` (verified): stawka 3.60% jest na stronie
+- **ok** `bank-pocztowy/lokata-12m` (verified): stawka 2.50% jest na stronie
+- **ok** `bank-pocztowy/lokata-3m` (verified): stawka 2.25% jest na stronie
+- **ok** `bank-pocztowy/promocyjna-na-dzien-dobry-iii-5m` (verified): stawka 6.00% jest na stronie
 - **ok** `bnp-paribas/twoja-lokata-4m` (verified): stawka 3.45% jest na stronie
 - **ok** `erste-bank-polska/lokata-dla-mlodych-2m` (verified): stawka 5.00% jest na stronie
 - **ok** `erste-bank-polska/lokata-jesienna-3m` (verified): stawka 2.50% jest na stronie
@@ -31,6 +35,9 @@
 - **ok** `millennium/lokata-mobilna-3m` (verified): stawka 3.00% jest na stronie
 - **ok** `millennium/lokata-na-nowe-srodki-3m` (verified): stawka 3.40% jest na stronie
 - **ok** `pekao/lokuj-z-nami-7` (verified): stawka 4.20% jest na stronie
+- **ok** `pekao/standardowa-12m` (verified): stawka 1.60% jest na stronie
+- **ok** `pekao/standardowa-3m` (verified): stawka 2.00% jest na stronie
+- **ok** `pekao/standardowa-6m` (verified): stawka 1.80% jest na stronie
 - **ok** `pko-bp/lokata-mobilna-3m` (verified): stawka 3.00% jest na stronie
 - **ok** `pko-bp/nowe-srodki-3m` (verified): stawka 3.30% jest na stronie
 - **ok** `pko-bp/nowe-srodki-6m` (verified): stawka 3.40% jest na stronie
@@ -41,6 +48,11 @@
 - **ok** `santander-consumer-bank/zysk-plus-wzrost-12m` (verified): stawka 3.80% jest na stronie
 - **ok** `santander-consumer-bank/zysk-plus-wzrost-3m` (verified): stawka 3.20% jest na stronie
 - **ok** `santander-consumer-bank/zysk-plus-wzrost-6m` (verified): stawka 3.60% jest na stronie
+- **ok** `toyota-bank/lokata-plus-12m` (verified): stawka 4.40% jest na stronie
+- **ok** `toyota-bank/lokata-plus-1m` (verified): stawka 3.80% jest na stronie
+- **ok** `toyota-bank/lokata-plus-3m` (verified): stawka 4.30% jest na stronie
+- **ok** `toyota-bank/lokata-plus-6m` (verified): stawka 4.40% jest na stronie
+- **ok** `toyota-bank/lokata-plus-9m` (verified): stawka 4.10% jest na stronie
 - **ok** `velobank/nowe-srodki-2m` (verified): stawka 3.00% jest na stronie
 - **ok** `velobank/nowe-srodki-3m` (verified): stawka 3.20% jest na stronie
 - **ok** `velobank/nowe-srodki-6m` (verified): stawka 3.50% jest na stronie

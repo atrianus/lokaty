@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-20T10:59:41Z",
+  "run_at": "2026-12-21T13:23:07Z",
   "fresh": [
     "alior-nowe-srodki",
     "alior-oferta-lokat",
@@ -9,12 +9,15 @@
     "mbank-promo-3m",
     "millennium-lokaty",
     "millennium-nowe-srodki",
+    "pekao-lokata-standardowa",
     "pekao-lokuj-z-nami-7",
     "pekao-standardowa",
     "pko-bp-lokata-mobilna",
     "pko-bp-nowe-srodki",
+    "pocztowy-lokaty-terminowe",
     "santander-consumer-internet",
     "santander-consumer-oddzial",
+    "toyota-lokata-plus",
     "velobank-nowe-srodki"
   ]
 }

@@ -1,0 +1,175 @@
+{
+  "source_id": "toyota-lokata-plus",
+  "source_url": "https://www.toyotabank.pl/lokata-plus",
+  "offers": [],
+  "rejected": [
+    {
+      "offer": {
+        "product_name": "Lokata Plus",
+        "term_value": 1,
+        "term_unit": "months",
+        "rate_annual": "3,80",
+        "amount_min": "2000",
+        "amount_max": "100000",
+        "account_required": "unknown",
+        "early_termination_interest": "unknown",
+        "eligibility_summary": "Lokata dostępna dla posiadaczy dowolnego konta w Toyota Bank.",
+        "evidence": {
+          "rate": "od 2 000 zł 3,80%",
+          "term": "Okres (w miesiącach) 1",
+          "amounts": "Elastyczne wpłaty Na lokatę możesz wpłacić od 2 do 100 tys. zł",
+          "conditions": "Lokata dostępna dla posiadaczy dowolnego konta w Toyota Bank.",
+          "early_termination": "Przy zerwaniu lokaty klient nie otrzymuje odsetek lub otrzymuje 0,1 należnych odsetek."
+        }
+      },
+      "reasons": [
+        "kwoty amount_max=100000 nie ma na stronie"
+      ]
+    },
+    {
+      "offer": {
+        "product_name": "Lokata Plus",
+        "term_value": 3,
+        "term_unit": "months",
+        "rate_annual": "4,30",
+        "amount_min": "2000",
+        "amount_max": "100000",
+        "account_required": "unknown",
+        "early_termination_interest": "unknown",
+        "eligibility_summary": "Lokata dostępna dla posiadaczy dowolnego konta w Toyota Bank.",
+        "evidence": {
+          "rate": "od 2 000 zł 3,80% 4,30%",
+          "term": "Okres (w miesiącach) 1 3",
+          "amounts": "Elastyczne wpłaty Na lokatę możesz wpłacić od 2 do 100 tys. zł",
+          "conditions": "Lokata dostępna dla posiadaczy dowolnego konta w Toyota Bank.",
+          "early_termination": "Przy zerwaniu lokaty klient nie otrzymuje odsetek lub otrzymuje 0,1 należnych odsetek."
+        }
+      },
+      "reasons": [
+        "kwoty amount_max=100000 nie ma na stronie"
+      ]
+    },
+    {
+      "offer": {
+        "product_name": "Lokata Plus",
+        "term_value": 6,
+        "term_unit": "months",
+        "rate_annual": "4,40",
+        "amount_min": "2000",
+        "amount_max": "100000",
+        "account_required": "unknown",
+        "early_termination_interest": "unknown",
+        "eligibility_summary": "Lokata dostępna dla posiadaczy dowolnego konta w Toyota Bank.",
+        "evidence": {
+          "rate": "3,80% 4,30% 4,40%",
+          "term": "Okres (w miesiącach) 1 3 6",
+          "amounts": "Elastyczne wpłaty Na lokatę możesz wpłacić od 2 do 100 tys. zł",
+          "conditions": "Lokata dostępna dla posiadaczy dowolnego konta w Toyota Bank.",
+          "early_termination": "Przy zerwaniu lokaty klient nie otrzymuje odsetek lub otrzymuje 0,1 należnych odsetek."
+        }
+      },
+      "reasons": [
+        "kwoty amount_max=100000 nie ma na stronie"
+      ]
+    },
+    {
+      "offer": {
+        "product_name": "Lokata Plus",
+        "term_value": 9,
+        "term_unit": "months",
+        "rate_annual": "4,10",
+        "amount_min": "2000",
+        "amount_max": "100000",
+        "account_required": "unknown",
+        "early_termination_interest": "unknown",
+        "eligibility_summary": "Lokata dostępna dla posiadaczy dowolnego konta w Toyota Bank.",
+        "evidence": {
+          "rate": "4,40% 4,10%",
+          "term": "Okres (w miesiącach) 6 9",
+          "amounts": "Elastyczne wpłaty Na lokatę możesz wpłacić od 2 do 100 tys. zł",
+          "conditions": "Lokata dostępna dla posiadaczy dowolnego konta w Toyota Bank.",
+          "early_termination": "Przy zerwaniu lokaty klient nie otrzymuje odsetek lub otrzymuje 0,1 należnych odsetek."
+        }
+      },
+      "reasons": [
+        "kwoty amount_max=100000 nie ma na stronie",
+        "cytat „term” nie jest dosłownym fragmentem strony"
+      ]
+    },
+    {
+      "offer": {
+        "product_name": "Lokata Plus",
+        "term_value": 12,
+        "term_unit": "months",
+        "rate_annual": "4,40",
+        "amount_min": "2000",
+        "amount_max": "100000",
+        "account_required": "unknown",
+        "early_termination_interest": "unknown",
+        "eligibility_summary": "Lokata dostępna dla posiadaczy dowolnego konta w Toyota Bank.",
+        "evidence": {
+          "rate": "4,10% 4,40%",
+          "term": "Okres (w miesiącach) 9 12",
+          "amounts": "Elastyczne wpłaty Na lokatę możesz wpłacić od 2 do 100 tys. zł",
+          "conditions": "Lokata dostępna dla posiadaczy dowolnego konta w Toyota Bank.",
+          "early_termination": "Przy zerwaniu lokaty klient nie otrzymuje odsetek lub otrzymuje 0,1 należnych odsetek."
+        }
+      },
+      "reasons": [
+        "kwoty amount_max=100000 nie ma na stronie",
+        "cytat „term” nie jest dosłownym fragmentem strony"
+      ]
+    },
+    {
+      "offer": {
+        "product_name": "Lokata Plus",
+        "term_value": 24,
+        "term_unit": "months",
+        "rate_annual": "4,60",
+        "amount_min": "2000",
+        "amount_max": "100000",
+        "account_required": "unknown",
+        "early_termination_interest": "unknown",
+        "eligibility_summary": "Lokata dostępna dla posiadaczy dowolnego konta w Toyota Bank.",
+        "evidence": {
+          "rate": "4,40% 4,60%",
+          "term": "Okres (w miesiącach) 12 24",
+          "amounts": "Najkorzystniejsze oprocentowanie na 24 i 36 miesięcy. ",
+          "conditions": "Lokata dostępna dla posiadaczy dowolnego konta w Toyota Bank.",
+          "early_termination": "Przy zerwaniu lokaty klient nie otrzymuje odsetek lub otrzymuje 0,1 należnych odsetek."
+        }
+      },
+      "reasons": [
+        "kwoty amount_max=100000 nie ma na stronie",
+        "cytat „term” nie jest dosłownym fragmentem strony"
+      ]
+    },
+    {
+      "offer": {
+        "product_name": "Lokata Plus",
+        "term_value": 36,
+        "term_unit": "months",
+        "rate_annual": "4,60",
+        "amount_min": "2000",
+        "amount_max": "100000",
+        "account_required": "unknown",
+        "early_termination_interest": "unknown",
+        "eligibility_summary": "Lokata dostępna dla posiadaczy dowolnego konta w Toyota Bank.",
+        "evidence": {
+          "rate": "4,60% 4,60%",
+          "term": "Okres (w miesiącach) 24 36",
+          "amounts": "Najkorzystniejsze oprocentowanie na 24 i 36 miesięcy. ",
+          "conditions": "Lokata dostępna dla posiadaczy dowolnego konta w Toyota Bank.",
+          "early_termination": "Przy zerwaniu lokaty klient nie otrzymuje odsetek lub otrzymuje 0,1 należnych odsetek."
+        }
+      },
+      "reasons": [
+        "kwoty amount_max=100000 nie ma na stronie",
+        "cytat „term” nie jest dosłownym fragmentem strony"
+      ]
+    }
+  ],
+  "conflicts": [],
+  "extracted_at": "2026-12-21T13:23:07Z",
+  "model": "claude-haiku-5-5"
+}
