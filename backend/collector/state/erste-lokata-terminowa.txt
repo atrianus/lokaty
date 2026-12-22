@@ -207,7 +207,7 @@ z Kontem Erste Platinum
 Sprawdzam
 więcej o promocji z kontem Erste Platinum
 Ubezpieczenia
-Ubezpieczenie samochodu do 10% taniej
+Ubezpieczenie samochodu
 Zyskaj
 do 10% zniżki
 na OC+AC z kodem
@@ -220,10 +220,12 @@ Promocje
 Promocje
 Do 10% taniej na OC+AC
 Zniżka
-Ubezpieczenie podróży za granicę - z dostępem do aplikacji Allyz w wersji premium za 0 zł
+Zyskaj zwrot pierwszej składki za ubezpieczenie życia i zdrowia
+Promocja
 Ubezpieczenia dla Ciebie
 Ubezpieczenia dla Ciebie
 Ubezpieczenie życia i zdrowia
+Promocja
 Ubezpieczenie samochodu
 Zniżka 10%
 Ubezpieczenie domu i mieszkania
@@ -238,9 +240,9 @@ Nowość
 Wznowienie ubezpieczenia
 Wznowienie ubezpieczenia
 Wznowienie ubezpieczenia samochodu
-Do 5 mln zł
-za koszty leczenia, ratownictwa i transportu
-z ubezpieczeniem podróży za granicę.
+Zyskaj
+zwrot równowartości pierwszej składki
+za ubezpieczenie życia i zdrowia.
 Sprawdź
 informacje o ubezpieczeniu
 Kantor
@@ -501,7 +503,7 @@ z Kontem Erste Platinum
 Sprawdzam
 więcej o promocji z kontem Erste Platinum
 Ubezpieczenia
-Ubezpieczenie samochodu do 10% taniej
+Ubezpieczenie samochodu
 Zyskaj
 do 10% zniżki
 na OC+AC z kodem
@@ -514,10 +516,12 @@ Promocje
 Promocje
 Do 10% taniej na OC+AC
 Zniżka
-Ubezpieczenie podróży za granicę - z dostępem do aplikacji Allyz w wersji premium za 0 zł
+Zyskaj zwrot pierwszej składki za ubezpieczenie życia i zdrowia
+Promocja
 Ubezpieczenia dla Ciebie
 Ubezpieczenia dla Ciebie
 Ubezpieczenie życia i zdrowia
+Promocja
 Ubezpieczenie samochodu
 Zniżka 10%
 Ubezpieczenie domu i mieszkania
@@ -532,9 +536,9 @@ Nowość
 Wznowienie ubezpieczenia
 Wznowienie ubezpieczenia
 Wznowienie ubezpieczenia samochodu
-Do 5 mln zł
-za koszty leczenia, ratownictwa i transportu
-z ubezpieczeniem podróży za granicę.
+Zyskaj
+zwrot równowartości pierwszej składki
+za ubezpieczenie życia i zdrowia.
 Sprawdź
 informacje o ubezpieczeniu
 Kantor
@@ -671,8 +675,8 @@ Lokata terminowa w usługach Erste online - warunki prowadzenia
 Uruchomi się w nowym oknie
 Załóż lokatę
 Polecamy
-Rachunek maklerski Standard
-Inwestuj w dowolnym miejscu i czasie na giełdzie polskiej oraz wybranych rynkach zagranicznych
+Osobiste Konto Inwestycyjne (OKI)
+Poznaj rozwiązanie, dzięki któremu można oszczędzać i inwestować w określone aktywa bez podatku do 100 tys. zł.
 Więcej
 Promocja
 Konto Multi oszczędnościowe
@@ -680,6 +684,9 @@ Zyskaj 4,55% dla nowych środków do 250 tys. zł na Koncie Multi oszczędności
 Więcej
 Moje cele
 Odkładaj pieniądze na marzenia w aplikacji Erste. Sprawdź jakie to łatwe
+Więcej
+Rachunek maklerski Standard
+Inwestuj w dowolnym miejscu i czasie na giełdzie polskiej oraz wybranych rynkach zagranicznych
 Więcej
 Szczegóły oferty, informacje o opłatach i prowizjach udostępniamy na naszej stronie. Stan na 24.11.2026 r.
 Rachunek Moje cele to rachunek do celowego oszczędzania w Erste

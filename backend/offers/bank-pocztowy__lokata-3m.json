@@ -33,7 +33,7 @@
   "availability_rule": "next_business_day",
   "source_url": "https://www.pocztowy.pl/indywidualni/inwestycje-i-oszczednosci/lokaty-terminowe",
   "retrieved_at": "2026-12-20T10:40:00Z",
-  "last_verified_at": "2026-12-21T13:23:07Z",
+  "last_verified_at": "2026-12-22T12:53:05Z",
   "completeness": "partial",
   "missing": [
     "day_count_rule"

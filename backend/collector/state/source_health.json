@@ -1,7 +1,7 @@
 {
   "bos-nowe-srodki": {
     "detail": "HTTPError: HTTP Error 403: Forbidden",
-    "fails": 1,
+    "fails": 2,
     "kind": "other",
     "since": "2026-12-21"
   }
