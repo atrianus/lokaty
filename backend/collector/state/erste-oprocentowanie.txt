@@ -26,10 +26,15 @@ Aplikacja Erste
 Poznaj
  aplikację
 Konta bankowe
+Do 350 zł dla dziecka
+Otwórz dziecku 7-17 lat konto z kartą, spełnijcie warunki
+Sprawdzam
+promocję
 Konta bankowe
 Konta bankowe
 Promocje
 Promocje
+Do 350 zł na zakupy dla dziecka
 Do 700 zł na dobry początek
 Do 1000 zł miesięcznie z Programem Poleceń
 Pakiet bezpieczeństwa w sieci
@@ -322,10 +327,15 @@ Uruchomi się w nowym oknie
 Wróć
 Szukaj na stronie
 Konta bankowe
+Do 350 zł dla dziecka
+Otwórz dziecku 7-17 lat konto z kartą, spełnijcie warunki
+Sprawdzam
+promocję
 Konta bankowe
 Konta bankowe
 Promocje
 Promocje
+Do 350 zł na zakupy dla dziecka
 Do 700 zł na dobry początek
 Do 1000 zł miesięcznie z Programem Poleceń
 Pakiet bezpieczeństwa w sieci
