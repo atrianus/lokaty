@@ -34,8 +34,8 @@
   },
   "availability_rule": "next_business_day",
   "source_url": "https://www.pkobp.pl/klient-indywidualny/oszczedzanie-inwestycje/lokata-na-nowe-srodki",
-  "retrieved_at": "2026-12-24T12:41:52Z",
-  "last_verified_at": "2026-12-24T12:41:52Z",
+  "retrieved_at": "2026-12-25T12:28:52Z",
+  "last_verified_at": "2026-12-25T12:28:52Z",
   "completeness": "partial",
   "missing": [
     "amount_max_new_funds_limit"
