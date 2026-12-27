@@ -3,6 +3,9 @@
 Reguły (zatwierdzone przez użytkownika 25.11.2026):
 - zmieniła się TYLKO stawka istniejącej oferty (termin, kwoty i daty bez zmian), nowa stawka w
   granicach rozsądku -> oferta aktualizowana automatycznie;
+- wyjątek zatwierdzony 27.12.2026: dla ofert z AUTO_EDITION_PREFIXES (PKO „nowe środki”, mBank, VeloBank, czyli
+  cykliczne edycje z parserem) zmiana SAMYCH dat obowiązywania (+ ewentualnie stawki) też jest stosowana automatycznie,
+  jeśli daty są sensowne; termin i kwoty muszą zostać bez zmian, a w ofercie zostaje adnotacja do sprawdzenia warunków;
 - wszystko inne (inny termin/kwota/daty, oferta zniknęła ze strony, parser nic nie znalazł,
   skok stawki) -> tylko raport „WYMAGA PRZEGLĄDU”, oferta bez zmian;
 - oferta znaleziona na stronie, której nie mamy -> szkic w backend/offers/draft/auto/.
@@ -21,6 +24,22 @@ import parsers  # noqa: E402
 MAX_RATE = Decimal("10")
 MAX_JUMP = Decimal("1.00")  # punkty procentowe; większa zmiana zawsze do człowieka
 COMPARED = ("term", "amount_min", "amount_max", "valid_from", "valid_until")
+AUTO_EDITION_PREFIXES = ("pko-bp/nowe-srodki", "mbank/promo-3m", "velobank/nowe-srodki")
+EDITION_NOTE = "Edycja zmieniona automatycznie"
+MAX_WINDOW_DAYS = 400
+
+
+def sane_new_dates(o, f, today):
+    """Nowe daty edycji: początek nie po końcu i nie dalej niż 60 dni w przód, koniec nie w przeszłości i nie dalej niż
+    MAX_WINDOW_DAYS od dziś, okno nie dłuższe niż MAX_WINDOW_DAYS."""
+    from datetime import date
+    try:
+        vf = date.fromisoformat(f.get("valid_from") or o["valid_from"])
+        vu = date.fromisoformat(f.get("valid_until") or o["valid_until"])
+    except (KeyError, ValueError):
+        return False
+    return (vf <= vu and vu >= today and (vu - vf).days <= MAX_WINDOW_DAYS
+            and (vf - today).days <= 60 and (vu - today).days <= MAX_WINDOW_DAYS)
 
 
 def now_iso(now):
@@ -102,6 +121,24 @@ def run(backend=BACKEND, state_dir=None, now=None, write=True, fresh=None):
                 review.append(f"{oid}: nie ma już na stronie banku (promocja zakończona? nowa edycja?); oferta bez zmian")
                 continue
             diffs = [f"{k}: {o.get(k)} -> {f[k]}" for k in COMPARED if f.get(k) is not None and o.get(k) != f[k]]
+            date_keys = {"valid_from", "valid_until"}
+            changed = {k for k in COMPARED if f.get(k) is not None and o.get(k) != f[k]}
+            if (changed and changed <= date_keys and oid.startswith(AUTO_EDITION_PREFIXES)
+                    and sane_new_dates(o, f, now.date())):
+                old, new = Decimal(o["rate_annual"]), Decimal(f["rate_annual"])
+                if not (Decimal("0") < new <= MAX_RATE) or abs(new - old) > MAX_JUMP:
+                    review.append(f"{oid}: nowa edycja ({'; '.join(diffs)}), ale podejrzana stawka {old}% -> {new}%; oferta bez zmian")
+                    continue
+                for k in changed:
+                    o[k] = f[k]
+                o["rate_annual"] = f["rate_annual"]
+                o["retrieved_at"] = o["last_verified_at"] = now_iso(now)
+                o["conditions"]["notes"] = [n for n in o["conditions"].get("notes", []) if not n.startswith(EDITION_NOTE)] + [
+                    f"{EDITION_NOTE} {now.strftime('%d.%m.%Y')} (daty i stawka z parsera strony banku); dzień odniesienia i warunki sprawdź w banku"]
+                if write:
+                    save(p, o)
+                updated.append(f"{oid}: nowa edycja, {'; '.join(diffs)}, stawka {old}% -> {new}% (aktualizacja automatyczna; sprawdź warunki)")
+                continue
             if diffs:
                 review.append(f"{oid}: zmiana warunków ({'; '.join(diffs)}); oferta bez zmian")
                 continue
