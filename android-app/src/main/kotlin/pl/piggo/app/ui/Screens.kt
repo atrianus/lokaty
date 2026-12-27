@@ -279,7 +279,7 @@ private fun StrategiesTab(state: UiState, names: Names, vm: MainViewModel, onCho
 
 /** Cel oszczędzania: kremowa karta z kwotą celu i paskiem postępu liczonym z najlepszej strategii. Bez celu nic nie pokazuje. */
 @Composable
-private fun GoalCard(state: UiState) {
+internal fun GoalCard(state: UiState) {
     val goal = runCatching { BigDecimal(state.settings.goalAmount) }.getOrDefault(BigDecimal.ZERO)
     if (goal.signum() <= 0) return
     val capital = runCatching { BigDecimal(state.settings.capital) }.getOrDefault(BigDecimal.ZERO)

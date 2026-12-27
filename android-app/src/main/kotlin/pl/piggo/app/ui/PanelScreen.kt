@@ -62,11 +62,12 @@ internal fun StrategyPanelTab(state: UiState, names: Names, vm: MainViewModel, o
         item {
             Column {
                 Text("Piggo", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-                Text("Moja strategia", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
-                Text("Co robić krok po kroku", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(goalTitle(state), style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+                Text("Moja strategia: co robić krok po kroku", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         item { Mascot(state) }
+        item { GoalCard(state) }
         if (decision == null) {
             item {
                 InfoCard("Nie masz jeszcze wybranej strategii. Wybierz ją w zakładce Propozycje, a tutaj pojawi się plan z instrukcją zakładania lokat.")
