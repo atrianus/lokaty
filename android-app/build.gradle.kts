@@ -13,8 +13,8 @@ android {
         applicationId = "pl.piggo.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "0.5.0"
+        versionCode = 6
+        versionName = "0.5.1"
     }
 
     // Podpisywanie wersji do testów i publikacji stałym kluczem (dane z sekretów GitHuba, nigdy z repozytorium).
