@@ -133,6 +133,45 @@ def velobank_nowe_srodki(text):
     return out
 
 
+def toyota_lokata_plus(text):
+    """Tabela „Okres (w miesiącach) 1 3 6 … od 2 000 zł 3,80% 4,30% …”. Zwracane tylko terminy do 12 mies. (24 i 36 mies. nie ma w aplikacji)."""
+    t = norm(text)
+    m = re.search(r"Okres \(w miesiącach\)\s*((?:\d+\s+)+)od\s+([\d ]+?)\s*zł\s*((?:\d+,\d+\s*%\s*)+)", t)
+    if not m:
+        return {}
+    terms = m.group(1).split()
+    rates = re.findall(r"(\d+,\d+)\s*%", m.group(3))
+    if len(terms) != len(rates):
+        return {}
+    out = {}
+    for n, r in zip(terms, rates):
+        if int(n) <= 12:
+            out[f"toyota-bank/lokata-plus-{n}m"] = {"rate_annual": rate(r), "term": {"value": int(n), "unit": "months"},
+                                                    "amount_min": money(m.group(2))}
+    return out
+
+
+def pocztowy_lokaty_terminowe(text):
+    """Promocja „na dzień dobry” (stała stawka, okres promocji) oraz lokaty 3 i 12 mies. ze stawkami online (Pocztowy24 i aplikacja)."""
+    t = norm(text)
+    out = {}
+    promo = re.search(r"Promocyjna Lokata na dzień dobry III Lokata na okres (\d+) mies\w+, dostępna dla nowych Klientów, którzy w okresie od (\d{2})\.(\d{2})\.(\d{4}) r\. do (\d{2})\.(\d{2})\.(\d{4}) r\..{0,400}?Wysokość oprocentowania (\d+,\d+)\s*%", t)
+    if promo:
+        n, d1, m1, y1, d2, m2, y2, r = promo.groups()
+        amt = re.search(r"od (\d[\d ]*?) zł do (\d[\d ]*?) zł", t)
+        out[f"bank-pocztowy/promocyjna-na-dzien-dobry-iii-{n}m"] = {
+            "rate_annual": rate(r), "term": {"value": int(n), "unit": "months"},
+            "amount_min": money(amt.group(1)) if amt else None, "amount_max": money(amt.group(2)) if amt else None,
+            "valid_from": date(int(y1), int(m1), int(d1)).isoformat(), "valid_until": date(int(y2), int(m2), int(d2)).isoformat()}
+    low = re.search(r"Najniższa kwota lokaty to (\d[\d ]*?) zł", t)
+    for n in (3, 12):
+        m = re.search(rf"Lokata {n} miesięczn\w+ Lokata {n} miesięczn\w+ Załóż lokatę.{{0,300}}?Pocztowy24 i mobilnej Pocztowy (\d+,\d+)\s*%", t)
+        if m:
+            out[f"bank-pocztowy/lokata-{n}m"] = {"rate_annual": rate(m.group(1)), "term": {"value": n, "unit": "months"},
+                                                 "amount_min": money(low.group(1)) if low else None}
+    return out
+
+
 # source_id -> (parser, prefiks offer_id obsługiwany przez parser)
 PARSERS = {
     "alior-nowe-srodki": (alior_nowe_srodki, "alior/nowe-srodki-"),
@@ -140,4 +179,6 @@ PARSERS = {
     "mbank-promo-3m": (mbank_promo_3m, "mbank/promo-3m-"),
     "velobank-nowe-srodki": (velobank_nowe_srodki, "velobank/nowe-srodki-"),
     "pekao-lokuj-z-nami-7": (pekao_lokuj_z_nami_7, "pekao/lokuj-z-nami-"),
+    "toyota-lokata-plus": (toyota_lokata_plus, "toyota-bank/lokata-plus-"),
+    "pocztowy-lokaty-terminowe": (pocztowy_lokaty_terminowe, "bank-pocztowy/"),
 }

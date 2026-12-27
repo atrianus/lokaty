@@ -52,6 +52,31 @@ class ParsersTest(unittest.TestCase):
         self.assertEqual(r["pko-bp/nowe-srodki-3m"]["valid_until"], "2027-01-14")
 
 
+class ToyotaPocztowyParserTest(unittest.TestCase):
+    def read(self, name):
+        return (FIX / f"{name}.txt").read_text(encoding="utf-8")
+
+    def test_toyota_tabela_do_12_miesiecy(self):
+        r = parsers.toyota_lokata_plus(self.read("toyota-lokata-plus"))
+        self.assertEqual({k: v["rate_annual"] for k, v in r.items()},
+                         {"toyota-bank/lokata-plus-1m": "3.80", "toyota-bank/lokata-plus-3m": "4.30", "toyota-bank/lokata-plus-6m": "4.40",
+                          "toyota-bank/lokata-plus-9m": "4.10", "toyota-bank/lokata-plus-12m": "4.40"})
+        self.assertEqual(r["toyota-bank/lokata-plus-6m"]["amount_min"], "2000")
+
+    def test_toyota_zmieniony_uklad_zwraca_pusty_wynik(self):
+        self.assertEqual(parsers.toyota_lokata_plus("Lokata Plus nawet 4,60%"), {})
+
+    def test_pocztowy_promocja_i_lokaty(self):
+        r = parsers.pocztowy_lokaty_terminowe(self.read("pocztowy-lokaty-terminowe"))
+        p = r["bank-pocztowy/promocyjna-na-dzien-dobry-iii-5m"]
+        self.assertEqual((p["rate_annual"], p["valid_from"], p["valid_until"], p["amount_max"]), ("6.00", "2026-12-14", "2027-01-31", "50000"))
+        self.assertEqual(r["bank-pocztowy/lokata-3m"]["rate_annual"], "2.25")
+        self.assertEqual(r["bank-pocztowy/lokata-12m"]["rate_annual"], "2.50")
+
+    def test_pocztowy_zmieniony_uklad_zwraca_pusty_wynik(self):
+        self.assertEqual(parsers.pocztowy_lokaty_terminowe("Strona w przebudowie"), {})
+
+
 class SyncTest(unittest.TestCase):
     def setUp(self):
         self.b = Path(tempfile.mkdtemp())
@@ -78,7 +103,7 @@ class SyncTest(unittest.TestCase):
         r = self.sync()
         self.assertEqual(r["review"], [])
         self.assertEqual(r["updated"], [])
-        self.assertEqual(len(r["confirmed"]), 11)
+        self.assertEqual(len(r["confirmed"]), 19)
         self.assertEqual(self.offer("alior/nowe-srodki-92d")["last_verified_at"], "2026-11-25T05:30:00Z")
 
     def test_sama_zmiana_stawki_aktualizuje_automatycznie(self):
