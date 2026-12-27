@@ -1,5 +1,9 @@
 package pl.piggo.app.ui
 
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,6 +19,12 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -26,7 +36,26 @@ import androidx.compose.ui.unit.dp
 import pl.lokaty.engine.MascotMood
 import pl.lokaty.engine.MascotModeler
 import pl.piggo.app.R
-import pl.piggo.app.data.SnapshotSource
+
+/** Czy telefon ma teraz internet. Reaguje na żywo (np. tryb samolotowy), bez ponownego uruchamiania aplikacji. */
+@Composable
+internal fun rememberDeviceOnline(): Boolean {
+    val context = LocalContext.current
+    val cm = remember { context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager }
+    var online by remember {
+        mutableStateOf(cm.getNetworkCapabilities(cm.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true)
+    }
+    DisposableEffect(cm) {
+        val callback = object : ConnectivityManager.NetworkCallback() {
+            override fun onAvailable(network: Network) { online = true }
+            override fun onLost(network: Network) { online = cm.activeNetwork != null }
+            override fun onUnavailable() { online = false }
+        }
+        cm.registerDefaultNetworkCallback(callback)
+        onDispose { cm.unregisterNetworkCallback(callback) }
+    }
+    return online
+}
 
 /**
  * Maskotka Piggo reaguje na stan aplikacji: śpi (z kalendarzem), gdy nie ma wybranej strategii albo brak internetu;
@@ -34,11 +63,11 @@ import pl.piggo.app.data.SnapshotSource
  */
 @Composable
 internal fun Mascot(state: UiState, height: Dp = 110.dp) {
-    val online = state.source == SnapshotSource.NETWORK
+    val online = rememberDeviceOnline()
     val mood = MascotModeler.mood(hasStrategy = state.decision != null, online = online, loading = state.loading)
     val caption = when {
         state.loading -> "Piggo liczy…"
-        !online -> "Piggo śpi: nie mam świeżych ofert (brak internetu), pokazuję zapisane."
+        !online -> "Piggo śpi: brak internetu. Pokazuję zapisane oferty."
         state.decision == null -> "Piggo śpi i czeka, aż wybierzesz strategię."
         else -> "Piggo pilnuje Twojej strategii. Twoje pieniądze rosną."
     }
