@@ -119,10 +119,22 @@ class SyncTest(unittest.TestCase):
         self.assertTrue(any("valid_from" in x for x in r["review"]))
         self.assertEqual(self.offer("alior/nowe-srodki-92d"), before)
 
-    def test_zmiana_dat_okresu_to_przeglad(self):
+    def test_nowa_edycja_pko_zmiana_dat_stosowana_automatycznie(self):
+        """PKO/mBank/Velo: sama zmiana dat edycji (termin i kwoty bez zmian) jest stosowana automatycznie z adnotacją."""
         self.edit_page("pko-bp-nowe-srodki", "Okres oferowania 15.12.2026-14.01.2027", "Okres oferowania 15.01.2027-14.02.2027")
         r = self.sync()
+        o = self.offer("pko-bp/nowe-srodki-3m")
+        self.assertEqual((o["valid_from"], o["valid_until"]), ("2027-01-15", "2027-02-14"))
+        self.assertTrue(any("Edycja zmieniona automatycznie" in n for n in o["conditions"]["notes"]))
+        self.assertTrue(any("nowa edycja" in x for x in r["updated"]))
+        self.assertEqual(r["review"], [])
+
+    def test_nowa_edycja_z_absurdalnymi_datami_to_przeglad(self):
+        self.edit_page("pko-bp-nowe-srodki", "Okres oferowania 15.12.2026-14.01.2027", "Okres oferowania 15.12.2026-14.01.2031")
+        before = self.offer("pko-bp/nowe-srodki-3m")
+        r = self.sync()
         self.assertTrue(any("valid_until" in x for x in r["review"]))
+        self.assertEqual(self.offer("pko-bp/nowe-srodki-3m"), before)
 
     def test_zepsuty_parser_nie_zmienia_ofert(self):
         (self.b / "collector" / "state" / "pko-bp-nowe-srodki.txt").write_text("Strona w przebudowie", encoding="utf-8")
