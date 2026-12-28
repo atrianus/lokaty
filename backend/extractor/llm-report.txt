@@ -1,1 +1,2 @@
-- erste-oprocentowanie: ofert 6, odrzuconych 0, konfliktów 0
+- erste-lokata-terminowa: BŁĄD HTTPError: HTTP Error 401: Unauthorized
+- velobank-nowe-srodki: BŁĄD HTTPError: HTTP Error 401: Unauthorized

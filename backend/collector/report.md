@@ -1,14 +1,14 @@
-# Raport zmian ofert (2026-12-27 11:57 UTC)
+# Raport zmian ofert (2026-12-28 14:41 UTC)
 
 - **changed** `pekao-standardowa` (pekao): cda9a9d636c0
-- **changed** `erste-oprocentowanie` (erste-bank-polska): fdcd3bf85858
-- **changed** `velobank-nowe-srodki` (velobank): f443ab595a28
+- **changed** `erste-lokata-terminowa` (erste-bank-polska): e8da9f95e94c
+- **changed** `velobank-nowe-srodki` (velobank): f721bc2ff4d0
 - **changed** `santander-consumer-internet` (santander-consumer-bank): be189e54b8b1
 - **changed** `santander-consumer-oddzial` (santander-consumer-bank): c5dde3c33d9d
 - **changed** `pocztowy-lokaty-terminowe` (bank-pocztowy): 96042ffe7c36
 - **error** `bos-nowe-srodki` (bos-bank): HTTPError: HTTP Error 403: Forbidden
 - **unchanged** `pko-bp-nowe-srodki` (pko-bp): a8dd6f2b09a3
-- **unchanged** `erste-lokata-terminowa` (erste-bank-polska): 1a5837320927
+- **unchanged** `erste-oprocentowanie` (erste-bank-polska): fdcd3bf85858
 - **unchanged** `mbank-promo-3m` (mbank): a01d9dada178
 - **unchanged** `bnp-oszczednosci` (bnp-paribas): 1289ac21d572
 - **unchanged** `millennium-nowe-srodki` (millennium): 84ec549acdbe

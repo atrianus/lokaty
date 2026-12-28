@@ -34,8 +34,8 @@
   },
   "availability_rule": "next_business_day",
   "source_url": "https://www.toyotabank.pl/lokata-plus",
-  "retrieved_at": "2026-12-20T10:40:00Z",
-  "last_verified_at": "2026-12-27T11:57:33Z",
+  "retrieved_at": "2026-12-28T14:41:10Z",
+  "last_verified_at": "2026-12-28T14:41:10Z",
   "completeness": "partial",
   "missing": [
     "day_count_rule",
