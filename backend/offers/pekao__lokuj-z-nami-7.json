@@ -38,8 +38,8 @@
   },
   "availability_rule": "next_business_day",
   "source_url": "https://www.pekao.com.pl/klient-indywidualny/oszczedzam-i-inwestuje/lokuj-z-nami-7.html",
-  "retrieved_at": "2026-12-28T14:41:10Z",
-  "last_verified_at": "2026-12-28T14:41:10Z",
+  "retrieved_at": "2026-12-29T13:48:22Z",
+  "last_verified_at": "2026-12-29T13:48:22Z",
   "completeness": "partial",
   "missing": [
     "interest_payout_terms"
