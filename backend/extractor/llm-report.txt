@@ -1,3 +1,6 @@
 - erste-lokata-terminowa: BŁĄD HTTPError: HTTP Error 401: Unauthorized
+- alior-oferta-lokat: BŁĄD HTTPError: HTTP Error 401: Unauthorized
+- alior-nowe-srodki: BŁĄD HTTPError: HTTP Error 401: Unauthorized
 - velobank-nowe-srodki: BŁĄD HTTPError: HTTP Error 401: Unauthorized
+- pekao-lokuj-z-nami-7: BŁĄD HTTPError: HTTP Error 401: Unauthorized
 - toyota-lokata-plus: BŁĄD HTTPError: HTTP Error 401: Unauthorized

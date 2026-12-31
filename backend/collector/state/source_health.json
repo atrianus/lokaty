@@ -1,14 +1,8 @@
 {
   "bos-nowe-srodki": {
     "detail": "HTTPError: HTTP Error 403: Forbidden",
-    "fails": 10,
+    "fails": 11,
     "kind": "other",
     "since": "2026-12-21"
-  },
-  "pko-bp-nowe-srodki": {
-    "detail": "HTTPError: HTTP Error 503: Service Unavailable",
-    "fails": 1,
-    "kind": "other",
-    "since": "2026-12-30"
   }
 }
