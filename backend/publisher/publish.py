@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -76,6 +77,8 @@ def main(argv=None):
             print(" -", e)
         return 1
     digest = write(snap, ROOT / a.out)
+    for page in sorted((ROOT / "backend" / "publisher" / "static").glob("*.html")):
+        shutil.copy(page, ROOT / a.out / page.name)
     print(f"Opublikowano: {len(snap['offers'])} ofert, {len(snap['banks'])} banków, rewizja {revision}, sha256 {digest[:12]}")
     return 0
 

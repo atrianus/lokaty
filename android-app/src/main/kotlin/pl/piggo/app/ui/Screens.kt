@@ -2,6 +2,7 @@ package pl.piggo.app.ui
 
 import android.Manifest
 import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.Image
 import android.provider.Settings
 import android.content.pm.PackageManager
@@ -121,6 +122,8 @@ internal const val TAB_OFFERS = 2
 internal const val TAB_PLAN = 3
 internal const val TAB_OPTIONS = 4
 
+
+private const val PRIVACY_POLICY_URL = "https://atrianus.github.io/lokaty/prywatnosc.html"
 
 @Composable
 fun MainScreen(vm: MainViewModel = viewModel()) {
@@ -685,6 +688,10 @@ private fun OptionsTab(state: UiState, vm: MainViewModel) {
         item {
             OptionCard("Pomoc i informacje") {
                 TextButton(onClick = vm::showOnboardingAgain) { Text("Pokaż wprowadzenie jeszcze raz") }
+                TextButton(onClick = {
+                    // Brak przeglądarki nie może zamknąć aplikacji.
+                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_POLICY_URL))) }
+                }) { Text("Polityka prywatności") }
                 Text("Wersja aplikacji: $version", style = MaterialTheme.typography.bodyMedium)
                 Text(
                     "Aplikacja liczy i porównuje oferty, ale nie jest doradcą ani nie zakłada lokat za Ciebie. Wyniki są przybliżone; " +
