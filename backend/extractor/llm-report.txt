@@ -1,4 +1,6 @@
 - erste-lokata-terminowa: BŁĄD HTTPError: HTTP Error 401: Unauthorized
+- erste-oprocentowanie: BŁĄD HTTPError: HTTP Error 401: Unauthorized
+- bnp-oszczednosci: BŁĄD HTTPError: HTTP Error 401: Unauthorized
 - alior-oferta-lokat: BŁĄD HTTPError: HTTP Error 401: Unauthorized
 - alior-nowe-srodki: BŁĄD HTTPError: HTTP Error 401: Unauthorized
 - velobank-nowe-srodki: BŁĄD HTTPError: HTTP Error 401: Unauthorized

@@ -1,5 +1,6 @@
 # Kontrola stawek ofert
 
+- **missing** `erste-bank-polska/lokata-jesienna-3m` (verified): stawki 2.50% nie ma na stronie; na stronie: 0%, 0,10%, 0,20%, 0,50%, 1,00%, 1,25%, 1,50%, 2,25%, 3%, 3,50%, 4,00%, 4,05%
 - **missing** `mbank/promocyjna-3m-inne-konto` (draft): stawki 3.00% nie ma na stronie; na stronie: 0,01%, 0,1%, 3,10%, 3,3%, 6%, 7,2%, 10%, 30%
 - **missing** `mbank/promocyjna-3m-mkonto-intensive` (draft): stawki 3.40% nie ma na stronie; na stronie: 0,01%, 0,1%, 3,10%, 3,3%, 6%, 7,2%, 10%, 30%
 - **no_page** `bos-bank/nowe-srodki-12m` (verified): brak zapisanej strony źródłowej
@@ -25,7 +26,6 @@
 - **ok** `bank-pocztowy/promocyjna-na-dzien-dobry-iii-5m` (verified): stawka 6.00% jest na stronie
 - **ok** `bnp-paribas/twoja-lokata-4m` (verified): stawka 3.45% jest na stronie
 - **ok** `erste-bank-polska/lokata-dla-mlodych-2m` (verified): stawka 5.00% jest na stronie
-- **ok** `erste-bank-polska/lokata-jesienna-3m` (verified): stawka 2.50% jest na stronie
 - **ok** `erste-bank-polska/lokata-terminowa-12m` (verified): stawka 1.50% jest na stronie
 - **ok** `erste-bank-polska/lokata-terminowa-3m` (verified): stawka 1.00% jest na stronie
 - **ok** `erste-bank-polska/lokata-terminowa-6m` (verified): stawka 1.25% jest na stronie

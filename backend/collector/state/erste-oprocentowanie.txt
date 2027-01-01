@@ -151,11 +151,6 @@ Nowość
 Wielowalutowość
 Porównaj karty i płatności
 Oszczędności i inwestycje
-Ziarnko do ziarnka, a zbierze się … OKI
-Atrakcyjna oferta już od 2 stycznia!
-Nota prawna
-Uruchomi się w nowym oknie
-Sprawdzam
 Oszczędności i inwestycje
 Oszczędności i inwestycje
 Lokaty
@@ -164,7 +159,6 @@ Lokata negocjowana
 Lokata terminowa
 Lokata terminowa walutowa
 Lokata dla młodych
-Lokata jesienna
 Konta oszczędnościowe
 Konta oszczędnościowe
 Konto Pro oszczędnościowe
@@ -443,11 +437,6 @@ Nowość
 Wielowalutowość
 Porównaj karty i płatności
 Oszczędności i inwestycje
-Ziarnko do ziarnka, a zbierze się … OKI
-Atrakcyjna oferta już od 2 stycznia!
-Nota prawna
-Uruchomi się w nowym oknie
-Sprawdzam
 Oszczędności i inwestycje
 Oszczędności i inwestycje
 Lokaty
@@ -456,7 +445,6 @@ Lokata negocjowana
 Lokata terminowa
 Lokata terminowa walutowa
 Lokata dla młodych
-Lokata jesienna
 Konta oszczędnościowe
 Konta oszczędnościowe
 Konto Pro oszczędnościowe
@@ -748,13 +736,6 @@ Okres
 Oprocentowanie
 3 miesiące
 5,50%
-Lokata jesienna
-Lokata jesienna w aplikacji Erste i bankowości internetowej Erste (1 lokata dla klienta, kwota min. 1 000 zł, kwota max. 100 000 zł).
-Tabela oprocentowania Lokata jesienna
-Okres
-Oprocentowanie
-3 miesiące
-2,50%
 Lokata terminowa
 (Lokata terminowa w Erste online oraz w oddziałach. Kwota min. 1000 zł. Kwota maks. w Erste online: 1 mln zł; w placówce: brak limitu wpłaty)
 Tabela oprocentowania Lokata terminowa
