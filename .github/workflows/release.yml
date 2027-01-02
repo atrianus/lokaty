@@ -55,12 +55,22 @@ jobs:
           PIGGO_KEYSTORE_PASSWORD: ${{ secrets.PIGGO_KEYSTORE_PASSWORD }}
           PIGGO_KEY_ALIAS: piggo
           PIGGO_KEY_PASSWORD: ${{ secrets.PIGGO_KEYSTORE_PASSWORD }}
-        run: gradle :android-app:assembleRelease --no-daemon --stacktrace
+        run: gradle :android-app:assembleRelease :android-app:bundleRelease --no-daemon --stacktrace
 
       - name: Sprawdź podpis APK
         run: |
           APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort | tail -1)"
           "$APKSIGNER" verify --print-certs android-app/build/outputs/apk/release/*.apk
+
+      - name: Sprawdź podpis AAB
+        run: jarsigner -verify android-app/build/outputs/bundle/release/*.aab | grep "jar verified"
+
+      - name: Zapisz plik AAB dla Google Play
+        uses: actions/upload-artifact@v4
+        with:
+          name: Piggo-AAB-google-play
+          path: android-app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
 
       - name: Opublikuj wydanie
         env:

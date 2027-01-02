@@ -7,14 +7,14 @@ plugins {
 
 android {
     namespace = "pl.piggo.app"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "pl.piggo.app"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 6
-        versionName = "0.5.1"
+        targetSdk = 36
+        versionCode = 7
+        versionName = "0.5.2"
     }
 
     // Podpisywanie wersji do testów i publikacji stałym kluczem (dane z sekretów GitHuba, nigdy z repozytorium).
