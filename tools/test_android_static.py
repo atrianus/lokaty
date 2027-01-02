@@ -85,7 +85,7 @@ class ZasobyTest(unittest.TestCase):
 
     def test_zakladki_i_ekran_szczegolow(self):
         s = text("ui/Screens.kt")
-        for label in ("Strategia", "Propozycje", "Oferty", "Mój plan", "Opcje"):
+        for label in ("Strategia", "Pomysły", "Oferty", "Mój plan", "Opcje"):
             self.assertIn(f'Text("{label}")', s)
         for old in ('Text("Ustawienia")', 'Text("Dane")', "Horyzont", "Próg powiadomienia"):
             self.assertNotIn(old, s)

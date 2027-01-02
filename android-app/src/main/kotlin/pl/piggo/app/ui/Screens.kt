@@ -163,15 +163,15 @@ fun MainScreen(vm: MainViewModel = viewModel()) {
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
             NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
-                NavigationBarItem(selected = tab == TAB_PANEL, onClick = { go(TAB_PANEL) }, label = { Text("Strategia") }, colors = navColors,
+                NavigationBarItem(selected = tab == TAB_PANEL, onClick = { go(TAB_PANEL) }, label = { Text("Strategia", maxLines = 1) }, colors = navColors,
                     icon = { Icon(painterResource(R.drawable.ic_tab_panel), contentDescription = null) })
-                NavigationBarItem(selected = tab == TAB_PROPOSALS, onClick = { go(TAB_PROPOSALS) }, label = { Text("Propozycje") }, colors = navColors,
+                NavigationBarItem(selected = tab == TAB_PROPOSALS, onClick = { go(TAB_PROPOSALS) }, label = { Text("Pomysły", maxLines = 1) }, colors = navColors,
                     icon = { Icon(painterResource(R.drawable.ic_tab_strategies), contentDescription = null) })
-                NavigationBarItem(selected = tab == TAB_OFFERS, onClick = { go(TAB_OFFERS) }, label = { Text("Oferty") }, colors = navColors,
+                NavigationBarItem(selected = tab == TAB_OFFERS, onClick = { go(TAB_OFFERS) }, label = { Text("Oferty", maxLines = 1) }, colors = navColors,
                     icon = { Icon(painterResource(R.drawable.ic_tab_offers), contentDescription = null) })
-                NavigationBarItem(selected = tab == TAB_PLAN, onClick = { go(TAB_PLAN) }, label = { Text("Mój plan") }, colors = navColors,
+                NavigationBarItem(selected = tab == TAB_PLAN, onClick = { go(TAB_PLAN) }, label = { Text("Mój plan", maxLines = 1) }, colors = navColors,
                     icon = { Icon(painterResource(R.drawable.ic_tab_settings), contentDescription = null) })
-                NavigationBarItem(selected = tab == TAB_OPTIONS, onClick = { go(TAB_OPTIONS) }, label = { Text("Opcje") }, colors = navColors,
+                NavigationBarItem(selected = tab == TAB_OPTIONS, onClick = { go(TAB_OPTIONS) }, label = { Text("Opcje", maxLines = 1) }, colors = navColors,
                     icon = { Icon(painterResource(R.drawable.ic_tab_options), contentDescription = null) })
             }
         },
