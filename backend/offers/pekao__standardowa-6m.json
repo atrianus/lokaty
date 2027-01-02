@@ -36,7 +36,7 @@
   "availability_rule": "next_business_day",
   "source_url": "https://www.pekao.com.pl/klient-indywidualny/oszczedzam-i-inwestuje/lokata-standardowa.html",
   "retrieved_at": "2026-11-25T11:00:00Z",
-  "last_verified_at": "2027-01-01T13:51:38Z",
+  "last_verified_at": "2027-01-02T12:29:37Z",
   "completeness": "partial",
   "missing": [
     "amount_max"

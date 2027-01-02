@@ -1,21 +1,21 @@
-# Raport zmian ofert (2027-01-01 13:51 UTC)
+# Raport zmian ofert (2027-01-02 12:29 UTC)
 
 - **changed** `pekao-standardowa` (pekao): cdf4f9c6288b
-- **changed** `erste-lokata-terminowa` (erste-bank-polska): 9ab8b2f9f420
-- **changed** `erste-oprocentowanie` (erste-bank-polska): 774294033a45
-- **changed** `bnp-oszczednosci` (bnp-paribas): fb27c9378e0c
 - **changed** `velobank-nowe-srodki` (velobank): f721bc2ff4d0
-- **changed** `pekao-lokuj-z-nami-7` (pekao): 3e64fc70eff4
 - **changed** `santander-consumer-internet` (santander-consumer-bank): be189e54b8b1
 - **changed** `santander-consumer-oddzial` (santander-consumer-bank): c5dde3c33d9d
-- **changed** `pekao-lokata-standardowa` (pekao): 8d78b90cffaa
-- **changed** `toyota-lokata-plus` (toyota-bank): 0f475310be92
 - **changed** `pocztowy-lokaty-terminowe` (bank-pocztowy): 96042ffe7c36
 - **error** `bos-nowe-srodki` (bos-bank): HTTPError: HTTP Error 403: Forbidden
 - **unchanged** `pko-bp-nowe-srodki` (pko-bp): a8dd6f2b09a3
+- **unchanged** `erste-lokata-terminowa` (erste-bank-polska): 9ab8b2f9f420
+- **unchanged** `erste-oprocentowanie` (erste-bank-polska): 774294033a45
 - **unchanged** `mbank-promo-3m` (mbank): a01d9dada178
+- **unchanged** `bnp-oszczednosci` (bnp-paribas): fb27c9378e0c
 - **unchanged** `millennium-nowe-srodki` (millennium): 84ec549acdbe
 - **unchanged** `alior-oferta-lokat` (alior): 275fef5d405b
 - **unchanged** `alior-nowe-srodki` (alior): f9d68d788867
+- **unchanged** `pekao-lokuj-z-nami-7` (pekao): 3e64fc70eff4
 - **unchanged** `millennium-lokaty` (millennium): 75163452d9bd
 - **unchanged** `pko-bp-lokata-mobilna` (pko-bp): 85a536115cb6
+- **unchanged** `pekao-lokata-standardowa` (pekao): 8d78b90cffaa
+- **unchanged** `toyota-lokata-plus` (toyota-bank): 0f475310be92
