@@ -70,7 +70,7 @@ internal fun StrategyPanelTab(state: UiState, names: Names, vm: MainViewModel, o
         item { GoalCard(state) }
         if (decision == null) {
             item {
-                InfoCard("Nie masz jeszcze wybranej strategii. Wybierz ją w zakładce Propozycje, a tutaj pojawi się plan z instrukcją zakładania lokat.")
+                InfoCard("Nie masz jeszcze wybranej strategii. Wybierz ją w zakładce Pomysły, a tutaj pojawi się plan z instrukcją zakładania lokat.")
             }
             item { Button(onClick = onFindStrategy, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("Zobacz propozycje") } }
         } else {
@@ -80,7 +80,7 @@ internal fun StrategyPanelTab(state: UiState, names: Names, vm: MainViewModel, o
                 item {
                     InfoCard(
                         "Strategia: ${decision.description.split(" → ").joinToString(" → ") { names.bank(it) }}, wartość na końcu ${money(final)}. " +
-                            "Szczegółowe kroki pojawią się, gdy ponownie wybierzesz tę strategię w zakładce Propozycje.",
+                            "Szczegółowe kroki pojawią się, gdy ponownie wybierzesz tę strategię w zakładce Pomysły.",
                         warning = true,
                     )
                 }
@@ -142,7 +142,7 @@ private fun PanelSummary(plan: List<PlanLeg>, final: BigDecimal, state: UiState,
                     PlanPhase.UPCOMING -> "Start: ${date(start)}"
                     PlanPhase.RUNNING -> "W trakcie. Koniec ${date(end)}"
                     PlanPhase.FINISHED ->
-                        "Zakończona. Zostanie tu jeszcze ${PlanLifecycle.daysUntilRemoval(end, today)} dni, potem trafi do historii. Wybierz nową strategię w zakładce Propozycje."
+                        "Zakończona. Zostanie tu jeszcze ${PlanLifecycle.daysUntilRemoval(end, today)} dni, potem trafi do historii. Wybierz nową strategię w zakładce Pomysły."
                 },
                 style = MaterialTheme.typography.bodySmall,
             )
